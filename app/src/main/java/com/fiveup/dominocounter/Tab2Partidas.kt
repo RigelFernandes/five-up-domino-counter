@@ -30,13 +30,13 @@ class Tab2Partidas : Fragment(){
 
         // Read from the database
         val database = FirebaseDatabase.getInstance()
-        val myRef = database.getReference("them")
+        val myRef = database.getReference("partidas").child("-KzRKANRRYhwCdaMjplI").child("eles").child("pontuacao")
         myRef.addValueEventListener(object : ValueEventListener {
             override fun onDataChange(dataSnapshot: DataSnapshot) {
                 // This method is called once with the initial value and again
                 // whenever data at this location is updated.
                 val value = dataSnapshot.getValue(String::class.java)
-                partida1.text = "Nós $value ---listview aqui----- Eles 0"
+                partida1.text = "Eles $value ---listview aqui"
             }
 
             override fun onCancelled(error: DatabaseError) {
@@ -45,5 +45,20 @@ class Tab2Partidas : Fragment(){
             }
         })
 
-    }
+        val myRef1 = database.getReference("partidas").child("-KzRKANRRYhwCdaMjplI").child("nos").child("pontuacao")
+        myRef1.addValueEventListener(object : ValueEventListener {
+            override fun onDataChange(dataSnapshot: DataSnapshot) {
+                // This method is called once with the initial value and again
+                // whenever data at this location is updated.
+                val value = dataSnapshot.getValue(String::class.java)
+                partida2.text = "Nós $value"
+            }
+
+            override fun onCancelled(error: DatabaseError) {
+                // Failed to read value
+                //Log.w(TAG, "Failed to read value.", error.toException())
+            }
+        })
+
+        }
 }

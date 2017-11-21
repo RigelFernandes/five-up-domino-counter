@@ -10,6 +10,7 @@ import android.support.v4.app.FragmentPagerAdapter
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
+import com.google.firebase.database.FirebaseDatabase
 
 import kotlinx.android.synthetic.main.activity_main.*
 
@@ -41,8 +42,20 @@ class MainActivity : AppCompatActivity() {
         tabs.addOnTabSelectedListener(TabLayout.ViewPagerOnTabSelectedListener(container))
 
         fab.setOnClickListener { view ->
-            Snackbar.make(view, "Replace with your own action", Snackbar.LENGTH_LONG)
-                    .setAction("Action", null).show()
+            val database = FirebaseDatabase.getInstance()
+            val myRef = database.getReference("partidas")
+            val key = database.getReference("jobs").push().key
+
+            data class dupla(
+            val jogador1: Boolean,
+            val jogador2: Boolean,
+            val pontuacao: Int)
+
+            val users = HashMap<String, dupla>()
+            users.put("nos", dupla(true, true,0))
+            users.put("eles", dupla(true, true, 0))
+            myRef.child("$key").setValue(users)
+
         }
 
     }
