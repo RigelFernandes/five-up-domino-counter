@@ -1,3 +1,12 @@
 <resources>
-    <string name="app_name">Domino Counter</string>
+    <string name="app_name">Five-up Domino Counter</string>
+    <string name="minus">-</string>
+    <string name="plus">+</string>
+    <string name="tab_text_1">Contador</string>
+    <string name="tab_text_2">Partidas</string>
+    <string name="tab_text_3">Ranking</string>
+    <string name="botao_cadastrar">Cadastrar</string>
+    <string name="not_log_in">Nao pode inicair a sessao</string>
+    <string name="action_settings">Configurações</string>
+    <string name="not_firebase_auth">Nao conseguiu autenticar</string>
 </resources>
