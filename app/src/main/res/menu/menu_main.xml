@@ -1,10 +1,14 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    tools:context="com.fiveup.dominocounter.MainActivity">
+    tools:context="com.fiveup.dominocounter.activity.MainActivity">
     <item
-        android:id="@+id/action_settings"
+        android:id="@+id/item_configuracoes"
         android:orderInCategory="100"
         android:title="@string/action_settings"
+        app:showAsAction="never" />
+    <item android:id="@+id/item_sair"
+        android:title="Logout"
+        android:orderInCategory="200"
         app:showAsAction="never" />
 </menu>

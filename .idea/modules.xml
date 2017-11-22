@@ -4,6 +4,7 @@
     <modules>
       <module fileurl="file://$PROJECT_DIR$/app/app.iml" filepath="$PROJECT_DIR$/app/app.iml" />
       <module fileurl="file://$PROJECT_DIR$/five-up-domino-counter.iml" filepath="$PROJECT_DIR$/five-up-domino-counter.iml" />
+      <module fileurl="file://$PROJECT_DIR$/fiveup05.iml" filepath="$PROJECT_DIR$/fiveup05.iml" />
     </modules>
   </component>
 </project>

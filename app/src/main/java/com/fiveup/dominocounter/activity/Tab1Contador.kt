@@ -1,18 +1,13 @@
-package com.fiveup.dominocounter
+package com.fiveup.dominocounter.activity
 
-import android.support.v7.app.AppCompatActivity
 import android.support.v4.app.Fragment
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Button
-import android.widget.TextView
-import android.widget.Toast
+import com.fiveup.dominocounter.R
 import com.google.firebase.database.FirebaseDatabase
 import kotlinx.android.synthetic.main.tab1contador.*
-
-import kotlinx.android.synthetic.main.tab1contador.view.*
 
 class Tab1Contador : Fragment(){
 

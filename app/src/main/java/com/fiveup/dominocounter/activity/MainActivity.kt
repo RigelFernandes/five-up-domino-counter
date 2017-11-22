@@ -1,22 +1,32 @@
-package com.fiveup.dominocounter
+package com.fiveup.dominocounter.activity
 
+import android.content.Intent
 import android.support.design.widget.TabLayout
-import android.support.design.widget.Snackbar
 import android.support.v7.app.AppCompatActivity
 
 import android.support.v4.app.Fragment
 import android.support.v4.app.FragmentManager
 import android.support.v4.app.FragmentPagerAdapter
 import android.os.Bundle
+import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
+import com.fiveup.dominocounter.R
+import com.fiveup.dominocounter.config.ConfiguracaoFirebase
+import com.fiveup.dominocounter.help.Base64Custom
+import com.fiveup.dominocounter.help.Preferencias
+import com.fiveup.dominocounter.model.Usuario
+import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.FirebaseDatabase
 
 import kotlinx.android.synthetic.main.activity_main.*
 
 class MainActivity : AppCompatActivity() {
-
-    /**
+    private var usuarioAutenticacao: FirebaseAuth? = null
+    private var autenticacao: FirebaseAuth? = null;
+    private var identificadorUsuarioLogado: String? = null
+    private var usuario: Usuario? = null
+    /*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               **
      * The [android.support.v4.view.PagerAdapter] that will provide
      * fragments for each of the sections. We use a
      * {@link FragmentPagerAdapter} derivative, which will keep every
@@ -29,6 +39,27 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+
+        usuarioAutenticacao = ConfiguracaoFirebase.getFirebaseAutenticacao()
+
+        var user = usuarioAutenticacao!!.currentUser;
+        Log.d("teste", user?.displayName);
+        Log.d("teste", user?.email);
+
+        val preferencias = Preferencias(this@MainActivity)
+        identificadorUsuarioLogado = Base64Custom.codificarBase64(user?.email)
+        preferencias.salvarDados(identificadorUsuarioLogado);
+
+        usuario = Usuario()
+
+        usuario?.setId(identificadorUsuarioLogado)
+        usuario?.setNome(user?.displayName)
+        usuario?.setEmail(user?.email)
+        usuario?.salvar()
+
+        Log.d("usuariomain", usuario?.id)
+        Log.d("usuariomain", usuario?.email)
+        Log.d("usuariomain", usuario?.nome)
 
         setSupportActionBar(toolbar)
         // Create the adapter that will return a fragment for each of the three
@@ -71,15 +102,26 @@ class MainActivity : AppCompatActivity() {
         // Handle action bar item clicks here. The action bar will
         // automatically handle clicks on the Home/Up button, so long
         // as you specify a parent activity in AndroidManifest.xml.
-        val id = item.itemId
+        when (item.itemId) {
+            R.id.item_sair -> {
+                deslogarUsuario()
+                return true
+            }
+            R.id.item_configuracoes -> {
+                return true
+            }
 
-        if (id == R.id.action_settings) {
-            return true
+
+            else -> return super.onOptionsItemSelected(item)
         }
-
-        return super.onOptionsItemSelected(item)
     }
 
+    fun deslogarUsuario() {
+        usuarioAutenticacao!!.signOut()
+        val intent = Intent(this@MainActivity, LoginActivity::class.java)
+        startActivity(intent)
+        finish()
+    }
 
     /**
      * A [FragmentPagerAdapter] that returns a fragment corresponding to
