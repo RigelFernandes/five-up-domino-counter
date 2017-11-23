@@ -1,4 +1,4 @@
-package com.fiveup.dominocounter
+package com.fiveup.dominocounter.activity
 
 /**
  * Created by rigel on 18/11/17.
@@ -9,6 +9,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import com.fiveup.dominocounter.R
 
 class Tab3Ranking : Fragment(){
 
