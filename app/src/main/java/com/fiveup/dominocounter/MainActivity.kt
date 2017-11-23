@@ -46,15 +46,20 @@ class MainActivity : AppCompatActivity() {
             val myRef = database.getReference("partidas")
             val key = database.getReference("jobs").push().key
 
-            data class dupla(
-            val jogador1: Boolean,
-            val jogador2: Boolean,
-            val pontuacao: Int)
+            data class Partida(
+                    val jogador1: Boolean,
+                    val jogador2: Boolean,
+                    val jogador3: Boolean,
+                    val jogador4: Boolean,
+                    val placar1: Int,
+                    val placar2: Int)
 
-            val users = HashMap<String, dupla>()
-            users.put("nos", dupla(true, true,0))
-            users.put("eles", dupla(true, true, 0))
-            myRef.child("$key").setValue(users)
+            //val partidas = HashMap<String, Partida>()
+            //partidas.put("$key", Partida(true, true,false,false,0,0))
+            //myRef.setValue(partidas)
+
+            myRef.child("$key").setValue(Partida(true,true,false,false,0,0))
+
 
         }
 
