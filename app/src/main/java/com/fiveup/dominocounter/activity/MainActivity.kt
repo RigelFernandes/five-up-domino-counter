@@ -11,7 +11,6 @@ import android.os.Bundle
 import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
-import android.widget.Toast
 import com.fiveup.dominocounter.R
 import com.fiveup.dominocounter.config.ConfiguracaoFirebase
 import com.fiveup.dominocounter.help.Base64Custom
@@ -19,12 +18,9 @@ import com.fiveup.dominocounter.help.Preferencias
 import com.fiveup.dominocounter.model.Usuario
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.FirebaseDatabase
-import android.widget.EditText
 
 
 import kotlinx.android.synthetic.main.activity_main.*
-import android.provider.AlarmClock.EXTRA_MESSAGE
-import com.fiveup.dominocounter.DisplayMessageActivity
 
 
 class MainActivity : AppCompatActivity() {
