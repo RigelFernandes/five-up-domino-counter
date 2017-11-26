@@ -38,7 +38,7 @@ class Tab1Contador : Fragment(){
             val database = FirebaseDatabase.getInstance()
             val myRef = database.getReference("partidas")
 
-            myRef.child("-KzRKANRRYhwCdaMjplI").child("eles").child("pontuacao").setValue("$b")
+            myRef.child("-KzRKANRRYhwCdaMjplI").child("eles").child("pontuacao1").setValue("$b")
         })
 
         minusTeamThem.setOnClickListener({
@@ -52,7 +52,7 @@ class Tab1Contador : Fragment(){
             val database = FirebaseDatabase.getInstance()
             val myRef = database.getReference("partidas")
 
-            myRef.child("-KzRKANRRYhwCdaMjplI").child("eles").child("pontuacao").setValue("$b")
+            myRef.child("-KzRKANRRYhwCdaMjplI").child("eles").child("pontuacao2").setValue("$b")
         })
 
         plusTeamUs.setOnClickListener({
