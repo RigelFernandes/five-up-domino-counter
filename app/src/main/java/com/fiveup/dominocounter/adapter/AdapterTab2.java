@@ -47,8 +47,8 @@ public class AdapterTab2 extends ArrayAdapter<Tab2> {
             TextView localEvento = (TextView) view.findViewById(R.id.tv_placar2);
 
             Tab2 tab2 = contatos.get( position );
-            nomeEvento.setText( tab2.getPlacar1());
-            localEvento.setText( tab2.getPlacar2() );
+            nomeEvento.setText(""+tab2.getPlacar1());
+            localEvento.setText(""+tab2.getPlacar2() );
 
         }
 

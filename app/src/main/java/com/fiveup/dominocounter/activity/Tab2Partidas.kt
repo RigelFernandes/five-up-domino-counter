@@ -78,9 +78,9 @@ class Tab2Partidas : Fragment(){
                 Log.d("Tab2", "entrou")
                 for (objSnapshot in dataSnapshot.children) {
                     Log.d("Tab2", "entrou2")
-                    val e = objSnapshot.getValue<Tab2>(Tab2::class.java)
-                    Log.d("PLacar", e?.placar1)
-                    Log.d("PLacar", e?.placar2)
+                    val e = objSnapshot.getValue(Tab2::class.java)
+           //         Log.d("PLacar", ""+ e?.placar1)
+           //         Log.d("PLacar", e?.placar2)
                     if (e != null) {
                         listPartidas?.add(e)
                     }

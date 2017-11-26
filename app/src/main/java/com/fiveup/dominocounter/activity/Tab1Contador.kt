@@ -23,7 +23,7 @@ class Tab1Contador : Fragment(){
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
+/*
         var a = 0
         var b = 0
 
@@ -82,6 +82,6 @@ class Tab1Contador : Fragment(){
 
             myRef.child("-KzRKANRRYhwCdaMjplI").child("nos").child("pontuacao").setValue("$a")
         })
-
+*/
     }
 }

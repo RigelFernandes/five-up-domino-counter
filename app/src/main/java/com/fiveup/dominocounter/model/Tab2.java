@@ -16,8 +16,8 @@ public class Tab2 {
     private Boolean jogador2;
     private Boolean jogador3;
     private Boolean jogador4;
-    private String placar1;
-    private String placar2;
+    private Long placar1;
+    private Long placar2;
     private String status;
 
     public Tab2() {
@@ -72,19 +72,19 @@ public class Tab2 {
     }
 
 
-        public String getPlacar2() {
+        public Long getPlacar2() {
         return placar2;
     }
 
-    public void setPlacar2(String placar2) {
+    public void setPlacar2(Long placar2) {
         this.placar2 = placar2;
     }
 
-    public String getPlacar1() {
+    public Long getPlacar1() {
         return placar1;
     }
 
-    public void setPlacar1(String placar1) {
+    public void setPlacar1(Long placar1) {
         this.placar1 = placar1;
     }
 }

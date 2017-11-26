@@ -50,8 +50,8 @@ class AdapterTab2Kt(private var activity: Activity, private var items: ArrayList
         }
 
         var partidas = items[position]
-        viewHolder.txtPlacar1?.text = partidas.placar1
-        viewHolder.txtPlacar2?.text = partidas.placar2
+        viewHolder.txtPlacar1?.text = partidas.placar1.toString()
+        viewHolder.txtPlacar2?.text = partidas.placar2.toString()
 
         return view as View
     }
