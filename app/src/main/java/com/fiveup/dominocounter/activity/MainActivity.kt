@@ -97,6 +97,7 @@ class MainActivity : AppCompatActivity() {
             //myRef.setValue(partidas)
 
             myRef.child("$key").setValue(Partida(true,true,false,false,0,0))
+
             //Toast.makeText(this, "asdf", Toast.LENGTH_SHORT).show()
             val intent = Intent(this@MainActivity, DisplayMessageActivity::class.java)
             val message = "$key"
@@ -144,12 +145,6 @@ class MainActivity : AppCompatActivity() {
     inner class SectionsPagerAdapter(fm: FragmentManager) : FragmentPagerAdapter(fm) {
 
         override fun getItem(position: Int): Fragment {
-            /*when (position) {
-                0 -> return Tab1Contador()
-                1 -> return Tab2Partidas()
-                2 -> return Tab3Ranking()
-                else -> return null
-            }*/
             if (position == 0) {
                 return Tab1Contador()
             }

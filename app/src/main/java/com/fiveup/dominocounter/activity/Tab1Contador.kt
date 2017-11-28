@@ -2,6 +2,7 @@ package com.fiveup.dominocounter.activity
 
 import android.support.v4.app.Fragment
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -13,8 +14,9 @@ class Tab1Contador : Fragment(){
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
+        Log.d("Tab1", "Entrou tab 1")
         val rootView = inflater.inflate(R.layout.tab1contador, container, false)
-        return rootView
+            return rootView
 
 
     }
@@ -36,7 +38,7 @@ class Tab1Contador : Fragment(){
             val database = FirebaseDatabase.getInstance()
             val myRef = database.getReference("partidas")
 
-            myRef.child("-KzRKANRRYhwCdaMjplI").child("eles").child("pontuacao").setValue("$b")
+            myRef.child("-KzRKANRRYhwCdaMjplI").child("eles").child("pontuacao1").setValue("$b")
         })
 
         minusTeamThem.setOnClickListener({
@@ -50,7 +52,7 @@ class Tab1Contador : Fragment(){
             val database = FirebaseDatabase.getInstance()
             val myRef = database.getReference("partidas")
 
-            myRef.child("-KzRKANRRYhwCdaMjplI").child("eles").child("pontuacao").setValue("$b")
+            myRef.child("-KzRKANRRYhwCdaMjplI").child("eles").child("pontuacao2").setValue("$b")
         })
 
         plusTeamUs.setOnClickListener({
