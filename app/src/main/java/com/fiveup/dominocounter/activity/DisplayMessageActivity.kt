@@ -1,19 +1,21 @@
 package com.fiveup.dominocounter.activity
 
-import android.content.Context
-import android.support.v7.app.AppCompatActivity
 import android.os.Bundle
-import android.os.PersistableBundle
-import android.util.AttributeSet
-import android.view.View
-import com.google.firebase.database.FirebaseDatabase
+import android.support.v7.app.AppCompatActivity
+import android.util.Log
 import com.fiveup.dominocounter.R
+import com.fiveup.dominocounter.config.ConfiguracaoFirebase
+import com.fiveup.dominocounter.help.Preferencias
+import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.DataSnapshot
 import com.google.firebase.database.DatabaseError
+import com.google.firebase.database.FirebaseDatabase
 import com.google.firebase.database.ValueEventListener
 import kotlinx.android.synthetic.main.activity_display_message.*
 
 class DisplayMessageActivity : AppCompatActivity() {
+    private var identificadorUsuarioLogado: String? = null
+    private var usuarioAutenticacao: FirebaseAuth? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -22,6 +24,12 @@ class DisplayMessageActivity : AppCompatActivity() {
         // Get the Intent that started this activity and extract the string
         val intent = getIntent()
         val key = intent.getStringExtra(MainActivity().EXTRA_MESSAGE)
+
+        val preferencias = Preferencias(this@DisplayMessageActivity)
+        identificadorUsuarioLogado = preferencias.getIdentificador()
+
+        usuarioAutenticacao = ConfiguracaoFirebase.getFirebaseAutenticacao()
+
 
         val database = FirebaseDatabase.getInstance()
         val myRef1 = database.getReference("partidas").child("$key").child("placar1")
@@ -63,8 +71,29 @@ class DisplayMessageActivity : AppCompatActivity() {
             //val tsLong = System.currentTimeMillis() / 1000
             //val ts = tsLong.toString()
 
+            var user = usuarioAutenticacao!!.currentUser;
             val database = FirebaseDatabase.getInstance()
             val myRef = database.getReference("partidas")
+            val myRefRanking = database.getReference("ranking").child(identificadorUsuarioLogado)
+
+            myRefRanking.addListenerForSingleValueEvent(object : ValueEventListener {
+                override fun onDataChange(snapshot: DataSnapshot) {
+                    if (snapshot.hasChild("pontos")) {
+                        Log.d("testelouco", "deu certo")
+                    } else {
+                        carregarChecklist()
+                    }
+                }
+
+                override fun onCancelled(databaseError: DatabaseError) {
+
+                }
+            })
+
+
+            .child("nome").setValue(user?.displayName)
+
+            myRefRanking.child(identificadorUsuarioLogado).child("pontos").setValue(b)
             myRef.child("$key").child("placar1").setValue(b)
         })
 
@@ -73,9 +102,14 @@ class DisplayMessageActivity : AppCompatActivity() {
             //Toast.makeText(this,"$b", Toast.LENGTH_LONG).show()
             //val tsLong = System.currentTimeMillis() / 1000
             //val ts = tsLong.toString()
-
+            var user = usuarioAutenticacao!!.currentUser;
             val database = FirebaseDatabase.getInstance()
             val myRef = database.getReference("partidas")
+            val myRefRanking = database.getReference("ranking")
+            myRefRanking.child(identificadorUsuarioLogado).child("nome").setValue(user?.displayName)
+            myRefRanking.child(identificadorUsuarioLogado).child("pontos").setValue(b)
+
+
 
             myRef.child("$key").child("placar1").setValue(b)
         })

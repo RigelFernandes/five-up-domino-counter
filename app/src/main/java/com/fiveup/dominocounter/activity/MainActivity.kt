@@ -1,13 +1,13 @@
 package com.fiveup.dominocounter.activity
 
-import android.content.Intent
-import android.support.design.widget.TabLayout
-import android.support.v7.app.AppCompatActivity
 
+import android.content.Intent
+import android.os.Bundle
+import android.support.design.widget.TabLayout
 import android.support.v4.app.Fragment
 import android.support.v4.app.FragmentManager
 import android.support.v4.app.FragmentPagerAdapter
-import android.os.Bundle
+import android.support.v7.app.AppCompatActivity
 import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
@@ -18,14 +18,11 @@ import com.fiveup.dominocounter.help.Preferencias
 import com.fiveup.dominocounter.model.Usuario
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.FirebaseDatabase
-
-
 import kotlinx.android.synthetic.main.activity_main.*
 
 
 class MainActivity : AppCompatActivity() {
     private var usuarioAutenticacao: FirebaseAuth? = null
-    private var autenticacao: FirebaseAuth? = null;
     private var identificadorUsuarioLogado: String? = null
     private var usuario: Usuario? = null
     //companion object {
