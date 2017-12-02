@@ -49,15 +49,22 @@ class Tab3Ranking : Fragment(){
 
         eventoDatabase()
         return rootView
-    }private fun eventoDatabase() {
+    }
 
-        valueEventListenerRanking = object : ValueEventListener {
+    private fun eventoDatabase() {
+
+        valueEventListenerRanking    = object : ValueEventListener {
             override fun onDataChange(dataSnapshot: DataSnapshot) {
                 listRanking?.clear()
                 Log.d("Ranking", "entrou")
                 for (objSnapshot in dataSnapshot.children) {
                     val e = objSnapshot.getValue(Ranking::class.java)
-                    //         Log.d("PLacar", ""+ e?.placar1)
+                    if (e != null) {
+                        e.pontos = e.pontos*-1
+                    };
+
+                    databaseReference?.child("teste2")
+                    Log.d("ValorRanking", ""+ e?.pontos)
                     //         Log.d("PLacar", e?.placar2)
                     if (e != null) {
                         listRanking?.add(e)
@@ -79,7 +86,7 @@ class Tab3Ranking : Fragment(){
 
     override fun onStart() {
         super.onStart()
-        databaseReference?.addValueEventListener(valueEventListenerRanking)
+        databaseReference?.orderByChild("pontos")?.addValueEventListener(valueEventListenerRanking)
         Log.i("Ciclo", "onStart")
     }
 

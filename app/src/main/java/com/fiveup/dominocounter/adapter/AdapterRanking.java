@@ -1,10 +1,12 @@
 package com.fiveup.dominocounter.adapter;
 
 import android.content.Context;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import com.fiveup.dominocounter.R;
@@ -39,10 +41,24 @@ public class AdapterRanking extends ArrayAdapter<Ranking> {
             view = inflater.inflate(R.layout.lista_ranking, parent, false);
 
             // recupera elemento para exibição
+            ImageView imageView = (ImageView) view.findViewById(R.id.imageOuro);
+            ImageView imageView2 = (ImageView) view.findViewById(R.id.imagePrata) ;
+            ImageView imageView3 = (ImageView) view.findViewById(R.id.imageBronze) ;
             TextView nome = (TextView) view.findViewById(R.id.tv_nome);
             TextView pontos = (TextView) view.findViewById(R.id.tv_pontos);
-
+            Log.d("TesteAdapter", String.valueOf(position));
             Ranking ranking = contatos.get( position );
+            if (position == 0) {
+                imageView.setVisibility(View.VISIBLE);
+            }
+            if (position == 1) {
+                imageView2.setVisibility(View.VISIBLE);
+            }
+            if (position == 2) {
+                imageView3.setVisibility(View.VISIBLE);
+            }
+
+
             nome.setText(""+ranking.getNome());
             pontos.setText(""+ranking.getPontos() );
 

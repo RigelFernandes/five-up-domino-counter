@@ -2,7 +2,6 @@ package com.fiveup.dominocounter.activity
 
 import android.os.Bundle
 import android.support.v7.app.AppCompatActivity
-import android.util.Log
 import com.fiveup.dominocounter.R
 import com.fiveup.dominocounter.config.ConfiguracaoFirebase
 import com.fiveup.dominocounter.help.Preferencias
@@ -76,7 +75,7 @@ class DisplayMessageActivity : AppCompatActivity() {
             val myRef = database.getReference("partidas")
             val myRefRanking = database.getReference("ranking").child(identificadorUsuarioLogado)
 
-            myRefRanking.addListenerForSingleValueEvent(object : ValueEventListener {
+            /*myRefRanking.addListenerForSingleValueEvent(object : ValueEventListener {
                 override fun onDataChange(snapshot: DataSnapshot) {
                     if (snapshot.hasChild("pontos")) {
                         Log.d("testelouco", "deu certo")
@@ -91,7 +90,7 @@ class DisplayMessageActivity : AppCompatActivity() {
             })
 
 
-            .child("nome").setValue(user?.displayName)
+            .child("nome").setValue(user?.displayName)*/
 
             myRefRanking.child(identificadorUsuarioLogado).child("pontos").setValue(b)
             myRef.child("$key").child("placar1").setValue(b)
