@@ -2,6 +2,10 @@ package com.fiveup.dominocounter.activity
 
 import android.os.Bundle
 import android.support.v7.app.AppCompatActivity
+import android.util.DisplayMetrics
+import android.util.Log
+import android.view.Menu
+import android.view.MenuItem
 import com.fiveup.dominocounter.R
 import com.fiveup.dominocounter.config.ConfiguracaoFirebase
 import com.fiveup.dominocounter.help.Preferencias
@@ -12,9 +16,13 @@ import com.google.firebase.database.FirebaseDatabase
 import com.google.firebase.database.ValueEventListener
 import kotlinx.android.synthetic.main.activity_display_message.*
 
+
+
 class DisplayMessageActivity : AppCompatActivity() {
     private var identificadorUsuarioLogado: String? = null
     private var usuarioAutenticacao: FirebaseAuth? = null
+    var actionVisible: MenuItem? = null
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -24,11 +32,24 @@ class DisplayMessageActivity : AppCompatActivity() {
         val intent = getIntent()
         val key = intent.getStringExtra(MainActivity().EXTRA_MESSAGE)
 
+        val displaymetrics = DisplayMetrics()
+        windowManager.defaultDisplay.getMetrics(displaymetrics)
+        val width = displaymetrics.widthPixels
+        val buttonWidth = width / 2
+
+        Log.d("Teste display", ""+width )
+        Log.d("Teste display",""+buttonWidth )
+
+        plusTeamThem.setPadding(buttonWidth-150,minusTeamThem.paddingTop, minusTeamThem.paddingRight, minusTeamThem.paddingBottom)
+        minusTeamThem.setPadding(buttonWidth-150,minusTeamThem.paddingTop, minusTeamThem.paddingRight, minusTeamThem.paddingBottom)
+        plusTeamUs.setPadding(buttonWidth-150,minusTeamThem.paddingTop, minusTeamThem.paddingRight, minusTeamThem.paddingBottom)
+        minusTeamUs.setPadding(buttonWidth-150,minusTeamThem.paddingTop, minusTeamThem.paddingRight, minusTeamThem.paddingBottom)
+
+
         val preferencias = Preferencias(this@DisplayMessageActivity)
         identificadorUsuarioLogado = preferencias.getIdentificador()
 
         usuarioAutenticacao = ConfiguracaoFirebase.getFirebaseAutenticacao()
-
 
         val database = FirebaseDatabase.getInstance()
         val myRef1 = database.getReference("partidas").child("$key").child("placar1")
@@ -38,6 +59,13 @@ class DisplayMessageActivity : AppCompatActivity() {
                 // whenever data at this location is updated.
                 val value = dataSnapshot.getValue(Long::class.java)
                 counterThem.text = "$value"
+                if (value != null) {
+                    value.toInt()
+                    if (value.toInt() >= 40) {
+                        actionVisible?.setVisible(true)
+                        actionVisible?.setTitleCondensed("Finalizar Partida")
+                    }
+                }
             }
 
             override fun onCancelled(error: DatabaseError) {
@@ -53,6 +81,13 @@ class DisplayMessageActivity : AppCompatActivity() {
                 // whenever data at this location is updated.
                 val value = dataSnapshot.getValue(Long::class.java)
                 counterUs.text = "$value"
+                if (value != null) {
+                    value.toInt()
+                    if (value.toInt() >= 40) {
+                        actionVisible?.setVisible(true)
+                        actionVisible?.setTitleCondensed("Finalizar Partida")
+                    }
+                }
             }
 
             override fun onCancelled(error: DatabaseError) {
@@ -138,6 +173,35 @@ class DisplayMessageActivity : AppCompatActivity() {
 
             myRef.child("$key").child("placar2").setValue(a)
         })
+
+    }
+
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        // Inflate the menu; this adds items to the action bar if it is present.
+        menuInflater.inflate(R.menu.menu_contador, menu)
+
+        actionVisible = menu.findItem(R.id.item_finalizar)
+        return true
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        // Handle action bar item clicks here. The action bar will
+        // automatically handle clicks on the Home/Up button, so long
+        // as you specify a parent activity in AndroidManifest.xml.
+        when (item.itemId) {
+            R.id.item_finalizar -> {
+                val intent = getIntent()
+                val key = intent.getStringExtra(MainActivity().EXTRA_MESSAGE)
+                val database = FirebaseDatabase.getInstance()
+                val myRef = database.getReference("partidas")
+                myRef.child("$key").child("status").setValue("Finalizada")
+
+
+                return true
+            }
+
+            else -> return super.onOptionsItemSelected(item)
+        }
     }
 
     override fun onBackPressed() {

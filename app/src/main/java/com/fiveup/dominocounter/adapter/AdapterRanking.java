@@ -41,6 +41,7 @@ public class AdapterRanking extends ArrayAdapter<Ranking> {
             view = inflater.inflate(R.layout.lista_ranking, parent, false);
 
             // recupera elemento para exibição
+            TextView contador = (TextView) view.findViewById(R.id.tv_contador);
             ImageView imageView = (ImageView) view.findViewById(R.id.imageOuro);
             ImageView imageView2 = (ImageView) view.findViewById(R.id.imagePrata) ;
             ImageView imageView3 = (ImageView) view.findViewById(R.id.imageBronze) ;
@@ -57,6 +58,8 @@ public class AdapterRanking extends ArrayAdapter<Ranking> {
             if (position == 2) {
                 imageView3.setVisibility(View.VISIBLE);
             }
+
+            contador.setText(""+(position+1));
 
 
             nome.setText(""+ranking.getNome());

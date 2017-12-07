@@ -87,7 +87,8 @@ class MainActivity : AppCompatActivity() {
                     val jogador4: Boolean,
                     val placar1: Int,
                     val placar2: Int,
-                    val status: String = "Andamento")
+                    val status: String = "Andamento",
+                    val tsinicial: Long = -1*System.currentTimeMillis())
 
             //val partidas = HashMap<String, Partida>()
             //partidas.put("$key", Partida(true, true,false,false,0,0))
