@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.constraint.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+        <TextView
+            android:id="@+id/textView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Team 1"
+            android:gravity="center"
+            android:textStyle="bold"
+
+         />
+
+        <com.fiveup.dominocounter.help.AutoResizeTextView
+            android:id="@+id/text1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:gravity="center"
+            android:textAlignment="center"
+            android:layout_centerVertical="true"
+            android:maxLines="1"
+         />
+
+        <com.fiveup.dominocounter.help.AutoResizeTextView
+            android:id="@+id/text2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:gravity="center"
+        />
+
+
+        <TextView
+            android:id="@+id/textView2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Team 2"
+            android:gravity="center"
+            android:textStyle="bold"
+         />
+
+        <com.fiveup.dominocounter.help.AutoResizeTextView
+            android:id="@+id/text3"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:gravity="center"
+         />
+
+        <com.fiveup.dominocounter.help.AutoResizeTextView
+            android:id="@+id/text4"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:gravity="center"
+            />
+
+        <EditText
+            android:id="@+id/editPalavra"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+
+            android:hint="Entre aqui com o nome a pesquisar"/>
+
+        <ListView
+            android:id="@+id/listVPesquisa"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+
+            />
+
+
+
+    </LinearLayout>
+</android.support.constraint.ConstraintLayout>

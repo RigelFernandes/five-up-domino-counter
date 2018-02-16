@@ -1,20 +1,30 @@
 package com.fiveup.dominocounter.activity
 
 import android.os.Bundle
+import android.support.v7.app.AlertDialog
 import android.support.v7.app.AppCompatActivity
 import android.util.DisplayMetrics
 import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
+import android.widget.LinearLayout
+import android.widget.Toast
 import com.fiveup.dominocounter.R
 import com.fiveup.dominocounter.config.ConfiguracaoFirebase
 import com.fiveup.dominocounter.help.Preferencias
+import com.fiveup.dominocounter.model.Tab2
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.DataSnapshot
 import com.google.firebase.database.DatabaseError
 import com.google.firebase.database.FirebaseDatabase
 import com.google.firebase.database.ValueEventListener
 import kotlinx.android.synthetic.main.activity_display_message.*
+import java.text.SimpleDateFormat
+import java.util.*
+import java.util.concurrent.TimeUnit
+
+
+
 
 
 
@@ -22,11 +32,16 @@ class DisplayMessageActivity : AppCompatActivity() {
     private var identificadorUsuarioLogado: String? = null
     private var usuarioAutenticacao: FirebaseAuth? = null
     var actionVisible: MenuItem? = null
+    private var partida = Tab2()
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_display_message)
+
+        //       and use variable actionBar instead
+        getSupportActionBar()!!.setDisplayHomeAsUpEnabled(true);
+        getSupportActionBar()!!.setHomeButtonEnabled(true);
 
         // Get the Intent that started this activity and extract the string
         val intent = getIntent()
@@ -52,6 +67,23 @@ class DisplayMessageActivity : AppCompatActivity() {
         usuarioAutenticacao = ConfiguracaoFirebase.getFirebaseAutenticacao()
 
         val database = FirebaseDatabase.getInstance()
+
+        val rootRef = database.reference.child("partidas")
+                .child("$key")
+        rootRef.addListenerForSingleValueEvent(object : ValueEventListener {
+            override fun onDataChange(snapshot: DataSnapshot) {
+                partida = snapshot.getValue(Tab2::class.java)!!
+                Log.d("Valor do tsinicial", partida.tsinicial.toString())
+            }
+
+            override fun onCancelled(databaseError: DatabaseError) {
+
+            }
+        })
+
+
+
+
         val myRef1 = database.getReference("partidas").child("$key").child("placar1")
         myRef1.addValueEventListener(object : ValueEventListener {
             override fun onDataChange(dataSnapshot: DataSnapshot) {
@@ -105,29 +137,10 @@ class DisplayMessageActivity : AppCompatActivity() {
             //val tsLong = System.currentTimeMillis() / 1000
             //val ts = tsLong.toString()
 
-            var user = usuarioAutenticacao!!.currentUser;
             val database = FirebaseDatabase.getInstance()
             val myRef = database.getReference("partidas")
-            val myRefRanking = database.getReference("ranking").child(identificadorUsuarioLogado)
-
-            /*myRefRanking.addListenerForSingleValueEvent(object : ValueEventListener {
-                override fun onDataChange(snapshot: DataSnapshot) {
-                    if (snapshot.hasChild("pontos")) {
-                        Log.d("testelouco", "deu certo")
-                    } else {
-                        carregarChecklist()
-                    }
-                }
-
-                override fun onCancelled(databaseError: DatabaseError) {
-
-                }
-            })
 
 
-            .child("nome").setValue(user?.displayName)*/
-
-            myRefRanking.child(identificadorUsuarioLogado).child("pontos").setValue(b)
             myRef.child("$key").child("placar1").setValue(b)
         })
 
@@ -139,11 +152,6 @@ class DisplayMessageActivity : AppCompatActivity() {
             var user = usuarioAutenticacao!!.currentUser;
             val database = FirebaseDatabase.getInstance()
             val myRef = database.getReference("partidas")
-            val myRefRanking = database.getReference("ranking")
-            myRefRanking.child(identificadorUsuarioLogado).child("nome").setValue(user?.displayName)
-            myRefRanking.child(identificadorUsuarioLogado).child("pontos").setValue(b)
-
-
 
             myRef.child("$key").child("placar1").setValue(b)
         })
@@ -188,15 +196,70 @@ class DisplayMessageActivity : AppCompatActivity() {
         // Handle action bar item clicks here. The action bar will
         // automatically handle clicks on the Home/Up button, so long
         // as you specify a parent activity in AndroidManifest.xml.
+
+        //Timestamp format must be yyyy-MM-dd HH:mm:ss.fffffffff; was '1512760172116'
         when (item.itemId) {
+            android.R.id.home->{
+                Log.d("Botao sair", "pressionado")
+                onBackPressed();
+
+                return true
+            }
+
             R.id.item_finalizar -> {
+
                 val intent = getIntent()
                 val key = intent.getStringExtra(MainActivity().EXTRA_MESSAGE)
                 val database = FirebaseDatabase.getInstance()
                 val myRef = database.getReference("partidas")
                 myRef.child("$key").child("status").setValue("Finalizada")
+                myRef.child("$key").child("tsfinal").setValue(-1*System.currentTimeMillis())
+                val yourmilliseconds = System.currentTimeMillis()
+                val sdf = SimpleDateFormat("yyyy-MM-dd HH:mm:ss")
+                val tsfinal = Date(yourmilliseconds)
+                System.out.println(sdf.format(tsfinal))
 
 
+
+
+                Log.d("Valor do tsinicial fora", partida.tsinicial.toString())
+                val yourmillisecondsInicial = partida.tsinicial.toLong() * - 1
+                val tsinicial = Date(yourmillisecondsInicial)
+                System.out.println(sdf.format(tsinicial))
+
+                val diffInMillisec = tsfinal.getTime() -tsinicial.getTime();
+                var diffInSec = TimeUnit.MILLISECONDS.toSeconds(diffInMillisec);
+                Log.d("Segundos", diffInSec.toString())
+                val seconds = diffInSec % 60;
+                Log.d("Segundos2", seconds.toString())
+                diffInSec /= 60;
+                val minutes =diffInSec % 60;
+                Log.d("minutos", minutes.toString())
+                diffInSec /= 60;
+                val hours = diffInSec % 24;
+
+                //val myRefRanking = database.getReference("ranking").child(identificadorUsuarioLogado)
+
+                val alertDialogTotalvento = AlertDialog.Builder(this@DisplayMessageActivity)
+                val layout = LinearLayout(this)
+
+                var resumo = "A partida teve "+hours+" horas, "+minutes+" minutos e "+seconds+" segundos"
+
+                layout.orientation = LinearLayout.VERTICAL
+
+                alertDialogTotalvento.setTitle("Resumo da Partida")
+                alertDialogTotalvento.setMessage(resumo)
+                alertDialogTotalvento.setCancelable(false)
+
+                alertDialogTotalvento.setNegativeButton("OK") { dialogInterface, i ->
+                        finish()
+                }
+
+                alertDialogTotalvento.setView(layout)
+                alertDialogTotalvento.create()
+                alertDialogTotalvento.show()
+                //val ts = Timestamp.valueOf((System.currentTimeMillis()).toString())
+                //Log.d("teste agora", ts.toString())
                 return true
             }
 
@@ -204,8 +267,15 @@ class DisplayMessageActivity : AppCompatActivity() {
         }
     }
 
+
     override fun onBackPressed() {
-        // Do Here what ever you want do on back press;
-        // Previne que o contador se feche ao clicar
+        super.onBackPressed()
+        Log.d("MainActivity", "onBackPressed")
+        Toast.makeText(this, "onBackPressed", Toast.LENGTH_SHORT).show()
+        val intent = getIntent()
+        val key = intent.getStringExtra(MainActivity().EXTRA_MESSAGE)
+        val database = FirebaseDatabase.getInstance()
+        val myRef = database.getReference("partidas")
+        myRef.child("$key").removeValue()
     }
 }

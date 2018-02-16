@@ -73,7 +73,7 @@ class Tab2Partidas : Fragment(){
                 for (objSnapshot in dataSnapshot.children) {
                     val e = objSnapshot.getValue(Tab2::class.java)
            //         Log.d("PLacar", ""+ e?.placar1)
-           //         Log.d("PLacar", e?.placar2)
+                    Log.d("timestamp inicial", e?.tsinicial.toString())
                     if (e != null) {
                         listPartidas?.add(e)
                     }
@@ -94,7 +94,7 @@ class Tab2Partidas : Fragment(){
 
     override fun onStart() {
         super.onStart()
-        databaseReference?.addValueEventListener(valueEventListenerPartidas)
+        databaseReference?.orderByChild("tsinicial")?.addValueEventListener(valueEventListenerPartidas)
         Log.i("Ciclo", "onStart")
     }
 

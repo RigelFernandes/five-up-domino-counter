@@ -13,7 +13,7 @@ public class AutoResizeTextView extends android.support.v7.widget.AppCompatTextV
 
     private final int mOriginalTextSize;
     private final int mMinTextSize;
-    private final static int sMinSize = 20;
+    private final static int sMinSize = 16;
 
     public AutoResizeTextView(Context context, AttributeSet attrs) {
         super(context, attrs);

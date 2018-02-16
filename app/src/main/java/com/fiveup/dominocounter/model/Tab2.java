@@ -12,48 +12,37 @@ public class Tab2 {
     private String uid;
 
 
-    private Boolean jogador1;
-    private Boolean jogador2;
-    private Boolean jogador3;
-    private Boolean jogador4;
+    private String jogador1;
+    private String jogador2;
+    private String jogador3;
+    private String jogador4;
     private Long placar1;
     private Long placar2;
     private String status;
+    private Long tsinicial;
+    private Long tsfinal;
 
     public Tab2() {
 
     }
-    public Boolean getJogador1() {
-        return jogador1;
+
+    public Long getTsinicial() {
+        return tsinicial;
     }
 
-    public void setJogador1(Boolean jogador1) {
-        this.jogador1 = jogador1;
+    public void setTsinicial(Long tsinicial) {
+        this.tsinicial = tsinicial;
     }
 
-    public Boolean getJogador2() {
-        return jogador2;
+    public Long getTsfinal() {
+        return tsfinal;
     }
 
-    public void setJogador2(Boolean jogador2) {
-        this.jogador2 = jogador2;
+    public void setTsfinal(Long tsfinal) {
+        this.tsfinal = tsfinal;
     }
 
-    public Boolean getJogador3() {
-        return jogador3;
-    }
 
-    public void setJogador3(Boolean jogador3) {
-        this.jogador3 = jogador3;
-    }
-
-    public Boolean getJogador4() {
-        return jogador4;
-    }
-
-    public void setJogador4(Boolean jogador4) {
-        this.jogador4 = jogador4;
-    }
 
     public String getStatus() {
         return status;
@@ -71,8 +60,39 @@ public class Tab2 {
         this.uid = uid;
     }
 
+    public String getJogador1() {
+        return jogador1;
+    }
 
-        public Long getPlacar2() {
+    public void setJogador1(String jogador1) {
+        this.jogador1 = jogador1;
+    }
+
+    public String getJogador2() {
+        return jogador2;
+    }
+
+    public void setJogador2(String jogador2) {
+        this.jogador2 = jogador2;
+    }
+
+    public String getJogador3() {
+        return jogador3;
+    }
+
+    public void setJogador3(String jogador3) {
+        this.jogador3 = jogador3;
+    }
+
+    public String getJogador4() {
+        return jogador4;
+    }
+
+    public void setJogador4(String jogador4) {
+        this.jogador4 = jogador4;
+    }
+
+    public Long getPlacar2() {
         return placar2;
     }
 
@@ -87,4 +107,6 @@ public class Tab2 {
     public void setPlacar1(Long placar1) {
         this.placar1 = placar1;
     }
+
+
 }
