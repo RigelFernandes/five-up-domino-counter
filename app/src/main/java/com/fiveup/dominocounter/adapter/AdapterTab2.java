@@ -38,13 +38,21 @@ public class AdapterTab2 extends ArrayAdapter<Tab2> {
             // Monta view a partir do xml
             view = inflater.inflate(R.layout.lista_tab2, parent, false);
 
-            // recupera elemento para exibição
+            // recupera elemento para exibição TODO recuperar e setar os 4 jogadores
             TextView placar1 = (TextView) view.findViewById(R.id.tv_placar1);
             TextView placar2 = (TextView) view.findViewById(R.id.tv_placar2);
+            TextView jog1 = (TextView) view.findViewById(R.id.tv_jog1);
+            TextView jog2 = (TextView) view.findViewById(R.id.tv_jog2);
+            TextView jog3 = (TextView) view.findViewById(R.id.tv_jog3);
+            TextView jog4 = (TextView) view.findViewById(R.id.tv_jog4);
 
             Tab2 tab2 = contatos.get( position );
             placar1.setText(""+tab2.getPlacar1());
-            placar2.setText(""+tab2.getPlacar2() );
+            placar2.setText(""+tab2.getPlacar2());
+            jog1.setText(""+tab2.getJogador1());
+            jog2.setText(""+tab2.getJogador2());
+            jog3.setText(""+tab2.getJogador3());
+            jog4.setText(""+tab2.getJogador4());
 
         }
 
@@ -52,4 +60,3 @@ public class AdapterTab2 extends ArrayAdapter<Tab2> {
 
     }
 }
-
