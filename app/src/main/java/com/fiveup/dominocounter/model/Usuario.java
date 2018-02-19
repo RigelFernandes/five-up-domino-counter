@@ -15,6 +15,7 @@ public class Usuario {
     private String nome;
     private String email;
     private String senha;
+    private Integer pontos;
 
     public Usuario(){
 
@@ -26,6 +27,14 @@ public class Usuario {
         Log.d("usuario", getNome());
         DatabaseReference referenciaFirebase = ConfiguracaoFirebase.getFirebase();
         referenciaFirebase.child("usuarios").child( getId() ).setValue( this );
+    }
+
+    public Integer getPontos() {
+        return pontos;
+    }
+
+    public void setPontos(Integer pontos) {
+        this.pontos = pontos;
     }
 
     @Exclude

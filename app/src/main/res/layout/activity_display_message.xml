@@ -6,17 +6,18 @@
     android:layout_height="match_parent"
     tools:context="com.fiveup.dominocounter.activity.DisplayMessageActivity">
 
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical">
-
+        <!-- This android:drawableTop="@mipmap/ic_launcher_mais"-->
 
         <Button
             android:id="@+id/plusTeamThem"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/plus"
+            android:drawableLeft="@mipmap/ic_launcher_foreground_mais_peq"
             android:height="160sp"
             tools:layout_editor_absoluteX="148dp"
             tools:layout_editor_absoluteY="402dp" />
@@ -24,11 +25,10 @@
         <Button
             android:id="@+id/minusTeamThem"
             android:layout_width="match_parent"
-            android:layout_height="45dp"
-            android:text="@string/minus"
-            tools:layout_editor_absoluteX="148dp"
-            tools:layout_editor_absoluteY="450dp"
-            tools:ignore="HardcodedText" />
+            android:layout_height="wrap_content"
+            android:height="50sp"
+            android:drawableStart="@mipmap/ic_launcher_foreground_menos_peq"
+            android:drawableLeft="@mipmap/ic_launcher_foreground_menos_peq" />
 
         <TextView
             android:id="@+id/counterThem"
@@ -44,7 +44,7 @@
             android:id="@+id/plusTeamUs"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/plus"
+            android:drawableLeft="@mipmap/ic_launcher_foreground_mais_peq"
             android:height="160sp"
             tools:layout_editor_absoluteX="148dp"
             tools:layout_editor_absoluteY="402dp" />
@@ -53,7 +53,7 @@
             android:id="@+id/minusTeamUs"
             android:layout_width="match_parent"
             android:layout_height="45dp"
-            android:text="@string/minus"
+            android:drawableLeft="@mipmap/ic_launcher_foreground_menos_peq"
             tools:layout_editor_absoluteX="148dp"
             tools:layout_editor_absoluteY="450dp"
             tools:ignore="HardcodedText" />

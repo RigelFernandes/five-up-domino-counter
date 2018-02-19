@@ -15,7 +15,6 @@ import android.widget.ArrayAdapter
 import android.widget.ListView
 import com.fiveup.dominocounter.R
 import com.fiveup.dominocounter.adapter.AdapterTab2
-import com.fiveup.dominocounter.adapter.AdapterTab2Kt
 import com.fiveup.dominocounter.config.ConfiguracaoFirebase
 import com.fiveup.dominocounter.model.Tab2
 import com.google.firebase.database.DataSnapshot
@@ -32,8 +31,7 @@ class Tab2Partidas : Fragment(){
     private var valueEventListenerPartidas: ValueEventListener? = null
     private var listPartidas: ArrayList<Tab2>? = null
     private var databaseReference: DatabaseReference? = null
-    private var databaseReference2: DatabaseReference? = null
-    var adapter: AdapterTab2Kt? = null
+
 
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
@@ -68,19 +66,14 @@ class Tab2Partidas : Fragment(){
 
     private fun eventoDatabase() {
 
-
-        //Log.d("Valor",identificadorUsuarioLogado);
-        Log.d("Tab2", "aqiu chegiu")
-
         valueEventListenerPartidas = object : ValueEventListener {
             override fun onDataChange(dataSnapshot: DataSnapshot) {
                 listPartidas?.clear()
                 Log.d("Tab2", "entrou")
                 for (objSnapshot in dataSnapshot.children) {
-                    Log.d("Tab2", "entrou2")
                     val e = objSnapshot.getValue(Tab2::class.java)
            //         Log.d("PLacar", ""+ e?.placar1)
-           //         Log.d("PLacar", e?.placar2)
+                    Log.d("timestamp inicial", e?.tsinicial.toString())
                     if (e != null) {
                         listPartidas?.add(e)
                     }
@@ -101,7 +94,7 @@ class Tab2Partidas : Fragment(){
 
     override fun onStart() {
         super.onStart()
-        databaseReference?.addValueEventListener(valueEventListenerPartidas)
+        databaseReference?.orderByChild("tsinicial")?.addValueEventListener(valueEventListenerPartidas)
         Log.i("Ciclo", "onStart")
     }
 
