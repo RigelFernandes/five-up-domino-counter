@@ -45,6 +45,10 @@ class ChamaPartida : AppCompatActivity() {
 
     //companion object {
     val EXTRA_MESSAGE = "com.fiveup.dominocounter.MESSAGE"
+    val EXTRA_JOG1 = "com.fiveup.dominocounter.JOG1"
+    val EXTRA_JOG2 = "com.fiveup.dominocounter.JOG2"
+    val EXTRA_JOG3 = "com.fiveup.dominocounter.JOG3"
+    val EXTRA_JOG4 = "com.fiveup.dominocounter.JOG4"
     //}
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -208,14 +212,21 @@ class ChamaPartida : AppCompatActivity() {
                     //Toast.makeText(this, "asdf", Toast.LENGTH_SHORT).show()
                     val intent = Intent(this@ChamaPartida, DisplayMessageActivity::class.java)
                     val message = "$key"
-                    /*listParametrosPartida.add("$key" )
+                    val jog1 = text1
+                    val jog2 = text2
+                    val jog3 = text3
+                    val jog4 = text4
+                    listParametrosPartida.add("$key" )
                     listParametrosPartida.add(text1!!.text as String)
                     listParametrosPartida.add(text2!!.text as String)
                     listParametrosPartida.add(text3!!.text as String)
                     listParametrosPartida.add(text4!!.text as String)
 
-                    intent.putStringArrayListExtra(EXTRA_MESSAGE, listParametrosPartida)*/
+                    //intent.putStringArrayListExtra(EXTRA_MESSAGE, listParametrosPartida)
                     intent.putExtra(EXTRA_MESSAGE, message)
+                    /*intent.putExtra(EXTRA_JOG2, jog2)
+                    intent.putExtra(EXTRA_JOG3, jog3)
+                    intent.putExtra(EXTRA_JOG4, jog4)*/
                     startActivity(intent)
                     finish()
                 }

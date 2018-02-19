@@ -26,6 +26,10 @@ class MainActivity : AppCompatActivity() {
     private var usuario: Usuario? = null
     //companion object {
         val EXTRA_MESSAGE = "com.fiveup.dominocounter.MESSAGE"
+        val EXTRA_JOG1 = "com.fiveup.dominocounter.MESSAGE"
+        val EXTRA_JOG2 = "com.fiveup.dominocounter.MESSAGE"
+        val EXTRA_JOG3 = "com.fiveup.dominocounter.MESSAGE"
+        val EXTRA_JOG4 = "com.fiveup.dominocounter.MESSAGE"
     //}
 
     /*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               **

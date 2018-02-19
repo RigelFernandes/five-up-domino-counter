@@ -11,17 +11,21 @@ import android.widget.LinearLayout
 import android.widget.Toast
 import com.fiveup.dominocounter.R
 import com.fiveup.dominocounter.config.ConfiguracaoFirebase
+import com.fiveup.dominocounter.help.Base64Custom
 import com.fiveup.dominocounter.help.Preferencias
 import com.fiveup.dominocounter.model.Tab2
 import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.database.DataSnapshot
-import com.google.firebase.database.DatabaseError
-import com.google.firebase.database.FirebaseDatabase
-import com.google.firebase.database.ValueEventListener
+import com.google.firebase.database.*
 import kotlinx.android.synthetic.main.activity_display_message.*
 import java.text.SimpleDateFormat
 import java.util.*
 import java.util.concurrent.TimeUnit
+import com.google.firebase.database.DatabaseReference
+
+
+//import javax.swing.UIManager.put
+
+
 
 
 
@@ -219,8 +223,108 @@ class DisplayMessageActivity : AppCompatActivity() {
                 val tsfinal = Date(yourmilliseconds)
                 System.out.println(sdf.format(tsfinal))
 
+                // ler placar1 e placar2
+                val myRef1 = database.getReference("partidas").child("$key")
+                myRef1.addListenerForSingleValueEvent(object : ValueEventListener {
+                    override fun onDataChange(dataSnapshot: DataSnapshot) {
+                        val placar1 = dataSnapshot.child("placar1").getValue(Long::class.java)
+                        val placar2 = dataSnapshot.child("placar2").getValue(Long::class.java)
+
+                        val jogador1 = dataSnapshot.child("jogador1").getValue(String::class.java)
+                        val jogador2 = dataSnapshot.child("jogador2").getValue(String::class.java)
+                        val jogador3 = dataSnapshot.child("jogador3").getValue(String::class.java)
+                        val jogador4 = dataSnapshot.child("jogador4").getValue(String::class.java)
+
+                        // incrementar placar
+                        if (placar1!! > placar2!!){
+                            val jog1 = Base64Custom.codificarBase64(jogador1)
+                            val jog2 = Base64Custom.codificarBase64(jogador2)
+
+                            val ref1 = database.getReference("ranking")
+                            val jog1ref = ref1.child("$jog1").child("pontos")
+                            val jog2ref = ref1.child("$jog2").child("pontos")
+
+                            jog1ref.addListenerForSingleValueEvent(object : ValueEventListener {
+                                override fun onDataChange(dataSnapshot: DataSnapshot) {
+                                    var pontos1 = dataSnapshot.getValue(Long::class.java)
+                                    if (placar2!! < 20) {
+                                        pontos1 = pontos1!! - 2
+                                    }
+                                    else {
+                                        pontos1 = pontos1!! - 1
+                                    }
+                                    jog1ref.setValue(pontos1)
+                                }
+                                override fun onCancelled(databaseError: DatabaseError) {
+                                    // ...
+                                }
+                                })
+
+                            jog2ref.addListenerForSingleValueEvent(object : ValueEventListener {
+                                override fun onDataChange(dataSnapshot: DataSnapshot) {
+                                    var pontos1 = dataSnapshot.getValue(Long::class.java)
+                                    if (placar2!! < 20) {
+                                        pontos1 = pontos1!! - 2
+                                    }
+                                    else {
+                                        pontos1 = pontos1!! - 1
+                                    }
+                                    jog2ref.setValue(pontos1)
+                                }
+                                override fun onCancelled(databaseError: DatabaseError) {
+                                    // ...
+                                }
+                            })
 
 
+                        }
+                        else if(placar1!! < placar2!!) {
+                            val jog3 = Base64Custom.codificarBase64(jogador3)
+                            val jog4 = Base64Custom.codificarBase64(jogador4)
+
+
+                            val ref1 = database.getReference("ranking")
+                            val jog3ref = ref1.child("$jog3").child("pontos")
+                            val jog4ref = ref1.child("$jog4").child("pontos")
+
+                            jog3ref.addListenerForSingleValueEvent(object : ValueEventListener {
+                                override fun onDataChange(dataSnapshot: DataSnapshot) {
+                                    var pontos1 = dataSnapshot.getValue(Long::class.java)
+                                    if (placar1!! < 20) {
+                                        pontos1 = pontos1!! - 2
+                                    }
+                                    else {
+                                        pontos1 = pontos1!! - 1
+                                    }
+                                    jog3ref.setValue(pontos1)
+                                }
+                                override fun onCancelled(databaseError: DatabaseError) {
+                                    // ...
+                                }
+                            })
+
+                            jog4ref.addListenerForSingleValueEvent(object : ValueEventListener {
+                                override fun onDataChange(dataSnapshot: DataSnapshot) {
+                                    var pontos1 = dataSnapshot.getValue(Long::class.java)
+                                    if (placar1!! < 20) {
+                                        pontos1 = pontos1!! - 2
+                                    }
+                                    else {
+                                        pontos1 = pontos1!! - 1
+                                    }
+                                    jog4ref.setValue(pontos1)
+                                }
+                                override fun onCancelled(databaseError: DatabaseError) {
+                                    // ...
+                                }
+                            })
+                        }
+                    }
+
+                    override fun onCancelled(databaseError: DatabaseError) {
+                        // ...
+                    }
+                })
 
                 Log.d("Valor do tsinicial fora", partida.tsinicial.toString())
                 val yourmillisecondsInicial = partida.tsinicial.toLong() * - 1
