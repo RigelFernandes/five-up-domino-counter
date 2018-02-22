@@ -1,42 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:orientation="horizontal"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
-    <LinearLayout
-        xmlns:android="http://schemas.android.com/apk/res/android"
+
+    <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
         xmlns:app="http://schemas.android.com/apk/res-auto"
-        android:orientation="vertical"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content">
-
-        <com.fiveup.dominocounter.help.AutoResizeTextView
-            xmlns:android="http://schemas.android.com/apk/res/android"
-            android:text="Teammmmmmmmmmmmmmmmmmmmmmmmmm 1"
-            android:layout_width="match_parent"
-            app:autoSizeTextType="uniform"
-            app:autoSizeMinTextSize="12sp"
-            app:autoSizeMaxTextSize="100sp"
-            android:layout_height="30dp"
-            android:textColor="@android:color/black"
-            android:maxLines="1"
-            android:layout_marginLeft="5dp"
-            app:autoSizeStepGranularity="2sp" />
-
-        <TextView
-            android:id="@+id/tv_placar1"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="0000"
-            android:textColor="@android:color/black"
-            android:textSize="20sp" />
-    </LinearLayout>
-
-    <Space
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_weight="1" />
+        android:orientation="vertical">
 
+        <TextView
+            android:id="@+id/tv_jog1"
+            android:layout_width="120dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:maxLength="10"
+            android:text="jog1"
+            android:textColor="@android:color/black"
+            android:textSize="20sp" />
+
+        <TextView
+            android:id="@+id/tv_jog2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:maxLength="10"
+            android:text="jog2"
+            android:textColor="@android:color/black"
+            android:textSize="20sp" />
+
+    </LinearLayout>
+
+
+    <TextView
+        android:id="@+id/tv_placar1"
+        android:layout_width="4dp"
+        android:layout_height="50dp"
+        android:layout_weight="1"
+        android:text="00"
+        android:textAlignment="center"
+        android:textColor="@android:color/black"
+        android:textSize="20sp" />
 
     <ImageView
         android:id="@+id/icone"
@@ -52,10 +58,15 @@
         android:textAlignment="center" />
 
 
-    <Space
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_weight="1" />
+    <TextView
+        android:id="@+id/tv_placar2"
+        android:layout_width="4dp"
+        android:layout_height="50dp"
+        android:layout_weight="1"
+        android:text="00"
+        android:textAlignment="center"
+        android:textColor="@android:color/black"
+        android:textSize="20sp" />
 
     <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
         android:orientation="vertical"
@@ -63,19 +74,26 @@
         android:layout_height="wrap_content">
 
         <TextView
-            android:text="Team 2"
-            android:layout_width="wrap_content"
+            android:id="@+id/tv_jog3"
+            android:layout_width="120dp"
             android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:maxLength="10"
+            android:text="jog3"
+            android:textAlignment="textEnd"
             android:textColor="@android:color/black"
             android:textSize="20sp" />
 
         <TextView
-            android:id="@+id/tv_placar2"
-            android:layout_width="wrap_content"
+            android:id="@+id/tv_jog4"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="1qqqq"
+            android:maxLength="10"
+            android:text="jog4"
+            android:textAlignment="textEnd"
             android:textColor="@android:color/black"
             android:textSize="20sp" />
+
     </LinearLayout>
 
 

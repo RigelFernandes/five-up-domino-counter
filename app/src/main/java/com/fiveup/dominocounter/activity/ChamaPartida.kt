@@ -16,6 +16,7 @@ import android.widget.ListView
 import com.fiveup.dominocounter.R
 import com.fiveup.dominocounter.config.ConfiguracaoFirebase
 import com.fiveup.dominocounter.help.AutoResizeTextView
+import com.fiveup.dominocounter.help.Base64Custom
 import com.fiveup.dominocounter.model.Usuario
 import com.google.firebase.database.*
 import java.util.*
@@ -209,6 +210,7 @@ class ChamaPartida : AppCompatActivity() {
 
                     myRef.child("$key").setValue(Partida(text1!!.text as String,text2!!.text as String,text3!!.text as String,text4!!.text as String,0,0))
 
+
                     //Toast.makeText(this, "asdf", Toast.LENGTH_SHORT).show()
                     val intent = Intent(this@ChamaPartida, DisplayMessageActivity::class.java)
                     val message = "$key"
@@ -228,6 +230,72 @@ class ChamaPartida : AppCompatActivity() {
                     intent.putExtra(EXTRA_JOG3, jog3)
                     intent.putExtra(EXTRA_JOG4, jog4)*/
                     startActivity(intent)
+
+                    val myReff = database.getReference("ranking")
+                    val myRefuser = database.getReference("usuarios")
+
+                    val jog1hash = Base64Custom.codificarBase64(text1!!.text as String)
+                    val jog2hash = Base64Custom.codificarBase64(text2!!.text as String)
+                    val jog3hash = Base64Custom.codificarBase64(text3!!.text as String)
+                    val jog4hash = Base64Custom.codificarBase64(text4!!.text as String)
+
+                    /*myRefuser.addListenerForSingleValueEvent(object : ValueEventListener {
+                        override fun onDataChange(dataSnapshot: DataSnapshot) {
+                            if (dataSnapshot.hasChild(jog1hash)) {
+                                val nome1 = dataSnapshot.child("$jog1hash").getValue(String::class.java)
+                            }
+                            if (dataSnapshot.hasChild(jog2hash)) {
+                                val nome2 = dataSnapshot.child("$jog2hash").getValue(String::class.java)
+                            }
+                            if (dataSnapshot.hasChild(jog3hash)) {
+                                val nome3 = dataSnapshot.child("$jog3hash").getValue(String::class.java)
+                            }
+                            if (dataSnapshot.hasChild(jog4hash)) {
+                                val nome4 = dataSnapshot.child("$jog4hash").getValue(String::class.java)
+                            }
+                        }
+                        override fun onCancelled(databaseError: DatabaseError) {
+                            // ...
+                        }
+                    })*/
+                    //val partidas = HashMap<String, Partida>()
+                    //partidas.put("$key", Partida(true, true,false,false,0,0))
+                    //myRef.setValue(partidas)
+                    myReff.addListenerForSingleValueEvent(object : ValueEventListener {
+                        override fun onDataChange(dataSnapshot: DataSnapshot) {
+                            if (dataSnapshot.hasChild(jog1hash)) {
+                            }
+                            else{
+                                myReff.child(jog1hash).child("pontos").setValue(0)
+                                myReff.child(jog1hash).child("nome").setValue(text1!!.text as String)
+                            }
+
+                            if (dataSnapshot.hasChild(jog2hash)) {
+                            }
+                            else{
+                                myReff.child(jog2hash).child("pontos").setValue(0)
+                                myReff.child(jog2hash).child("nome").setValue(text2!!.text as String)
+                            }
+
+                            if (dataSnapshot.hasChild(jog3hash)) {
+                            }
+                            else{
+                                myReff.child(jog3hash).child("pontos").setValue(0)
+                                myReff.child(jog3hash).child("nome").setValue(text3!!.text as String)
+                            }
+
+                            if (dataSnapshot.hasChild(jog4hash)) {
+                            }
+                            else{
+                                myReff.child(jog4hash).child("pontos").setValue(0)
+                                myReff.child(jog4hash).child("nome").setValue(text4!!.text as String)
+                            }
+                        }
+                        override fun onCancelled(databaseError: DatabaseError) {
+                            // ...
+                        }
+                    })
+
                     finish()
                 }
                 return true
