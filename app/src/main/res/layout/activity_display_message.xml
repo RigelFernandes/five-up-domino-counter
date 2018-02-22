@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:keepScreenOn="true"
+    tools:context="com.fiveup.dominocounter.activity.DisplayMessageActivity">
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+        <!-- This android:drawableTop="@mipmap/ic_launcher_mais"-->
+
+        <Button
+            android:id="@+id/plusTeamThem"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:drawableLeft="@mipmap/ic_launcher_foreground_mais_peq"
+            android:height="160sp"
+            tools:layout_editor_absoluteX="148dp"
+            tools:layout_editor_absoluteY="402dp" />
+
+        <Button
+            android:id="@+id/minusTeamThem"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:height="50sp"
+            android:drawableStart="@mipmap/ic_launcher_foreground_menos_peq"
+            android:drawableLeft="@mipmap/ic_launcher_foreground_menos_peq" />
+
+        <TextView
+            android:id="@+id/counterThem"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="32sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <Button
+            android:id="@+id/plusTeamUs"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:drawableLeft="@mipmap/ic_launcher_foreground_mais_peq"
+            android:height="160sp"
+            tools:layout_editor_absoluteX="148dp"
+            tools:layout_editor_absoluteY="402dp" />
+
+        <Button
+            android:id="@+id/minusTeamUs"
+            android:layout_width="match_parent"
+            android:layout_height="45dp"
+            android:drawableLeft="@mipmap/ic_launcher_foreground_menos_peq"
+            tools:layout_editor_absoluteX="148dp"
+            tools:layout_editor_absoluteY="450dp"
+            tools:ignore="HardcodedText" />
+
+        <TextView
+            android:id="@+id/counterUs"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="32sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </LinearLayout>
+
+</android.support.constraint.ConstraintLayout>

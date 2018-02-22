@@ -1,13 +1,13 @@
 package com.fiveup.dominocounter.activity
 
-import android.content.Intent
-import android.support.design.widget.TabLayout
-import android.support.v7.app.AppCompatActivity
 
+import android.content.Intent
+import android.os.Bundle
+import android.support.design.widget.TabLayout
 import android.support.v4.app.Fragment
 import android.support.v4.app.FragmentManager
 import android.support.v4.app.FragmentPagerAdapter
-import android.os.Bundle
+import android.support.v7.app.AppCompatActivity
 import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
@@ -17,15 +17,21 @@ import com.fiveup.dominocounter.help.Base64Custom
 import com.fiveup.dominocounter.help.Preferencias
 import com.fiveup.dominocounter.model.Usuario
 import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.database.FirebaseDatabase
-
 import kotlinx.android.synthetic.main.activity_main.*
+
 
 class MainActivity : AppCompatActivity() {
     private var usuarioAutenticacao: FirebaseAuth? = null
-    private var autenticacao: FirebaseAuth? = null;
     private var identificadorUsuarioLogado: String? = null
     private var usuario: Usuario? = null
+    //companion object {
+        val EXTRA_MESSAGE = "com.fiveup.dominocounter.MESSAGE"
+        val EXTRA_JOG1 = "com.fiveup.dominocounter.MESSAGE"
+        val EXTRA_JOG2 = "com.fiveup.dominocounter.MESSAGE"
+        val EXTRA_JOG3 = "com.fiveup.dominocounter.MESSAGE"
+        val EXTRA_JOG4 = "com.fiveup.dominocounter.MESSAGE"
+    //}
+
     /*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               **
      * The [android.support.v4.view.PagerAdapter] that will provide
      * fragments for each of the sections. We use a
@@ -73,24 +79,35 @@ class MainActivity : AppCompatActivity() {
         tabs.addOnTabSelectedListener(TabLayout.ViewPagerOnTabSelectedListener(container))
 
         fab.setOnClickListener { view ->
-            val database = FirebaseDatabase.getInstance()
+            /*val database = FirebaseDatabase.getInstance()
             val myRef = database.getReference("partidas")
             val key = database.getReference("jobs").push().key
 
-            data class dupla(
-            val jogador1: Boolean,
-            val jogador2: Boolean,
-            val pontuacao: Int)
+            data class Partida(
+                    val jogador1: Boolean,
+                    val jogador2: Boolean,
+                    val jogador3: Boolean,
+                    val jogador4: Boolean,
+                    val placar1: Int,
+                    val placar2: Int,
+                    val status: String = "Andamento",
+                    val tsinicial: Long = -1*System.currentTimeMillis(),
+                    val tsfinal: Long = 0)*/
 
-            val users = HashMap<String, dupla>()
-            users.put("nos", dupla(true, true,0))
-            users.put("eles", dupla(true, true, 0))
-            myRef.child("$key").setValue(users)
+            //val partidas = HashMap<String, Partida>()
+            //partidas.put("$key", Partida(true, true,false,false,0,0))
+            //myRef.setValue(partidas)
 
+            //myRef.child("$key").setValue(Partida(true,true,false,false,0,0))
+
+            //Toast.makeText(this, "asdf", Toast.LENGTH_SHORT).show()
+            val intent = Intent(this@MainActivity, ChamaPartida::class.java)
+            //val message = "$key"
+            //intent.putExtra(EXTRA_MESSAGE, message)
+            startActivity(intent)
         }
 
     }
-
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         // Inflate the menu; this adds items to the action bar if it is present.
@@ -130,12 +147,6 @@ class MainActivity : AppCompatActivity() {
     inner class SectionsPagerAdapter(fm: FragmentManager) : FragmentPagerAdapter(fm) {
 
         override fun getItem(position: Int): Fragment {
-            /*when (position) {
-                0 -> return Tab1Contador()
-                1 -> return Tab2Partidas()
-                2 -> return Tab3Ranking()
-                else -> return null
-            }*/
             if (position == 0) {
                 return Tab1Contador()
             }
