@@ -21,6 +21,9 @@ import java.text.SimpleDateFormat
 import java.util.*
 import java.util.concurrent.TimeUnit
 import com.google.firebase.database.DatabaseReference
+import android.media.MediaPlayer
+
+
 
 
 //import javax.swing.UIManager.put
@@ -86,7 +89,7 @@ class DisplayMessageActivity : AppCompatActivity() {
         })
 
 
-
+        val mp = MediaPlayer.create(applicationContext, R.raw.horn)
 
         val myRef1 = database.getReference("partidas").child("$key").child("placar1")
         myRef1.addValueEventListener(object : ValueEventListener {
@@ -97,6 +100,9 @@ class DisplayMessageActivity : AppCompatActivity() {
                 counterThem.text = "$value"
                 if (value != null) {
                     value.toInt()
+                    if (value.toInt() == 40) {
+                     mp.start()
+                    }
                     if (value.toInt() >= 40) {
                         actionVisible?.setVisible(true)
                         actionVisible?.setTitleCondensed("Finalizar Partida")
@@ -119,6 +125,9 @@ class DisplayMessageActivity : AppCompatActivity() {
                 counterUs.text = "$value"
                 if (value != null) {
                     value.toInt()
+                    if (value.toInt() == 40) {
+                        mp.start()
+                    }
                     if (value.toInt() >= 40) {
                         actionVisible?.setVisible(true)
                         actionVisible?.setTitleCondensed("Finalizar Partida")
@@ -247,7 +256,7 @@ class DisplayMessageActivity : AppCompatActivity() {
                             jog1ref.addListenerForSingleValueEvent(object : ValueEventListener {
                                 override fun onDataChange(dataSnapshot: DataSnapshot) {
                                     var pontos1 = dataSnapshot.getValue(Long::class.java)
-                                    if (placar2!! < 20) {
+                                    if (placar2!! < 21) {
                                         pontos1 = pontos1!! - 2
                                     }
                                     else {
@@ -263,7 +272,7 @@ class DisplayMessageActivity : AppCompatActivity() {
                             jog2ref.addListenerForSingleValueEvent(object : ValueEventListener {
                                 override fun onDataChange(dataSnapshot: DataSnapshot) {
                                     var pontos1 = dataSnapshot.getValue(Long::class.java)
-                                    if (placar2!! < 20) {
+                                    if (placar2!! < 21) {
                                         pontos1 = pontos1!! - 2
                                     }
                                     else {
@@ -290,7 +299,7 @@ class DisplayMessageActivity : AppCompatActivity() {
                             jog3ref.addListenerForSingleValueEvent(object : ValueEventListener {
                                 override fun onDataChange(dataSnapshot: DataSnapshot) {
                                     var pontos1 = dataSnapshot.getValue(Long::class.java)
-                                    if (placar1!! < 20) {
+                                    if (placar1!! < 21) {
                                         pontos1 = pontos1!! - 2
                                     }
                                     else {
@@ -306,7 +315,7 @@ class DisplayMessageActivity : AppCompatActivity() {
                             jog4ref.addListenerForSingleValueEvent(object : ValueEventListener {
                                 override fun onDataChange(dataSnapshot: DataSnapshot) {
                                     var pontos1 = dataSnapshot.getValue(Long::class.java)
-                                    if (placar1!! < 20) {
+                                    if (placar1!! < 21) {
                                         pontos1 = pontos1!! - 2
                                     }
                                     else {
