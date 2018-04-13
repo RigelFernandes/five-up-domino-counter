@@ -88,6 +88,27 @@ class DisplayMessageActivity : AppCompatActivity() {
             }
         })
 
+        val myjog1 = database.getReference("partidas").child("$key")
+        myjog1.addValueEventListener(object : ValueEventListener {
+            override fun onDataChange(dataSnapshot: DataSnapshot) {
+                // This method is called once with the initial value and again
+                // whenever data at this location is updated.
+                val value1 = dataSnapshot.child("jogador1").getValue(String::class.java)
+                val value2 = dataSnapshot.child("jogador2").getValue(String::class.java)
+                val value3 = dataSnapshot.child("jogador3").getValue(String::class.java)
+                val value4 = dataSnapshot.child("jogador4").getValue(String::class.java)
+
+
+                plusTeamThem.text = "$value1 \n $value2"
+                plusTeamUs.text = "$value3 \n $value4"
+
+            }
+
+            override fun onCancelled(error: DatabaseError) {
+                // Failed to read value
+                //Log.w(TAG, "Failed to read value.", error.toException())
+            }
+        })
 
         val mp = MediaPlayer.create(applicationContext, R.raw.horn)
 
@@ -98,6 +119,7 @@ class DisplayMessageActivity : AppCompatActivity() {
                 // whenever data at this location is updated.
                 val value = dataSnapshot.getValue(Long::class.java)
                 counterThem.text = "$value"
+
                 if (value != null) {
                     value.toInt()
                     if (value.toInt() == 40) {
