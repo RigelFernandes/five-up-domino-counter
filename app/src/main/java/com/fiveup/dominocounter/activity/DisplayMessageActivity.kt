@@ -22,6 +22,9 @@ import java.util.*
 import java.util.concurrent.TimeUnit
 import com.google.firebase.database.DatabaseReference
 import android.media.MediaPlayer
+import android.content.DialogInterface
+
+
 
 
 
@@ -404,13 +407,27 @@ class DisplayMessageActivity : AppCompatActivity() {
 
 
     override fun onBackPressed() {
-        super.onBackPressed()
-        Log.d("MainActivity", "onBackPressed")
-        Toast.makeText(this, "onBackPressed", Toast.LENGTH_SHORT).show()
-        val intent = getIntent()
-        val key = intent.getStringExtra(MainActivity().EXTRA_MESSAGE)
-        val database = FirebaseDatabase.getInstance()
-        val myRef = database.getReference("partidas")
-        myRef.child("$key").removeValue()
-    }
+
+        val alertConfirmationBox = AlertDialog.Builder(this@DisplayMessageActivity)
+        alertConfirmationBox.setTitle("Delete?")
+        alertConfirmationBox.setMessage("Are you sure you want to delete this match?")
+
+        alertConfirmationBox.setPositiveButton("Yes", DialogInterface.OnClickListener { dialog, which ->
+            super.onBackPressed()
+            Log.d("MainActivity", "onBackPressed")
+            Toast.makeText(this, "Match Erased!", Toast.LENGTH_LONG).show()
+            val intent = getIntent()
+            val key = intent.getStringExtra(MainActivity().EXTRA_MESSAGE)
+            val database = FirebaseDatabase.getInstance()
+            val myRef = database.getReference("partidas")
+            myRef.child("$key").removeValue()
+
+        })
+
+        alertConfirmationBox.setNegativeButton("No", DialogInterface.OnClickListener { dialog, which -> dialog.dismiss() })
+
+        alertConfirmationBox.show()
+
+        }
+
 }
