@@ -2,7 +2,7 @@
     <string name="app_name">Five-up Domino Counter</string>
     <string name="minus">-</string>
     <string name="plus">+</string>
-    <string name="tab_text_1">Contador</string>
+    <string name="tab_text_1">Minhas Partidas</string>
     <string name="tab_text_2">Partidas</string>
     <string name="tab_text_3">Ranking</string>
     <string name="botao_cadastrar">Cadastrar</string>
