@@ -267,6 +267,12 @@ class ChamaPartida : AppCompatActivity() {
                             }
                             else{
                                 myReff.child(jog1hash).child("pontos").setValue(0)
+                                myReff.child(jog1hash).child("placarpro").setValue(0)
+                                myReff.child(jog1hash).child("placarcontra").setValue(0)
+                                myReff.child(jog1hash).child("partidaganha").setValue(0)
+                                myReff.child(jog1hash).child("partidaperdida").setValue(0)
+                                myReff.child(jog1hash).child("capotepro").setValue(0)
+                                myReff.child(jog1hash).child("capotecontra").setValue(0)
                                 myReff.child(jog1hash).child("nome").setValue(text1!!.text as String)
                             }
 
@@ -274,6 +280,12 @@ class ChamaPartida : AppCompatActivity() {
                             }
                             else{
                                 myReff.child(jog2hash).child("pontos").setValue(0)
+                                myReff.child(jog2hash).child("placarpro").setValue(0)
+                                myReff.child(jog2hash).child("placarcontra").setValue(0)
+                                myReff.child(jog2hash).child("partidaganha").setValue(0)
+                                myReff.child(jog2hash).child("partidaperdida").setValue(0)
+                                myReff.child(jog2hash).child("capotepro").setValue(0)
+                                myReff.child(jog2hash).child("capotecontra").setValue(0)
                                 myReff.child(jog2hash).child("nome").setValue(text2!!.text as String)
                             }
 
@@ -281,6 +293,12 @@ class ChamaPartida : AppCompatActivity() {
                             }
                             else{
                                 myReff.child(jog3hash).child("pontos").setValue(0)
+                                myReff.child(jog3hash).child("placarpro").setValue(0)
+                                myReff.child(jog3hash).child("placarcontra").setValue(0)
+                                myReff.child(jog3hash).child("partidaganha").setValue(0)
+                                myReff.child(jog3hash).child("partidaperdida").setValue(0)
+                                myReff.child(jog3hash).child("capotepro").setValue(0)
+                                myReff.child(jog3hash).child("capotecontra").setValue(0)
                                 myReff.child(jog3hash).child("nome").setValue(text3!!.text as String)
                             }
 
@@ -288,6 +306,12 @@ class ChamaPartida : AppCompatActivity() {
                             }
                             else{
                                 myReff.child(jog4hash).child("pontos").setValue(0)
+                                myReff.child(jog4hash).child("placarpro").setValue(0)
+                                myReff.child(jog4hash).child("placarcontra").setValue(0)
+                                myReff.child(jog4hash).child("partidaganha").setValue(0)
+                                myReff.child(jog4hash).child("partidaperdida").setValue(0)
+                                myReff.child(jog4hash).child("capotepro").setValue(0)
+                                myReff.child(jog4hash).child("capotecontra").setValue(0)
                                 myReff.child(jog4hash).child("nome").setValue(text4!!.text as String)
                             }
                         }
