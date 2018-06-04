@@ -269,6 +269,180 @@ class DisplayMessageActivity : AppCompatActivity() {
                         val jogador3 = dataSnapshot.child("jogador3").getValue(String::class.java)
                         val jogador4 = dataSnapshot.child("jogador4").getValue(String::class.java)
 
+                        val jog1 = Base64Custom.codificarBase64(jogador1)
+                        val jog2 = Base64Custom.codificarBase64(jogador2)
+                        val jog3 = Base64Custom.codificarBase64(jogador3)
+                        val jog4 = Base64Custom.codificarBase64(jogador4)
+
+                        val ref1 = database.getReference("ranking")
+
+                        val jog1refe = ref1.child("$jog1")
+                        val jog2refe = ref1.child("$jog2")
+                        val jog3refe = ref1.child("$jog3")
+                        val jog4refe = ref1.child("$jog4")
+
+                        jog1refe.addListenerForSingleValueEvent(object : ValueEventListener {
+                            override fun onDataChange(dataSnapshot: DataSnapshot) {
+
+                                var placarpro1 = dataSnapshot.child("placarpro").getValue(Long::class.java)
+                                placarpro1 = placarpro1!! - placar1!!
+
+                                var placarcontra1 = dataSnapshot.child("placarcontra").getValue(Long::class.java)
+                                placarcontra1 = placarcontra1!! + placar2!!
+
+                                if (placar1!! > placar2!!) {
+                                    var partidaganha1 = dataSnapshot.child("partidaganha").getValue(Long::class.java)
+                                    partidaganha1 = partidaganha1!! - 1
+                                    jog1refe.child("partidaganha").setValue(partidaganha1)
+                                }
+                                else if (placar2!! > placar1!!){
+                                    var partidaperdida1 = dataSnapshot.child("partidaperdida").getValue(Long::class.java)
+                                    partidaperdida1 = partidaperdida1!! + 1
+                                    jog1refe.child("partidaperdida").setValue(partidaperdida1)
+                                }
+
+                                if (placar2!! < 21) {
+                                    var capotepro1 = dataSnapshot.child("capotepro").getValue(Long::class.java)
+                                    capotepro1 = capotepro1!! - 1
+                                    jog1refe.child("capotepro").setValue(capotepro1)
+                                }
+                                else if (placar1!! < 21){
+                                    var capotecontra1 = dataSnapshot.child("capotecontra").getValue(Long::class.java)
+                                    capotecontra1 = capotecontra1!! + 1
+                                    jog1refe.child("capotecontra").setValue(capotecontra1)
+                                }
+
+                                jog1refe.child("placarpro").setValue(placarpro1)
+                                jog1refe.child("placarcontra").setValue(placarcontra1)
+                            }
+                            override fun onCancelled(databaseError: DatabaseError) {
+                                // ...
+                            }
+                        })
+
+                        jog2refe.addListenerForSingleValueEvent(object : ValueEventListener {
+                            override fun onDataChange(dataSnapshot: DataSnapshot) {
+
+                                var placarpro1 = dataSnapshot.child("placarpro").getValue(Long::class.java)
+                                placarpro1 = placarpro1!! - placar1!!
+
+                                var placarcontra1 = dataSnapshot.child("placarcontra").getValue(Long::class.java)
+                                placarcontra1 = placarcontra1!! + placar2!!
+
+                                if (placar1!! > placar2!!) {
+                                    var partidaganha1 = dataSnapshot.child("partidaganha").getValue(Long::class.java)
+                                    partidaganha1 = partidaganha1!! - 1
+                                    jog2refe.child("partidaganha").setValue(partidaganha1)
+                                }
+                                else if (placar2!! > placar1!!){
+                                    var partidaperdida1 = dataSnapshot.child("partidaperdida").getValue(Long::class.java)
+                                    partidaperdida1 = partidaperdida1!! + 1
+                                    jog2refe.child("partidaperdida").setValue(partidaperdida1)
+                                }
+
+
+                                if (placar2!! < 21) {
+                                    var capotepro1 = dataSnapshot.child("capotepro").getValue(Long::class.java)
+                                    capotepro1 = capotepro1!! - 1
+                                    jog2refe.child("capotepro").setValue(capotepro1)
+                                }
+                                else if (placar1!! < 21){
+                                    var capotecontra1 = dataSnapshot.child("capotecontra").getValue(Long::class.java)
+                                    capotecontra1 = capotecontra1!! + 1
+                                    jog2refe.child("capotecontra").setValue(capotecontra1)
+                                }
+
+                                jog2refe.child("placarpro").setValue(placarpro1)
+                                jog2refe.child("placarcontra").setValue(placarcontra1)
+
+                            }
+                            override fun onCancelled(databaseError: DatabaseError) {
+                                // ...
+                            }
+                        })
+
+
+                        jog3refe.addListenerForSingleValueEvent(object : ValueEventListener {
+                            override fun onDataChange(dataSnapshot: DataSnapshot) {
+
+                                var placarpro1 = dataSnapshot.child("placarpro").getValue(Long::class.java)
+                                placarpro1 = placarpro1!! - placar2!!
+
+                                var placarcontra1 = dataSnapshot.child("placarcontra").getValue(Long::class.java)
+                                placarcontra1 = placarcontra1!! + placar1!!
+
+                                if (placar2!! > placar1!!) {
+                                    var partidaganha1 = dataSnapshot.child("partidaganha").getValue(Long::class.java)
+                                    partidaganha1 = partidaganha1!! - 1
+                                    jog3refe.child("partidaganha").setValue(partidaganha1)
+                                }
+                                else if (placar2!! < placar1!!){
+                                    var partidaperdida1 = dataSnapshot.child("partidaperdida").getValue(Long::class.java)
+                                    partidaperdida1 = partidaperdida1!! + 1
+                                    jog3refe.child("partidaperdida").setValue(partidaperdida1)
+                                }
+
+                                if (placar1!! < 21) {
+                                    var capotepro1 = dataSnapshot.child("capotepro").getValue(Long::class.java)
+                                    capotepro1 = capotepro1!! - 1
+                                    jog3refe.child("capotepro").setValue(capotepro1)
+                                }
+                                else if (placar2!! < 21){
+                                    var capotecontra1 = dataSnapshot.child("capotecontra").getValue(Long::class.java)
+                                    capotecontra1 = capotecontra1!! + 1
+                                    jog3refe.child("capotecontra").setValue(capotecontra1)
+                                }
+
+                                jog3refe.child("placarpro").setValue(placarpro1)
+                                jog3refe.child("placarcontra").setValue(placarcontra1)
+
+                            }
+                            override fun onCancelled(databaseError: DatabaseError) {
+                                // ...
+                            }
+                        })
+
+
+                        jog4refe.addListenerForSingleValueEvent(object : ValueEventListener {
+                            override fun onDataChange(dataSnapshot: DataSnapshot) {
+
+                                var placarpro1 = dataSnapshot.child("placarpro").getValue(Long::class.java)
+                                placarpro1 = placarpro1!! - placar2!!
+
+                                var placarcontra1 = dataSnapshot.child("placarcontra").getValue(Long::class.java)
+                                placarcontra1 = placarcontra1!! + placar1!!
+
+                                if (placar2!! > placar1!!) {
+                                    var partidaganha1 = dataSnapshot.child("partidaganha").getValue(Long::class.java)
+                                    partidaganha1 = partidaganha1!! - 1
+                                    jog4refe.child("partidaganha").setValue(partidaganha1)
+                                }
+                                else if (placar2!! < placar1!!){
+                                    var partidaperdida1 = dataSnapshot.child("partidaperdida").getValue(Long::class.java)
+                                    partidaperdida1 = partidaperdida1!! + 1
+                                    jog4refe.child("partidaperdida").setValue(partidaperdida1)
+                                }
+
+                                if (placar1!! < 21) {
+                                    var capotepro1 = dataSnapshot.child("capotepro").getValue(Long::class.java)
+                                    capotepro1 = capotepro1!! - 1
+                                    jog4refe.child("capotepro").setValue(capotepro1)
+                                }
+                                else if (placar2!! < 21){
+                                    var capotecontra1 = dataSnapshot.child("capotecontra").getValue(Long::class.java)
+                                    capotecontra1 = capotecontra1!! + 1
+                                    jog4refe.child("capotecontra").setValue(capotecontra1)
+                                }
+
+                                jog4refe.child("placarpro").setValue(placarpro1)
+                                jog4refe.child("placarcontra").setValue(placarcontra1)
+
+                            }
+                            override fun onCancelled(databaseError: DatabaseError) {
+                                // ...
+                            }
+                        })
+
                         // incrementar placar
                         if (placar1!! > placar2!!){
                             val jog1 = Base64Custom.codificarBase64(jogador1)
@@ -276,23 +450,26 @@ class DisplayMessageActivity : AppCompatActivity() {
 
                             val ref1 = database.getReference("ranking")
                             val jog1ref = ref1.child("$jog1").child("pontos")
+                            val jog1refe = ref1.child("$jog1")
                             val jog2ref = ref1.child("$jog2").child("pontos")
 
-                            jog1ref.addListenerForSingleValueEvent(object : ValueEventListener {
+
+                            jog1refe.addListenerForSingleValueEvent(object : ValueEventListener {
                                 override fun onDataChange(dataSnapshot: DataSnapshot) {
-                                    var pontos1 = dataSnapshot.getValue(Long::class.java)
+                                    var pontos1 = dataSnapshot.child("pontos").getValue(Long::class.java)
                                     if (placar2!! < 21) {
                                         pontos1 = pontos1!! - 2
                                     }
                                     else {
                                         pontos1 = pontos1!! - 1
                                     }
-                                    jog1ref.setValue(pontos1)
+                                    jog1refe.child("pontos").setValue(pontos1)
                                 }
                                 override fun onCancelled(databaseError: DatabaseError) {
                                     // ...
                                 }
                                 })
+
 
                             jog2ref.addListenerForSingleValueEvent(object : ValueEventListener {
                                 override fun onDataChange(dataSnapshot: DataSnapshot) {
