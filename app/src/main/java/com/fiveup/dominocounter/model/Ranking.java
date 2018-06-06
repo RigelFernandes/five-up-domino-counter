@@ -7,6 +7,8 @@ package com.fiveup.dominocounter.model;
 public class Ranking {
     private String nome;
     private Integer pontos;
+    private Integer capotepro;
+    private Integer capotecontra;
 
     public Ranking() {
 
@@ -27,4 +29,21 @@ public class Ranking {
     public void setPontos(Integer pontos) {
         this.pontos = pontos;
     }
+
+    public Integer getCapotepro() {
+        return capotepro;
+    }
+
+    public void setCapotepro(Integer capotepro) {
+        this.capotepro = capotepro;
+    }
+
+    public Integer getCapotecontra() {
+        return capotecontra;
+    }
+
+    public void setCapotecontra(Integer capotecontra) {
+        this.capotecontra = capotecontra;
+    }
+
 }

@@ -47,6 +47,9 @@ public class AdapterRanking extends ArrayAdapter<Ranking> {
             ImageView imageView3 = (ImageView) view.findViewById(R.id.imageBronze) ;
             TextView nome = (TextView) view.findViewById(R.id.tv_nome);
             TextView pontos = (TextView) view.findViewById(R.id.tv_pontos);
+            TextView capote = (TextView) view.findViewById(R.id.tv_capote);
+            TextView saldo = (TextView) view.findViewById(R.id.tv_saldo);
+            TextView jogos = (TextView) view.findViewById(R.id.tv_jogos);
             Log.d("TesteAdapter", String.valueOf(position));
             Ranking ranking = contatos.get( position );
             if (position == 0) {
@@ -63,7 +66,11 @@ public class AdapterRanking extends ArrayAdapter<Ranking> {
 
 
             nome.setText(""+ranking.getNome());
-            pontos.setText(""+ranking.getPontos() );
+            pontos.setText(""+ranking.getPontos());
+            capote.setText(""+ranking.getCapotepro());
+            saldo.setText(""+ranking.getPontos());
+            jogos.setText(""+ranking.getPontos());
+
 
         }
 

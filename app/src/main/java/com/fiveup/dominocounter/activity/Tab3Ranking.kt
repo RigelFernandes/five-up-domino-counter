@@ -61,6 +61,7 @@ class Tab3Ranking : Fragment(){
                     val e = objSnapshot.getValue(Ranking::class.java)
                     if (e != null) {
                         e.pontos = e.pontos*-1
+                        e.capotepro = (e.capotepro + e.capotecontra) * -1
                     };
 
                     databaseReference?.child("teste2")

@@ -23,29 +23,48 @@
         android:textAppearance="?android:attr/textAppearanceMedium"
         />
     />
-    <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-        android:orientation="vertical"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content">
 
-        <TextView
-            android:id="@+id/tv_nome"
-            android:text="Guilherme"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textColor="@android:color/black"
-            android:textSize="20sp" />
+        <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+            android:layout_width="229dp"
+            android:layout_height="158dp"
+            android:orientation="vertical">
 
-        <TextView
-            android:id="@+id/tv_pontos"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Pontos: 0"
-            android:textColor="@android:color/black"
-            android:textSize="20sp" />
+            <TextView
+                android:id="@+id/tv_nome"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Guilherme"
+                android:textColor="@android:color/black"
+                android:textSize="20sp" />
+
+            <TextView
+                android:id="@+id/tv_pontos"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Pontos: 0"
+                android:textColor="@android:color/black"
+                android:textSize="20sp" />
+
+            <TextView
+                android:id="@+id/tv_capote"
+                android:layout_width="89dp"
+                android:layout_height="wrap_content"
+                android:text="capote" />
+
+            <TextView
+                android:id="@+id/tv_saldo"
+                android:layout_width="89dp"
+                android:layout_height="wrap_content"
+                android:text="saldo" />
+
+            <TextView
+                android:id="@+id/tv_jogos"
+                android:layout_width="89dp"
+                android:layout_height="wrap_content"
+                android:text="jogos" />
 
 
-    </LinearLayout>
+        </LinearLayout>
     <Space
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
