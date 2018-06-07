@@ -60,8 +60,11 @@ class Tab3Ranking : Fragment(){
                 for (objSnapshot in dataSnapshot.children) {
                     val e = objSnapshot.getValue(Ranking::class.java)
                     if (e != null) {
-                        e.pontos = e.pontos*-1
+                        e.pontos = e.pontos * -1
                         e.capotepro = (e.capotepro + e.capotecontra) * -1
+                        e.partidaganha = e.partidaganha / (e.partidaganha + e.partidaperdida)
+                        e.placarpro = (e.placarpro + e.placarcontra) * -1
+                        //TODO manipular dados obtidos (partidas ganhas / total de partidas) e inserir novo valor no datasnapshot (variável 'e')
                     };
 
                     databaseReference?.child("teste2")

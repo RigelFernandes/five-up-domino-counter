@@ -68,8 +68,9 @@ public class AdapterRanking extends ArrayAdapter<Ranking> {
             nome.setText(""+ranking.getNome());
             pontos.setText(""+ranking.getPontos());
             capote.setText(""+ranking.getCapotepro());
-            saldo.setText(""+ranking.getPontos());
-            jogos.setText(""+ranking.getPontos());
+            saldo.setText(""+ranking.getPlacarpro());
+            jogos.setText(""+ranking.getPartidaganha()+" ("+ranking.getPartidaganha()+"/"+ranking.getPartidaperdida()+")");
+            //TODO manipular dados obtidos (partidas ganhas / total de partidas)... pode ser aqui ou em Tab3Ranking
 
 
         }
