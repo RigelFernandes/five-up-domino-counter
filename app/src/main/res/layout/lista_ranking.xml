@@ -26,7 +26,7 @@
 
         <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
             android:layout_width="229dp"
-            android:layout_height="158dp"
+            android:layout_height="215dp"
             android:orientation="vertical">
 
             <TextView
@@ -46,22 +46,40 @@
                 android:textSize="20sp" />
 
             <TextView
-                android:id="@+id/tv_capote"
-                android:layout_width="89dp"
+                android:id="@+id/tv_jogos"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="capote" />
+                android:text="jogos"
+                android:textColor="@android:color/black"
+                android:textSize="20sp" />
 
             <TextView
                 android:id="@+id/tv_saldo"
-                android:layout_width="89dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="saldo" />
+                android:text="saldo"
+                android:textColor="@android:color/black"
+                android:textSize="20sp" />
 
             <TextView
-                android:id="@+id/tv_jogos"
-                android:layout_width="89dp"
+                android:id="@+id/tv_capote"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="jogos" />
+                android:text="capote"
+                android:textColor="@android:color/black"
+                android:textSize="20sp" />
+
+            <TextView
+                android:id="@+id/tv_capotecontra"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="capotecontra"
+                android:textColor="@android:color/black"
+                android:textSize="20sp" />
+
+            <Space
+                android:layout_width="match_parent"
+                android:layout_height="32dp" />
 
 
         </LinearLayout>
