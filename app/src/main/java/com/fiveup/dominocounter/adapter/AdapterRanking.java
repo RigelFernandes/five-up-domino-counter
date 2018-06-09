@@ -47,6 +47,10 @@ public class AdapterRanking extends ArrayAdapter<Ranking> {
             ImageView imageView3 = (ImageView) view.findViewById(R.id.imageBronze) ;
             TextView nome = (TextView) view.findViewById(R.id.tv_nome);
             TextView pontos = (TextView) view.findViewById(R.id.tv_pontos);
+            TextView capote = (TextView) view.findViewById(R.id.tv_capote);
+            TextView capotecontra = (TextView) view.findViewById(R.id.tv_capotecontra);
+            TextView saldo = (TextView) view.findViewById(R.id.tv_saldo);
+            TextView jogos = (TextView) view.findViewById(R.id.tv_jogos);
             Log.d("TesteAdapter", String.valueOf(position));
             Ranking ranking = contatos.get( position );
             if (position == 0) {
@@ -62,8 +66,26 @@ public class AdapterRanking extends ArrayAdapter<Ranking> {
             contador.setText(""+(position+1));
 
 
+            double apro;
+            int a=Integer.parseInt(ranking.getPartidaganha().toString());
+            int b=Integer.parseInt(ranking.getPartidaperdida().toString());
+            double c=a+b;
+            int d=a+b;
+            apro=a/(c)*100;
+
+            int e=Integer.parseInt(ranking.getPlacarpro().toString());
+            int f=Integer.parseInt(ranking.getPlacarcontra().toString());
+            int g=e-f;
+
             nome.setText(""+ranking.getNome());
-            pontos.setText(""+ranking.getPontos() );
+            pontos.setText("Pontos: "+ranking.getPontos());
+            capote.setText("Capote: "+ranking.getCapotepro());
+            capotecontra.setText("Capote sofrido: "+ranking.getCapotecontra());
+            saldo.setText("Saldo: "+g);
+            jogos.setText(""+String.format("Accu: %.2f%%", apro)+" ("+a+"/"+d+")");
+            //TODO manipular dados obtidos (partidas ganhas / total de partidas)... pode ser aqui ou em Tab3Ranking
+
+            //(Integer.parseInt(editText1.getText().toString()) + Integer.parseInt(editText2.getText().toString())
 
         }
 
