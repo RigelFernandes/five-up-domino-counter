@@ -18,7 +18,7 @@ public class Usuario {
     private String nome;
     private String email;
     private String senha;
-    private Integer pontos;
+    private double pontos;
 
     public Usuario(){
 
@@ -68,11 +68,11 @@ public class Usuario {
         this.email = email;
     }
 
-    public Integer getPontos() {
+    public double getPontos() {
         return pontos;
     }
 
-    public void setPontos(Integer pontos) {
+    public void setPontos(double pontos) {
         this.pontos = pontos;
     }
 
