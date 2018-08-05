@@ -23,10 +23,7 @@ import java.util.concurrent.TimeUnit
 import com.google.firebase.database.DatabaseReference
 import android.media.MediaPlayer
 import android.content.DialogInterface
-
-
-
-
+import android.icu.util.UniversalTimeScale.toLong
 
 
 //import javax.swing.UIManager.put
@@ -447,16 +444,19 @@ class DisplayMessageActivity : AppCompatActivity() {
                         if (placar1!! > placar2!!){
                             val jog1 = Base64Custom.codificarBase64(jogador1)
                             val jog2 = Base64Custom.codificarBase64(jogador2)
+                            val jog3 = Base64Custom.codificarBase64(jogador3)
+                            val jog4 = Base64Custom.codificarBase64(jogador4)
 
                             val ref1 = database.getReference("ranking")
                             val jog1ref = ref1.child("$jog1").child("pontos")
                             val jog1refe = ref1.child("$jog1")
                             val jog2ref = ref1.child("$jog2").child("pontos")
-
+                            val jog3ref = ref1.child("$jog3").child("pontos")
+                            val jog4ref = ref1.child("$jog4").child("pontos")
 
                             jog1refe.addListenerForSingleValueEvent(object : ValueEventListener {
                                 override fun onDataChange(dataSnapshot: DataSnapshot) {
-                                    var pontos1 = dataSnapshot.child("pontos").getValue(Long::class.java)
+                                    var pontos1 = dataSnapshot.child("pontos").getValue(Double::class.java)
                                     if (placar2!! < 21) {
                                         pontos1 = pontos1!! - 2
                                     }
@@ -473,7 +473,7 @@ class DisplayMessageActivity : AppCompatActivity() {
 
                             jog2ref.addListenerForSingleValueEvent(object : ValueEventListener {
                                 override fun onDataChange(dataSnapshot: DataSnapshot) {
-                                    var pontos1 = dataSnapshot.getValue(Long::class.java)
+                                    var pontos1 = dataSnapshot.getValue(Double::class.java)
                                     if (placar2!! < 21) {
                                         pontos1 = pontos1!! - 2
                                     }
@@ -481,6 +481,38 @@ class DisplayMessageActivity : AppCompatActivity() {
                                         pontos1 = pontos1!! - 1
                                     }
                                     jog2ref.setValue(pontos1)
+                                }
+                                override fun onCancelled(databaseError: DatabaseError) {
+                                    // ...
+                                }
+                            })
+
+                            jog3ref.addListenerForSingleValueEvent(object : ValueEventListener {
+                                override fun onDataChange(dataSnapshot: DataSnapshot) {
+                                    var pontos1 = dataSnapshot.getValue(Double::class.java)
+                                    if (placar2!! < 21) {
+                                        pontos1 = pontos1!! + 1
+                                    }
+                                    else {
+                                        pontos1 = pontos1!! + 0.5
+                                    }
+                                    jog3ref.setValue(pontos1)
+                                }
+                                override fun onCancelled(databaseError: DatabaseError) {
+                                    // ...
+                                }
+                            })
+
+                            jog4ref.addListenerForSingleValueEvent(object : ValueEventListener {
+                                override fun onDataChange(dataSnapshot: DataSnapshot) {
+                                    var pontos1 = dataSnapshot.getValue(Double::class.java)
+                                    if (placar2!! < 21) {
+                                        pontos1 = pontos1!! + 1
+                                    }
+                                    else {
+                                        pontos1 = pontos1!! + 0.5
+                                    }
+                                    jog4ref.setValue(pontos1)
                                 }
                                 override fun onCancelled(databaseError: DatabaseError) {
                                     // ...
@@ -495,12 +527,46 @@ class DisplayMessageActivity : AppCompatActivity() {
 
 
                             val ref1 = database.getReference("ranking")
+                            val jog1ref = ref1.child("$jog1").child("pontos")
+                            val jog2ref = ref1.child("$jog2").child("pontos")
                             val jog3ref = ref1.child("$jog3").child("pontos")
                             val jog4ref = ref1.child("$jog4").child("pontos")
 
+                            jog1ref.addListenerForSingleValueEvent(object : ValueEventListener {
+                                override fun onDataChange(dataSnapshot: DataSnapshot) {
+                                    var pontos1 = dataSnapshot.getValue(Double::class.java)
+                                    if (placar1!! < 21) {
+                                        pontos1 = pontos1!! + 1
+                                    }
+                                    else {
+                                        pontos1 = pontos1!! + 0.5
+                                    }
+                                    jog1ref.setValue(pontos1)
+                                }
+                                override fun onCancelled(databaseError: DatabaseError) {
+                                    // ...
+                                }
+                            })
+
+                            jog2ref.addListenerForSingleValueEvent(object : ValueEventListener {
+                                override fun onDataChange(dataSnapshot: DataSnapshot) {
+                                    var pontos1 = dataSnapshot.getValue(Double::class.java)
+                                    if (placar1!! < 21) {
+                                        pontos1 = pontos1!! + 1
+                                    }
+                                    else {
+                                        pontos1 = pontos1!! + 0.5
+                                    }
+                                    jog2ref.setValue(pontos1)
+                                }
+                                override fun onCancelled(databaseError: DatabaseError) {
+                                    // ...
+                                }
+                            })
+
                             jog3ref.addListenerForSingleValueEvent(object : ValueEventListener {
                                 override fun onDataChange(dataSnapshot: DataSnapshot) {
-                                    var pontos1 = dataSnapshot.getValue(Long::class.java)
+                                    var pontos1 = dataSnapshot.getValue(Double::class.java)
                                     if (placar1!! < 21) {
                                         pontos1 = pontos1!! - 2
                                     }
@@ -516,7 +582,7 @@ class DisplayMessageActivity : AppCompatActivity() {
 
                             jog4ref.addListenerForSingleValueEvent(object : ValueEventListener {
                                 override fun onDataChange(dataSnapshot: DataSnapshot) {
-                                    var pontos1 = dataSnapshot.getValue(Long::class.java)
+                                    var pontos1 = dataSnapshot.getValue(Double::class.java)
                                     if (placar1!! < 21) {
                                         pontos1 = pontos1!! - 2
                                     }

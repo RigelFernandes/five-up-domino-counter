@@ -11,7 +11,7 @@ android {
         applicationId "com.fiveup.dominocounter"
         minSdkVersion 15
         targetSdkVersion 26
-        versionCode 9
+        versionCode 10
         versionName "1.2"
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
     }
