@@ -97,8 +97,9 @@ class Tab3Ranking : Fragment(){
                     }
                 }
 
-                /*Esses for s'ao para ordenacao */
-                for (interator1 in 0 until listRanking!!.size) {
+                    /*Esses for s'ao para ordenacao - testa se uma variavel do ranking de alguem eh
+                    igual a outro usuario, se for igual muda a ordem de todas as variaveis se o
+                    segundo criterio for diferente */                for (interator1 in 0 until listRanking!!.size) {
                     for (interator2 in interator1+1 until listRanking!!.size) {
                         if(listRanking?.get(interator1)?.pontos == listRanking?.get(interator2)?.pontos){ // primeiro criterio
                             if(listRanking?.get(interator1)?.accu!! < listRanking?.get(interator2)?.accu!!){ /* segundo criterio, so mudar a variavel de criterio caso necesario*/
@@ -126,36 +127,7 @@ class Tab3Ranking : Fragment(){
                     }
                 }
 
-                /*Esses for s'ao para ordenacao - testa se uma variavel do ranking de alguem eh
-                igual a outro usuario, se for igual muda a ordem de todas as variaveis se o
-                segundo criterio for diferente */
-                for (interator1 in 0 until listRanking!!.size) {
-                    for (interator2 in interator1+1 until listRanking!!.size) {
-                        if(listRanking?.get(interator1)?.accu == listRanking?.get(interator2)?.accu){ // primeiro criterio
-                            if(listRanking?.get(interator1)?.saldo!! < listRanking?.get(interator2)?.saldo!!){ /* segundo criterio, so mudar a variavel de criterio caso necesario*/
-                                //variacel que guardara o objeto que sera mudado, um auxiliar na  troca de informacoes
-                                var tempnome = listRanking!!.get(interator1).nome
-                                var temppontos = listRanking!!.get(interator1).pontos
-                                var tempacuu = listRanking!!.get(interator1).accu
-                                var tempsaldo = listRanking!!.get(interator1).saldo
-                                var tempcapote = listRanking!!.get(interator1).capotepro
-                                var tempcapoteSofrido = listRanking!!.get(interator1).capotecontra
-                                listRanking!!.get(interator1).nome = listRanking!!.get(interator2).nome
-                                listRanking!!.get(interator1).pontos = listRanking!!.get(interator2).pontos
-                                listRanking!!.get(interator1).accu = listRanking!!.get(interator2).accu
-                                listRanking!!.get(interator1).saldo = listRanking!!.get(interator2).saldo
-                                listRanking!!.get(interator1).capotepro = listRanking!!.get(interator2).capotepro
-                                listRanking!!.get(interator1).capotecontra = listRanking!!.get(interator2).capotecontra
-                                listRanking!!.get(interator2).nome = tempnome
-                                listRanking!!.get(interator2).pontos = temppontos
-                                listRanking!!.get(interator2).accu = tempacuu
-                                listRanking!!.get(interator2).saldo = tempsaldo
-                                listRanking!!.get(interator2).capotepro = tempcapote
-                                listRanking!!.get(interator2).capotecontra = tempcapoteSofrido
-                            }
-                        }
-                    }
-                }
+                //TODO verificar como adicionar terceiro e quarto criterios - saldo e saldo de capotes
 
                 arrayAdapterRanking?.notifyDataSetChanged()
                 Log.d("Ciclo", "aqiu passou")
