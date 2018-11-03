@@ -1,0 +1,63 @@
+{
+  "project_info": {
+    "project_number": "165818710945",
+    "firebase_url": "https://five-up-domino-manager.firebaseio.com",
+    "project_id": "five-up-domino-manager",
+    "storage_bucket": "five-up-domino-manager.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:165818710945:android:f416e502a58aa979",
+        "android_client_info": {
+          "package_name": "com.fiveup.dominocounter"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "165818710945-4913d0cn3t347hokpqjldpfkph7fl9n7.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.fiveup.dominocounter",
+            "certificate_hash": "e0aa46cf8c849afb4276fc5bd21fb11aa00d5818"
+          }
+        },
+        {
+          "client_id": "165818710945-v7se8n8ev9s9jsh697knuhcr4noapmkg.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.fiveup.dominocounter",
+            "certificate_hash": "e453a9dd16b6d3eb6eed5e64054c0b54c2941666"
+          }
+        },
+        {
+          "client_id": "165818710945-c66843dkn0aiodav1n3kdmteulh114p5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCZKLdAMjw0ZhrZVtRlX8EchYWP8JLtOOo"
+        }
+      ],
+      "services": {
+        "analytics_service": {
+          "status": 1
+        },
+        "appinvite_service": {
+          "status": 2,
+          "other_platform_oauth_client": [
+            {
+              "client_id": "165818710945-c66843dkn0aiodav1n3kdmteulh114p5.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        },
+        "ads_service": {
+          "status": 2
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
