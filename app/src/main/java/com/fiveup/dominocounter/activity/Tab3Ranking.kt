@@ -65,10 +65,10 @@ class Tab3Ranking : Fragment(){
                         e.partidaganha = e.partidaganha * -1
                         e.placarpro = e.placarpro * -1
 
-                        Log.d("Nome", ""+ e?.nome)
-                        Log.d("Pontos", ""+ e?.pontos)
-                        Log.d("Partidas Ganhas", ""+ e?.partidaganha)
-                        Log.d("Partidas Perdidas", ""+ e?.partidaperdida)
+                        /*Log.d("Nome", ""+ e.nome)
+                        Log.d("Pontos", ""+ e.pontos)
+                        Log.d("Partidas Ganhas", ""+ e.partidaganha)
+                        Log.d("Partidas Perdidas", ""+ e.partidaperdida)*/
 
                         var a = e.partidaganha
                         var b = e.partidaperdida
@@ -83,9 +83,8 @@ class Tab3Ranking : Fragment(){
 
                         e.saldo = e.placarpro - e.placarcontra
 
-                        Log.d("Aproveitamento", ""+ e?.accu)
-
-                        Log.d("Saldo", ""+ e?.saldo)
+                        /*Log.d("Aproveitamento", ""+ e.accu)
+                        Log.d("Saldo", ""+ e.saldo)*/
 
                         //TODO manipular dados obtidos (partidas ganhas / total de partidas) e inserir novo valor no datasnapshot (variável 'e')
                     }
@@ -127,7 +126,9 @@ class Tab3Ranking : Fragment(){
                     }
                 }
 
-                /*Esses for s'ao para ordenacao */
+                /*Esses for s'ao para ordenacao - testa se uma variavel do ranking de alguem eh
+                igual a outro usuario, se for igual muda a ordem de todas as variaveis se o
+                segundo criterio for diferente */
                 for (interator1 in 0 until listRanking!!.size) {
                     for (interator2 in interator1+1 until listRanking!!.size) {
                         if(listRanking?.get(interator1)?.accu == listRanking?.get(interator2)?.accu){ // primeiro criterio
@@ -155,16 +156,7 @@ class Tab3Ranking : Fragment(){
                         }
                     }
                 }
-                //ultimoregistro = listV_ranking()
-                //ultimoregistro?.nome =""
-                //ultimoregistro?.pontos=0
-                //ultimoregistro?.acuu=""
-                //ultimoregistro?.capote=0
-                //ultimoregistro?.capoteSofrido = 0
-                //ultimoregistro?.saldo=0
-                //listRanking?.add(listRanking!!.size, ultimoregistro!!)
 
-                //listV_dados.setAdapter(arrayAdapterEvento);
                 arrayAdapterRanking?.notifyDataSetChanged()
                 Log.d("Ciclo", "aqiu passou")
             }
