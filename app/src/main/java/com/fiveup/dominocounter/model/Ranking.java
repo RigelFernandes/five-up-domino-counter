@@ -15,6 +15,7 @@ public class Ranking {
     private Integer placarpro;
     private Integer placarcontra;
     private Integer saldo;
+    private Integer saldocapote;
 
     public Ranking() {
 
@@ -96,5 +97,13 @@ public class Ranking {
 
     public void setSaldo(Integer saldo) {
         this.saldo = saldo;
+    }
+
+    public Integer getSaldoCapote() {
+        return saldocapote;
+    }
+
+    public void setSaldoCapote(Integer saldocapote) {
+        this.saldocapote = saldocapote;
     }
 }
