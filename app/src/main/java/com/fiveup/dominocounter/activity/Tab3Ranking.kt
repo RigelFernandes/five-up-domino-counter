@@ -64,8 +64,31 @@ class Tab3Ranking : Fragment(){
                         e.capotepro = e.capotepro * -1
                         e.partidaganha = e.partidaganha * -1
                         e.placarpro = e.placarpro * -1
+
+                        Log.d("Nome", ""+ e?.nome)
+                        Log.d("Pontos", ""+ e?.pontos)
+                        Log.d("Partidas Ganhas", ""+ e?.partidaganha)
+                        Log.d("Partidas Perdidas", ""+ e?.partidaperdida)
+
+                        var a = e.partidaganha
+                        var b = e.partidaperdida
+                        var c = a + b
+                        var aproveitamento = a/c.toDouble()
+
+                        if (e.partidaganha != 0 || e.partidaperdida != 0) {
+                            e.accu = aproveitamento
+                        } else {
+                            e.accu = 0.0
+                        }
+
+                        e.saldo = e.placarpro - e.placarcontra
+
+                        Log.d("Aproveitamento", ""+ e?.accu)
+
+                        Log.d("Saldo", ""+ e?.saldo)
+
                         //TODO manipular dados obtidos (partidas ganhas / total de partidas) e inserir novo valor no datasnapshot (variável 'e')
-                    };
+                    }
 
                     databaseReference?.child("teste2")
                     Log.d("ValorRanking", ""+ e?.pontos)
@@ -74,6 +97,73 @@ class Tab3Ranking : Fragment(){
                         listRanking?.add(e)
                     }
                 }
+
+                /*Esses for s'ao para ordenacao */
+                for (interator1 in 0 until listRanking!!.size) {
+                    for (interator2 in interator1+1 until listRanking!!.size) {
+                        if(listRanking?.get(interator1)?.pontos == listRanking?.get(interator2)?.pontos){ // primeiro criterio
+                            if(listRanking?.get(interator1)?.accu!! < listRanking?.get(interator2)?.accu!!){ /* segundo criterio, so mudar a variavel de criterio caso necesario*/
+                                //variacel que guardara o objeto que sera mudado, um auxiliar na  troca de informacoes
+                                var tempnome = listRanking!!.get(interator1).nome
+                                var temppontos = listRanking!!.get(interator1).pontos
+                                var tempacuu = listRanking!!.get(interator1).accu
+                                var tempsaldo = listRanking!!.get(interator1).saldo
+                                var tempcapote = listRanking!!.get(interator1).capotepro
+                                var tempcapoteSofrido = listRanking!!.get(interator1).capotecontra
+                                listRanking!!.get(interator1).nome = listRanking!!.get(interator2).nome
+                                listRanking!!.get(interator1).pontos = listRanking!!.get(interator2).pontos
+                                listRanking!!.get(interator1).accu = listRanking!!.get(interator2).accu
+                                listRanking!!.get(interator1).saldo = listRanking!!.get(interator2).saldo
+                                listRanking!!.get(interator1).capotepro = listRanking!!.get(interator2).capotepro
+                                listRanking!!.get(interator1).capotecontra = listRanking!!.get(interator2).capotecontra
+                                listRanking!!.get(interator2).nome = tempnome
+                                listRanking!!.get(interator2).pontos = temppontos
+                                listRanking!!.get(interator2).accu = tempacuu
+                                listRanking!!.get(interator2).saldo = tempsaldo
+                                listRanking!!.get(interator2).capotepro = tempcapote
+                                listRanking!!.get(interator2).capotecontra = tempcapoteSofrido
+                            }
+                        }
+                    }
+                }
+
+                /*Esses for s'ao para ordenacao */
+                for (interator1 in 0 until listRanking!!.size) {
+                    for (interator2 in interator1+1 until listRanking!!.size) {
+                        if(listRanking?.get(interator1)?.accu == listRanking?.get(interator2)?.accu){ // primeiro criterio
+                            if(listRanking?.get(interator1)?.saldo!! < listRanking?.get(interator2)?.saldo!!){ /* segundo criterio, so mudar a variavel de criterio caso necesario*/
+                                //variacel que guardara o objeto que sera mudado, um auxiliar na  troca de informacoes
+                                var tempnome = listRanking!!.get(interator1).nome
+                                var temppontos = listRanking!!.get(interator1).pontos
+                                var tempacuu = listRanking!!.get(interator1).accu
+                                var tempsaldo = listRanking!!.get(interator1).saldo
+                                var tempcapote = listRanking!!.get(interator1).capotepro
+                                var tempcapoteSofrido = listRanking!!.get(interator1).capotecontra
+                                listRanking!!.get(interator1).nome = listRanking!!.get(interator2).nome
+                                listRanking!!.get(interator1).pontos = listRanking!!.get(interator2).pontos
+                                listRanking!!.get(interator1).accu = listRanking!!.get(interator2).accu
+                                listRanking!!.get(interator1).saldo = listRanking!!.get(interator2).saldo
+                                listRanking!!.get(interator1).capotepro = listRanking!!.get(interator2).capotepro
+                                listRanking!!.get(interator1).capotecontra = listRanking!!.get(interator2).capotecontra
+                                listRanking!!.get(interator2).nome = tempnome
+                                listRanking!!.get(interator2).pontos = temppontos
+                                listRanking!!.get(interator2).accu = tempacuu
+                                listRanking!!.get(interator2).saldo = tempsaldo
+                                listRanking!!.get(interator2).capotepro = tempcapote
+                                listRanking!!.get(interator2).capotecontra = tempcapoteSofrido
+                            }
+                        }
+                    }
+                }
+                //ultimoregistro = listV_ranking()
+                //ultimoregistro?.nome =""
+                //ultimoregistro?.pontos=0
+                //ultimoregistro?.acuu=""
+                //ultimoregistro?.capote=0
+                //ultimoregistro?.capoteSofrido = 0
+                //ultimoregistro?.saldo=0
+                //listRanking?.add(listRanking!!.size, ultimoregistro!!)
+
                 //listV_dados.setAdapter(arrayAdapterEvento);
                 arrayAdapterRanking?.notifyDataSetChanged()
                 Log.d("Ciclo", "aqiu passou")
