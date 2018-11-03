@@ -110,18 +110,24 @@ class Tab3Ranking : Fragment(){
                                 var tempsaldo = listRanking!!.get(interator1).saldo
                                 var tempcapote = listRanking!!.get(interator1).capotepro
                                 var tempcapoteSofrido = listRanking!!.get(interator1).capotecontra
+                                var temppartidaganha = listRanking!!.get(interator1).partidaganha
+                                var temppartidaperdida = listRanking!!.get(interator1).partidaperdida
                                 listRanking!!.get(interator1).nome = listRanking!!.get(interator2).nome
                                 listRanking!!.get(interator1).pontos = listRanking!!.get(interator2).pontos
                                 listRanking!!.get(interator1).accu = listRanking!!.get(interator2).accu
                                 listRanking!!.get(interator1).saldo = listRanking!!.get(interator2).saldo
                                 listRanking!!.get(interator1).capotepro = listRanking!!.get(interator2).capotepro
                                 listRanking!!.get(interator1).capotecontra = listRanking!!.get(interator2).capotecontra
+                                listRanking!!.get(interator1).partidaganha = listRanking!!.get(interator2).partidaganha
+                                listRanking!!.get(interator1).partidaperdida = listRanking!!.get(interator2).partidaperdida
                                 listRanking!!.get(interator2).nome = tempnome
                                 listRanking!!.get(interator2).pontos = temppontos
                                 listRanking!!.get(interator2).accu = tempacuu
                                 listRanking!!.get(interator2).saldo = tempsaldo
                                 listRanking!!.get(interator2).capotepro = tempcapote
                                 listRanking!!.get(interator2).capotecontra = tempcapoteSofrido
+                                listRanking!!.get(interator2).partidaganha = temppartidaganha
+                                listRanking!!.get(interator2).partidaperdida = temppartidaperdida
                             }
                         }
                     }
