@@ -1,21 +1,15 @@
 package com.fiveup.dominocounter.model;
 
 /**
- * Created by goett on 27/11/17.
+ * Created by rigel on 04/11/18.
  */
 
 public class Hall {
     private String nome;
-    private double pontos;
-    private double accu;
-    private Integer capotepro;
-    private Integer capotecontra;
-    private Integer partidaganha;
-    private Integer partidaperdida;
-    private Integer placarpro;
-    private Integer placarcontra;
-    private Integer saldo;
-    private Integer saldocapote;
+    private Integer trophy;
+    private Integer golden;
+    private Integer silver;
+    private Integer bronze;
 
     public Hall() {
 
@@ -29,81 +23,31 @@ public class Hall {
         this.nome = nome;
     }
 
-    public double getPontos() {
-        return pontos;
+    public Integer getTrophy() { return trophy; }
+
+    public void setTrophy(Integer trophy) {
+        this.trophy = trophy;
     }
 
-    public void setPontos(double pontos) {
-        this.pontos = pontos;
+    public Integer getGolden() { return golden; }
+
+    public void setGolden(Integer golden) {
+        this.golden = golden;
     }
 
-    public double getAccu() { return accu; }
-
-    public void setAccu(double accu) {
-        this.accu = accu;
+    public Integer getSilver() {
+        return silver;
     }
 
-    public Integer getCapotepro() {
-        return capotepro;
+    public void setSilver(Integer silver) {
+        this.silver = silver;
     }
 
-    public void setCapotepro(Integer capotepro) {
-        this.capotepro = capotepro;
+    public Integer getBronze() {
+        return bronze;
     }
 
-    public Integer getCapotecontra() {
-        return capotecontra;
-    }
-
-    public void setCapotecontra(Integer capotecontra) {
-        this.capotecontra = capotecontra;
-    }
-
-    public Integer getPartidaganha() {
-        return partidaganha;
-    }
-
-    public void setPartidaganha(Integer partidaganha) {
-        this.partidaganha = partidaganha;
-    }
-
-    public Integer getPartidaperdida() {
-        return partidaperdida;
-    }
-
-    public void setPartidaperdida(Integer partidaperdida) {
-        this.partidaperdida = partidaperdida;
-    }
-
-    public Integer getPlacarpro() {
-        return placarpro;
-    }
-
-    public void setPlacarpro(Integer placarpro) {
-        this.placarpro = placarpro;
-    }
-
-    public Integer getPlacarcontra() {
-        return placarcontra;
-    }
-
-    public void setPlacarcontra(Integer placarcontra) {
-        this.placarcontra = placarcontra;
-    }
-
-    public Integer getSaldo() {
-        return saldo;
-    }
-
-    public void setSaldo(Integer saldo) {
-        this.saldo = saldo;
-    }
-
-    public Integer getSaldoCapote() {
-        return saldocapote;
-    }
-
-    public void setSaldoCapote(Integer saldocapote) {
-        this.saldocapote = saldocapote;
+    public void setBronze(Integer bronze) {
+        this.bronze = bronze;
     }
 }

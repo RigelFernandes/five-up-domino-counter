@@ -10,7 +10,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import com.fiveup.dominocounter.R;
-import com.fiveup.dominocounter.model.Ranking;
+import com.fiveup.dominocounter.model.Hall;
 
 import java.util.ArrayList;
 
@@ -18,13 +18,13 @@ import java.util.ArrayList;
  * Created by goett on 22/11/17.
  */
 
-public class AdapterHall extends ArrayAdapter<Ranking> {
-    private ArrayList<Ranking> contatos;
+public class AdapterHall extends ArrayAdapter<Hall> {
+    private ArrayList<Hall> arrayHall;
     private Context context;
 
-    public AdapterHall(Context c, ArrayList<Ranking> objects) {
+    public AdapterHall(Context c, ArrayList<Hall> objects) {
         super(c, 0, objects);
-        this.contatos = objects;
+        this.arrayHall = objects;
         this.context = c;
     }
 
@@ -33,66 +33,48 @@ public class AdapterHall extends ArrayAdapter<Ranking> {
 
         View view = null;
         // Verifica se a lista está vazia
-        if( contatos != null ){
+        if( arrayHall != null ){
             // inicializar objeto para montagem da view
             LayoutInflater inflater = (LayoutInflater) context.getSystemService(context.LAYOUT_INFLATER_SERVICE);
 
             // Monta view a partir do xml
-            view = inflater.inflate(R.layout.lista_ranking, parent, false);
+            view = inflater.inflate(R.layout.lista_hall, parent, false);
 
             // recupera elemento para exibição
-            TextView contador = (TextView) view.findViewById(R.id.tv_contador);
-            ImageView imageView = (ImageView) view.findViewById(R.id.imageOuro);
-            ImageView imageView2 = (ImageView) view.findViewById(R.id.imagePrata) ;
-            ImageView imageView3 = (ImageView) view.findViewById(R.id.imageBronze) ;
-            TextView nome = (TextView) view.findViewById(R.id.tv_nome);
-            TextView pontos = (TextView) view.findViewById(R.id.tv_pontos);
-            TextView capote = (TextView) view.findViewById(R.id.tv_capote);
-            TextView capotecontra = (TextView) view.findViewById(R.id.tv_capotecontra);
-            TextView saldo = (TextView) view.findViewById(R.id.tv_saldo);
-            TextView jogos = (TextView) view.findViewById(R.id.tv_jogos);
-            Log.d("TesteAdapter", String.valueOf(position));
-            Ranking ranking = contatos.get( position );
+            TextView contador = view.findViewById(R.id.tv_contador);
+            ImageView imageView = view.findViewById(R.id.imageOuro);
+            ImageView imageView2 = view.findViewById(R.id.imagePrata) ;
+            ImageView imageView3 = view.findViewById(R.id.imageBronze) ;
+            TextView nome = view.findViewById(R.id.tv_nome);
+            TextView trophy = view.findViewById(R.id.tv_trophy);
+            TextView golden = view.findViewById(R.id.tv_golden);
+            TextView silver = view.findViewById(R.id.tv_silver);
+            TextView bronze = view.findViewById(R.id.tv_bronze);
+
+            Log.d("Teste do AdapterHall", String.valueOf(position));
+            Hall hall = arrayHall.get( position );
             if (position == 0) {
                 imageView.setVisibility(View.VISIBLE);
             }
+            /* pensar se o segundo e terceiro lugar terão trofeus de prata e ouro
             if (position == 1) {
                 imageView2.setVisibility(View.VISIBLE);
             }
             if (position == 2) {
                 imageView3.setVisibility(View.VISIBLE);
             }
+            */
 
             contador.setText(""+(position+1));
 
-
-            double apro;
-            int a=Integer.parseInt(ranking.getPartidaganha().toString());
-            int b=Integer.parseInt(ranking.getPartidaperdida().toString());
-            double c=a+b;
-            int d=a+b;
-            apro=a/(c)*100;
-
-            int e=Integer.parseInt(ranking.getPlacarpro().toString());
-            int f=Integer.parseInt(ranking.getPlacarcontra().toString());
-            int g=e-f;
-
-            nome.setText(""+ranking.getNome());
-            pontos.setText("Pontos: "+ranking.getPontos());
-            capote.setText("Capote: "+ranking.getCapotepro());
-            capotecontra.setText("Capote sofrido: "+ranking.getCapotecontra());
-            //saldo.setText("Saldo: "+g);
-            //jogos.setText(""+String.format("Accu: %.2f%%", apro)+" ("+a+"/"+d+")");
-            saldo.setText("Saldo: "+ranking.getSaldo());
-            jogos.setText(""+String.format("Accu: %.2f%%", ranking.getAccu() * 100)+" ("+a+"/"+d+")");
-            //TODO manipular dados obtidos (partidas ganhas / total de partidas)... pode ser aqui ou em Tab3Ranking
-
-            //(Integer.parseInt(editText1.getText().toString()) + Integer.parseInt(editText2.getText().toString())
-
+            nome.setText(""+hall.getNome());
+            trophy.setText("Troféus: "+hall.getTrophy());
+            golden.setText("Ouro: "+ hall.getGolden());
+            silver.setText("Prata: "+hall.getSilver());
+            bronze.setText("Bronze: "+hall.getBronze());
         }
 
         return view;
 
     }
 }
-

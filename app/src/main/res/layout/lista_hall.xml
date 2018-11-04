@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:orientation="horizontal"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+    android:orientation="horizontal"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.fiveup.dominocounter.help.AutoResizeTextView
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        android:id="@+id/tv_contador"
+        android:layout_width="50dip"
+        android:layout_height="50dp"
+        android:maxLines="1"
+        android:layout_gravity="center"
+        android:layout_alignParentLeft="true"
+        android:layout_centerVertical="true"
+        android:textAlignment="center"
+        android:textColor="@android:color/black"
+        android:textSize="35sp"
+        android:textAppearance="?android:attr/textAppearanceMedium"
+        />
+    />
+
+        <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+            android:layout_width="229dp"
+            android:layout_height="150dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tv_nome"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Guilherme"
+                android:textColor="@android:color/black"
+                android:textSize="20sp" />
+
+            <TextView
+                android:id="@+id/tv_trophy"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Troféus: 0"
+                android:textColor="@android:color/black"
+                android:textSize="20sp" />
+
+            <TextView
+                android:id="@+id/tv_golden"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="jogos"
+                android:textColor="@android:color/black"
+                android:textSize="20sp" />
+
+            <TextView
+                android:id="@+id/tv_silver"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="saldo"
+                android:textColor="@android:color/black"
+                android:textSize="20sp" />
+
+            <TextView
+                android:id="@+id/tv_bronze"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="capote"
+                android:textColor="@android:color/black"
+                android:textSize="20sp" />
+
+        </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+
+        <ImageView
+            android:id="@+id/imageOuro"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:layout_centerHorizontal="true"
+            android:layout_centerVertical="true"
+            android:scaleType="centerInside"
+            android:src="@android:drawable/star_big_on"
+            android:visibility="invisible" />
+
+        <ImageView
+            android:id="@+id/imagePrata"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:layout_centerHorizontal="true"
+            android:layout_centerVertical="true"
+            android:src="@mipmap/ic_launcher_foreground2"
+            android:visibility="invisible" />
+
+        <ImageView
+            android:id="@+id/imageBronze"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:layout_centerHorizontal="true"
+            android:layout_centerVertical="true"
+            android:src="@mipmap/ic_launcher_foreground_bronze"
+            android:visibility="invisible" />
+
+    </FrameLayout>
+
+
+  </LinearLayout>
+
+</RelativeLayout>

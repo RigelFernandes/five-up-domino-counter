@@ -156,7 +156,7 @@ class MainActivity : AppCompatActivity() {
             if (position == 2) {
                 return Tab3Ranking()
             } else {
-                return Tab3Ranking() //mudar para hall of fame
+                return Tab4Hall()
             }
         }
 
