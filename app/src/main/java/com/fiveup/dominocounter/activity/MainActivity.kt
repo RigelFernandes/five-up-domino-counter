@@ -152,14 +152,17 @@ class MainActivity : AppCompatActivity() {
             }
             if (position == 1) {
                 return Tab2Partidas()
-            } else {
+            }
+            if (position == 2) {
                 return Tab3Ranking()
+            } else {
+                return Tab3Ranking() //mudar para hall of fame
             }
         }
 
         override fun getCount(): Int {
             // Show 3 total pages.
-            return 3
+            return 4
         }
     }
 }
