@@ -99,7 +99,7 @@
             android:layout_centerHorizontal="true"
             android:layout_centerVertical="true"
             android:scaleType="centerInside"
-            android:src="@mipmap/ic_launcher_foreground"
+            android:src="@drawable/ic_golden_medal"
             android:visibility="invisible" />
 
         <ImageView
