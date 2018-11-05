@@ -54,7 +54,7 @@
         android:layout_toRightOf="@+id/tv_placar1"
         android:gravity="center"
         android:paddingBottom="8dp"
-        android:src="@mipmap/ic_versus"
+        android:src="@drawable/ic_versus"
         android:textAlignment="center" />
 
 

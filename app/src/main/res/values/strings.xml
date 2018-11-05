@@ -5,6 +5,7 @@
     <string name="tab_text_1">Minhas Partidas</string>
     <string name="tab_text_2">Partidas</string>
     <string name="tab_text_3">Ranking</string>
+    <string name="tab_text_4">Valhala</string>
     <string name="botao_cadastrar">Cadastrar</string>
     <string name="not_log_in">Nao pode inicair a sessao!!!</string>
     <string name="action_settings">Configurações</string>
