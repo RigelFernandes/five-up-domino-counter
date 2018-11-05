@@ -46,7 +46,7 @@ public class AdapterHall extends ArrayAdapter<Hall> {
             ImageView imageView2 = view.findViewById(R.id.imagePrata) ;
             ImageView imageView3 = view.findViewById(R.id.imageBronze) ;
             TextView nome = view.findViewById(R.id.tv_nome);
-            TextView trophy = view.findViewById(R.id.tv_trophy);
+            //TextView trophy = view.findViewById(R.id.tv_trophy);
             TextView golden = view.findViewById(R.id.tv_golden);
             TextView silver = view.findViewById(R.id.tv_silver);
             TextView bronze = view.findViewById(R.id.tv_bronze);
@@ -68,7 +68,7 @@ public class AdapterHall extends ArrayAdapter<Hall> {
             contador.setText(""+(position+1));
 
             nome.setText(""+hall.getNome());
-            trophy.setText("Troféus: "+hall.getTrophy());
+            //trophy.setText("Troféus: "+hall.getTrophy());
             golden.setText("Ouro: "+ hall.getGolden());
             silver.setText("Prata: "+hall.getSilver());
             bronze.setText("Bronze: "+hall.getBronze());
