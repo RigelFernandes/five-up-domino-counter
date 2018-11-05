@@ -38,7 +38,7 @@
                 android:textSize="20sp" />
 
             <TextView
-                android:id="@+id/tv_pontos"
+                android:id="@+id/tv_trophy"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Pontos: 0"
@@ -46,7 +46,7 @@
                 android:textSize="20sp" />
 
             <TextView
-                android:id="@+id/tv_jogos"
+                android:id="@+id/tv_golden"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="jogos"
@@ -54,7 +54,7 @@
                 android:textSize="20sp" />
 
             <TextView
-                android:id="@+id/tv_saldo"
+                android:id="@+id/tv_silver"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="saldo"
@@ -62,7 +62,7 @@
                 android:textSize="20sp" />
 
             <TextView
-                android:id="@+id/tv_capote"
+                android:id="@+id/tv_bronze"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="capote"
