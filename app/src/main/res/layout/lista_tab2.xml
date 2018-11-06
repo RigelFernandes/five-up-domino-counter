@@ -39,6 +39,7 @@
         android:layout_width="4dp"
         android:layout_height="50dp"
         android:layout_weight="1"
+        android:gravity="center_vertical"
         android:text="00"
         android:textAlignment="center"
         android:textColor="@android:color/black"
@@ -52,8 +53,7 @@
         android:layout_centerVertical="true"
         android:layout_toEndOf="@+id/tv_placar1"
         android:layout_toRightOf="@+id/tv_placar1"
-        android:gravity="center"
-        android:paddingBottom="8dp"
+        android:gravity="center_vertical|center"
         android:src="@drawable/ic_versus"
         android:textAlignment="center" />
 
