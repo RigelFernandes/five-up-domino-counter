@@ -184,7 +184,6 @@ class DisplayMessageActivity : AppCompatActivity() {
             //Toast.makeText(this,"$b", Toast.LENGTH_LONG).show()
             //val tsLong = System.currentTimeMillis() / 1000
             //val ts = tsLong.toString()
-            var user = usuarioAutenticacao!!.currentUser;
             val database = FirebaseDatabase.getInstance()
             val myRef = database.getReference("partidas")
 
@@ -196,7 +195,6 @@ class DisplayMessageActivity : AppCompatActivity() {
             //Toast.makeText(this,"$a", Toast.LENGTH_LONG).show()
 
             val tsLong = System.currentTimeMillis() / 1000
-            val ts = tsLong.toString()
 
             val database = FirebaseDatabase.getInstance()
             val myRef = database.getReference("partidas")
@@ -287,23 +285,23 @@ class DisplayMessageActivity : AppCompatActivity() {
                                 var placarcontra1 = dataSnapshot.child("placarcontra").getValue(Long::class.java)
                                 placarcontra1 = placarcontra1!! + placar2!!
 
-                                if (placar1!! > placar2!!) {
+                                if (placar1 > placar2) {
                                     var partidaganha1 = dataSnapshot.child("partidaganha").getValue(Long::class.java)
                                     partidaganha1 = partidaganha1!! - 1
                                     jog1refe.child("partidaganha").setValue(partidaganha1)
                                 }
-                                else if (placar2!! > placar1!!){
+                                else if (placar2 > placar1){
                                     var partidaperdida1 = dataSnapshot.child("partidaperdida").getValue(Long::class.java)
                                     partidaperdida1 = partidaperdida1!! + 1
                                     jog1refe.child("partidaperdida").setValue(partidaperdida1)
                                 }
 
-                                if (placar2!! < 21) {
+                                if (placar2 < 21) {
                                     var capotepro1 = dataSnapshot.child("capotepro").getValue(Long::class.java)
                                     capotepro1 = capotepro1!! - 1
                                     jog1refe.child("capotepro").setValue(capotepro1)
                                 }
-                                else if (placar1!! < 21){
+                                else if (placar1 < 21){
                                     var capotecontra1 = dataSnapshot.child("capotecontra").getValue(Long::class.java)
                                     capotecontra1 = capotecontra1!! + 1
                                     jog1refe.child("capotecontra").setValue(capotecontra1)
@@ -326,24 +324,24 @@ class DisplayMessageActivity : AppCompatActivity() {
                                 var placarcontra1 = dataSnapshot.child("placarcontra").getValue(Long::class.java)
                                 placarcontra1 = placarcontra1!! + placar2!!
 
-                                if (placar1!! > placar2!!) {
+                                if (placar1 > placar2) {
                                     var partidaganha1 = dataSnapshot.child("partidaganha").getValue(Long::class.java)
                                     partidaganha1 = partidaganha1!! - 1
                                     jog2refe.child("partidaganha").setValue(partidaganha1)
                                 }
-                                else if (placar2!! > placar1!!){
+                                else if (placar2 > placar1){
                                     var partidaperdida1 = dataSnapshot.child("partidaperdida").getValue(Long::class.java)
                                     partidaperdida1 = partidaperdida1!! + 1
                                     jog2refe.child("partidaperdida").setValue(partidaperdida1)
                                 }
 
 
-                                if (placar2!! < 21) {
+                                if (placar2 < 21) {
                                     var capotepro1 = dataSnapshot.child("capotepro").getValue(Long::class.java)
                                     capotepro1 = capotepro1!! - 1
                                     jog2refe.child("capotepro").setValue(capotepro1)
                                 }
-                                else if (placar1!! < 21){
+                                else if (placar1 < 21){
                                     var capotecontra1 = dataSnapshot.child("capotecontra").getValue(Long::class.java)
                                     capotecontra1 = capotecontra1!! + 1
                                     jog2refe.child("capotecontra").setValue(capotecontra1)
@@ -368,23 +366,23 @@ class DisplayMessageActivity : AppCompatActivity() {
                                 var placarcontra1 = dataSnapshot.child("placarcontra").getValue(Long::class.java)
                                 placarcontra1 = placarcontra1!! + placar1!!
 
-                                if (placar2!! > placar1!!) {
+                                if (placar2 > placar1) {
                                     var partidaganha1 = dataSnapshot.child("partidaganha").getValue(Long::class.java)
                                     partidaganha1 = partidaganha1!! - 1
                                     jog3refe.child("partidaganha").setValue(partidaganha1)
                                 }
-                                else if (placar2!! < placar1!!){
+                                else if (placar2 < placar1){
                                     var partidaperdida1 = dataSnapshot.child("partidaperdida").getValue(Long::class.java)
                                     partidaperdida1 = partidaperdida1!! + 1
                                     jog3refe.child("partidaperdida").setValue(partidaperdida1)
                                 }
 
-                                if (placar1!! < 21) {
+                                if (placar1 < 21) {
                                     var capotepro1 = dataSnapshot.child("capotepro").getValue(Long::class.java)
                                     capotepro1 = capotepro1!! - 1
                                     jog3refe.child("capotepro").setValue(capotepro1)
                                 }
-                                else if (placar2!! < 21){
+                                else if (placar2 < 21){
                                     var capotecontra1 = dataSnapshot.child("capotecontra").getValue(Long::class.java)
                                     capotecontra1 = capotecontra1!! + 1
                                     jog3refe.child("capotecontra").setValue(capotecontra1)
@@ -409,23 +407,23 @@ class DisplayMessageActivity : AppCompatActivity() {
                                 var placarcontra1 = dataSnapshot.child("placarcontra").getValue(Long::class.java)
                                 placarcontra1 = placarcontra1!! + placar1!!
 
-                                if (placar2!! > placar1!!) {
+                                if (placar2 > placar1) {
                                     var partidaganha1 = dataSnapshot.child("partidaganha").getValue(Long::class.java)
                                     partidaganha1 = partidaganha1!! - 1
                                     jog4refe.child("partidaganha").setValue(partidaganha1)
                                 }
-                                else if (placar2!! < placar1!!){
+                                else if (placar2 < placar1){
                                     var partidaperdida1 = dataSnapshot.child("partidaperdida").getValue(Long::class.java)
                                     partidaperdida1 = partidaperdida1!! + 1
                                     jog4refe.child("partidaperdida").setValue(partidaperdida1)
                                 }
 
-                                if (placar1!! < 21) {
+                                if (placar1 < 21) {
                                     var capotepro1 = dataSnapshot.child("capotepro").getValue(Long::class.java)
                                     capotepro1 = capotepro1!! - 1
                                     jog4refe.child("capotepro").setValue(capotepro1)
                                 }
-                                else if (placar2!! < 21){
+                                else if (placar2 < 21){
                                     var capotecontra1 = dataSnapshot.child("capotecontra").getValue(Long::class.java)
                                     capotecontra1 = capotecontra1!! + 1
                                     jog4refe.child("capotecontra").setValue(capotecontra1)
@@ -448,7 +446,6 @@ class DisplayMessageActivity : AppCompatActivity() {
                             val jog4 = Base64Custom.codificarBase64(jogador4)
 
                             val ref1 = database.getReference("ranking")
-                            val jog1ref = ref1.child("$jog1").child("pontos")
                             val jog1refe = ref1.child("$jog1")
                             val jog2ref = ref1.child("$jog2").child("pontos")
                             val jog3ref = ref1.child("$jog3").child("pontos")
@@ -457,7 +454,7 @@ class DisplayMessageActivity : AppCompatActivity() {
                             jog1refe.addListenerForSingleValueEvent(object : ValueEventListener {
                                 override fun onDataChange(dataSnapshot: DataSnapshot) {
                                     var pontos1 = dataSnapshot.child("pontos").getValue(Double::class.java)
-                                    if (placar2!! < 21) {
+                                    if (placar2 < 21) {
                                         pontos1 = pontos1!! - 2
                                     }
                                     else {
@@ -474,7 +471,7 @@ class DisplayMessageActivity : AppCompatActivity() {
                             jog2ref.addListenerForSingleValueEvent(object : ValueEventListener {
                                 override fun onDataChange(dataSnapshot: DataSnapshot) {
                                     var pontos1 = dataSnapshot.getValue(Double::class.java)
-                                    if (placar2!! < 21) {
+                                    if (placar2 < 21) {
                                         pontos1 = pontos1!! - 2
                                     }
                                     else {
@@ -490,7 +487,7 @@ class DisplayMessageActivity : AppCompatActivity() {
                             jog3ref.addListenerForSingleValueEvent(object : ValueEventListener {
                                 override fun onDataChange(dataSnapshot: DataSnapshot) {
                                     var pontos1 = dataSnapshot.getValue(Double::class.java)
-                                    if (placar2!! < 21) {
+                                    if (placar2 < 21) {
                                         pontos1 = pontos1!! + 1
                                     }
                                     else {
@@ -506,7 +503,7 @@ class DisplayMessageActivity : AppCompatActivity() {
                             jog4ref.addListenerForSingleValueEvent(object : ValueEventListener {
                                 override fun onDataChange(dataSnapshot: DataSnapshot) {
                                     var pontos1 = dataSnapshot.getValue(Double::class.java)
-                                    if (placar2!! < 21) {
+                                    if (placar2 < 21) {
                                         pontos1 = pontos1!! + 1
                                     }
                                     else {
@@ -521,7 +518,7 @@ class DisplayMessageActivity : AppCompatActivity() {
 
 
                         }
-                        else if(placar1!! < placar2!!) {
+                        else if(placar1 < placar2) {
                             val jog3 = Base64Custom.codificarBase64(jogador3)
                             val jog4 = Base64Custom.codificarBase64(jogador4)
 
@@ -535,7 +532,7 @@ class DisplayMessageActivity : AppCompatActivity() {
                             jog1ref.addListenerForSingleValueEvent(object : ValueEventListener {
                                 override fun onDataChange(dataSnapshot: DataSnapshot) {
                                     var pontos1 = dataSnapshot.getValue(Double::class.java)
-                                    if (placar1!! < 21) {
+                                    if (placar1 < 21) {
                                         pontos1 = pontos1!! + 1
                                     }
                                     else {
@@ -551,7 +548,7 @@ class DisplayMessageActivity : AppCompatActivity() {
                             jog2ref.addListenerForSingleValueEvent(object : ValueEventListener {
                                 override fun onDataChange(dataSnapshot: DataSnapshot) {
                                     var pontos1 = dataSnapshot.getValue(Double::class.java)
-                                    if (placar1!! < 21) {
+                                    if (placar1 < 21) {
                                         pontos1 = pontos1!! + 1
                                     }
                                     else {
@@ -567,7 +564,7 @@ class DisplayMessageActivity : AppCompatActivity() {
                             jog3ref.addListenerForSingleValueEvent(object : ValueEventListener {
                                 override fun onDataChange(dataSnapshot: DataSnapshot) {
                                     var pontos1 = dataSnapshot.getValue(Double::class.java)
-                                    if (placar1!! < 21) {
+                                    if (placar1 < 21) {
                                         pontos1 = pontos1!! - 2
                                     }
                                     else {
@@ -583,7 +580,7 @@ class DisplayMessageActivity : AppCompatActivity() {
                             jog4ref.addListenerForSingleValueEvent(object : ValueEventListener {
                                 override fun onDataChange(dataSnapshot: DataSnapshot) {
                                     var pontos1 = dataSnapshot.getValue(Double::class.java)
-                                    if (placar1!! < 21) {
+                                    if (placar1 < 21) {
                                         pontos1 = pontos1!! - 2
                                     }
                                     else {
