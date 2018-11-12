@@ -45,8 +45,10 @@ public class AdapterTab2 extends ArrayAdapter<Tab2> {
             TextView jog2 = (TextView) view.findViewById(R.id.tv_jog2);
             TextView jog3 = (TextView) view.findViewById(R.id.tv_jog3);
             TextView jog4 = (TextView) view.findViewById(R.id.tv_jog4);
+            TextView cronometro = view.findViewById(R.id.tv_cronometro);
 
             Tab2 tab2 = contatos.get( position );
+            cronometro.setText("21:21");
             placar1.setText(""+tab2.getPlacar1());
             placar2.setText(""+tab2.getPlacar2());
             jog1.setText(""+tab2.getJogador1());
