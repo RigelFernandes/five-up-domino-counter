@@ -25,12 +25,13 @@ import java.util.*
 
 
 class Tab2Partidas : Fragment(){
-
     var listV_tab2: ListView? = null
-    private var arrayAdapterTab2: ArrayAdapter<*>? = null
+    private var arrayAdapterTab2: AdapterTab2? = null
     private var valueEventListenerPartidas: ValueEventListener? = null
     private var listPartidas: ArrayList<Tab2>? = null
     private var databaseReference: DatabaseReference? = null
+    private var mListView: ListView? = null
+    private var ultimoregistro: Tab2? = null
 
 
 
@@ -38,13 +39,13 @@ class Tab2Partidas : Fragment(){
                               savedInstanceState: Bundle?): View? {
         val rootView = inflater.inflate(R.layout.tab2partidas, container, false)
 
-        listV_tab2 = rootView?.findViewById<ListView>(R.id.listV_dados)
+        listV_tab2 = rootView?.findViewById(R.id.listV_dados)
 
         listPartidas = ArrayList<Tab2>()
 
         arrayAdapterTab2 = AdapterTab2(activity, listPartidas)
 
-        listV_tab2?.adapter = arrayAdapterTab2;
+        listV_tab2?.adapter = arrayAdapterTab2
 
         Log.d("Tab2", "Entrou tab 2")
 
@@ -78,6 +79,16 @@ class Tab2Partidas : Fragment(){
                         listPartidas?.add(e)
                     }
                 }
+                ultimoregistro = Tab2()
+                ultimoregistro?.jogador1 =""
+                ultimoregistro?.jogador2=""
+                ultimoregistro?.jogador3=""
+                ultimoregistro?.jogador4=""
+                ultimoregistro?.placar1 = 0
+                ultimoregistro?.placar2=0
+                ultimoregistro?.tsinicial=-1528575163333
+                ultimoregistro?.tsfinal=-1528575174749
+                listPartidas?.add(listPartidas!!.size, ultimoregistro!!)
                 //listV_dados.setAdapter(arrayAdapterEvento);
                 arrayAdapterTab2?.notifyDataSetChanged()
                 Log.d("Ciclo", "aqiu passou")
@@ -104,41 +115,4 @@ class Tab2Partidas : Fragment(){
         Log.i("Ciclo", "onStop")
     }
 
-
-    /*override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
-
-        // Read from the database
-        val database = FirebaseDatabase.getInstance()
-        val myRef = database.getReference("partidas").child("-KzRKANRRYhwCdaMjplI").child("eles").child("pontuacao")
-        myRef.addValueEventListener(object : ValueEventListener {
-            override fun onDataChange(dataSnapshot: DataSnapshot) {
-                // This method is called once with the initial value and again
-                // whenever data at this location is updated.
-                val value = dataSnapshot.getValue(String::class.java)
-                partida1.text = "Eles $value ---listview aqui"
-            }
-
-            override fun onCancelled(error: DatabaseError) {
-                // Failed to read value
-                //Log.w(TAG, "Failed to read value.", error.toException())
-            }
-        })
-
-        val myRef1 = database.getReference("partidas").child("-KzRKANRRYhwCdaMjplI").child("nos").child("pontuacao")
-        myRef1.addValueEventListener(object : ValueEventListener {
-            override fun onDataChange(dataSnapshot: DataSnapshot) {
-                // This method is called once with the initial value and again
-                // whenever data at this location is updated.
-                val value = dataSnapshot.getValue(String::class.java)
-                partida2.text = "Nós $value"
-            }
-
-            override fun onCancelled(error: DatabaseError) {
-                // Failed to read value
-                //Log.w(TAG, "Failed to read value.", error.toException())
-            }
-        })
-
-        }*/
 }

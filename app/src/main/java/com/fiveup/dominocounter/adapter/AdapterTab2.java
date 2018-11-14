@@ -1,16 +1,23 @@
 package com.fiveup.dominocounter.adapter;
 
 import android.content.Context;
+import android.graphics.Color;
+import android.os.SystemClock;
+import android.support.v4.content.ContextCompat;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
+import android.widget.Chronometer;
 import android.widget.TextView;
 
 import com.fiveup.dominocounter.R;
 import com.fiveup.dominocounter.model.Tab2;
 
 import java.util.ArrayList;
+import java.util.Date;
+import java.util.concurrent.TimeUnit;
 
 /**
  * Created by goett on 22/11/17.
@@ -39,16 +46,66 @@ public class AdapterTab2 extends ArrayAdapter<Tab2> {
             view = inflater.inflate(R.layout.lista_tab2, parent, false);
 
             // recupera elemento para exibição TODO recuperar e setar os 4 jogadores
-            TextView placar1 = (TextView) view.findViewById(R.id.tv_placar1);
-            TextView placar2 = (TextView) view.findViewById(R.id.tv_placar2);
-            TextView jog1 = (TextView) view.findViewById(R.id.tv_jog1);
-            TextView jog2 = (TextView) view.findViewById(R.id.tv_jog2);
-            TextView jog3 = (TextView) view.findViewById(R.id.tv_jog3);
-            TextView jog4 = (TextView) view.findViewById(R.id.tv_jog4);
-            TextView cronometro = view.findViewById(R.id.tv_cronometro);
+            TextView placar1 = view.findViewById(R.id.tv_placar1);
+            TextView placar2 = view.findViewById(R.id.tv_placar2);
+            TextView jog1 = view.findViewById(R.id.tv_jog1);
+            TextView jog2 = view.findViewById(R.id.tv_jog2);
+            TextView jog3 = view.findViewById(R.id.tv_jog3);
+            TextView jog4 = view.findViewById(R.id.tv_jog4);
+            Chronometer simpleChronometer = view.findViewById(R.id.tv_chronos);
 
             Tab2 tab2 = contatos.get( position );
-            cronometro.setText("21:21");
+
+            // recupera tempo da partida
+            Long yourmillisecondsFinal = tab2.getTsfinal() * - 1;
+            //String sdf = new String("yyyy-MM-dd HH:mm:ss");
+            Date tsfinal = new Date(yourmillisecondsFinal);
+
+            Long yourmillisecondsInicial = tab2.getTsinicial() * - 1;
+            Date tsinicial = new Date(yourmillisecondsInicial);
+
+            Long inicial = tsinicial.getTime();
+
+            Long diffInMillisec = tsfinal.getTime() -tsinicial.getTime();
+            Long diffInSec = TimeUnit.MILLISECONDS.toSeconds(diffInMillisec);
+            Log.d("Segundos", diffInSec.toString());
+            Long seconds = diffInSec % 60;
+            Log.d("Segundos2", seconds.toString());
+            diffInSec /= 60;
+            Long minutes =diffInSec % 60;
+            Log.d("minutos", minutes.toString());
+            diffInSec /= 60;
+            Long hours = diffInSec % 24;
+            String sHour, sMinute, sSecond = "";
+
+            if (hours < 10)
+                sHour = "0"+hours;
+            else
+                sHour = ""+hours;
+
+            if (minutes < 10)
+                sMinute = "0"+minutes;
+            else
+                sMinute = ""+minutes;
+
+            if (seconds < 10)
+                sSecond = "0"+seconds;
+            else
+                sSecond = ""+seconds;
+
+            String tempo = sHour+":"+sMinute+":"+sSecond;
+
+            if(tab2.getStatus().equalsIgnoreCase("Andamento") && tab2.getTsinicialelapsed() != null) {
+                //simpleChronometer.setBase(SystemClock.elapsedRealtime());
+                simpleChronometer.setBase(tab2.getTsinicialelapsed());
+                //int color = ContextCompat.getColor(context, R.color.green);
+                //simpleChronometer.setTextColor(Color.red(color));
+                simpleChronometer.start();
+                //cronometro.setText("andamento..."); //cronometro aqui
+            } else {
+                simpleChronometer.setText(tempo);
+            }
+
             placar1.setText(""+tab2.getPlacar1());
             placar2.setText(""+tab2.getPlacar2());
             jog1.setText(""+tab2.getJogador1());

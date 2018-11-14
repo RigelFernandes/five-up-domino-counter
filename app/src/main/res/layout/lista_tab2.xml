@@ -47,14 +47,11 @@
                     android:textAlignment="textEnd"
                     app:srcCompat="@drawable/ic_chronometer1_gray" />
 
-                <TextView
-                    android:id="@+id/tv_cronometro"
+                <Chronometer
+                    android:id="@+id/tv_chronos"
                     android:layout_width="wrap_content"
-                    android:layout_height="match_parent"
-                    android:layout_gravity="center_vertical"
+                    android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="21:00"
-                    android:textAlignment="center"
                     android:textColor="@android:color/darker_gray" />
 
             </LinearLayout>

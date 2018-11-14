@@ -2,6 +2,7 @@ package com.fiveup.dominocounter.activity
 
 import android.content.Intent
 import android.os.Bundle
+import android.os.SystemClock
 import android.support.v7.app.AppCompatActivity
 import android.text.Editable
 import android.text.TextWatcher
@@ -202,6 +203,7 @@ class ChamaPartida : AppCompatActivity() {
                             val placar2: Int,
                             val status: String = "Andamento",
                             val tsinicial: Long = -1*System.currentTimeMillis(),
+                            val tsinicialelapsed: Long = SystemClock.elapsedRealtime(),
                             val tsfinal: Long = 0)
 
                     //val partidas = HashMap<String, Partida>()

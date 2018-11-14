@@ -20,6 +20,7 @@ public class Tab2 {
     private Long placar2;
     private String status;
     private Long tsinicial;
+    private Long tsinicialelapsed;
     private Long tsfinal;
 
     public Tab2() {
@@ -30,9 +31,13 @@ public class Tab2 {
         return tsinicial;
     }
 
-    public void setTsinicial(Long tsinicial) {
-        this.tsinicial = tsinicial;
+    public void setTsinicial(Long tsinicial) { this.tsinicial = tsinicial; }
+
+    public Long getTsinicialelapsed() {
+        return tsinicialelapsed;
     }
+
+    public void setTsinicialelapsed(Long tsinicialelapsed) { this.tsinicialelapsed = tsinicialelapsed; }
 
     public Long getTsfinal() {
         return tsfinal;
