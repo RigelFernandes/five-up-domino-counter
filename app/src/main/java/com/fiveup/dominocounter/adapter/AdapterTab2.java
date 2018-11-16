@@ -94,16 +94,22 @@ public class AdapterTab2 extends ArrayAdapter<Tab2> {
                 sSecond = ""+seconds;
 
             String tempo = sHour+":"+sMinute+":"+sSecond;
+            String tempoMinSec = sMinute+":"+sSecond;
 
-            if(tab2.getStatus().equalsIgnoreCase("Andamento") && tab2.getTsinicialelapsed() != null) {
+            if (tab2.getTsinicialelapsed() != null && tab2.getStatus().equalsIgnoreCase("Andamento")) {
                 //simpleChronometer.setBase(SystemClock.elapsedRealtime());
                 simpleChronometer.setBase(tab2.getTsinicialelapsed());
                 //int color = ContextCompat.getColor(context, R.color.green);
                 //simpleChronometer.setTextColor(Color.red(color));
                 simpleChronometer.start();
                 //cronometro.setText("andamento..."); //cronometro aqui
-            } else {
-                simpleChronometer.setText(tempo);
+            }
+            else {
+                if (sHour.equalsIgnoreCase("00")) {
+                    simpleChronometer.setText(tempoMinSec);
+                } else {
+                    simpleChronometer.setText(tempo);
+                }
             }
 
             placar1.setText(""+tab2.getPlacar1());
