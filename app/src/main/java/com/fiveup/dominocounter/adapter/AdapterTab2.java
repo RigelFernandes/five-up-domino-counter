@@ -15,6 +15,7 @@ import android.widget.TextView;
 import com.fiveup.dominocounter.R;
 import com.fiveup.dominocounter.model.Tab2;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.concurrent.TimeUnit;
@@ -52,6 +53,7 @@ public class AdapterTab2 extends ArrayAdapter<Tab2> {
             TextView jog2 = view.findViewById(R.id.tv_jog2);
             TextView jog3 = view.findViewById(R.id.tv_jog3);
             TextView jog4 = view.findViewById(R.id.tv_jog4);
+            TextView tv_datetime = view.findViewById(R.id.tv_datetime);
             Chronometer simpleChronometer = view.findViewById(R.id.tv_chronos);
 
             Tab2 tab2 = contatos.get( position );
@@ -62,18 +64,26 @@ public class AdapterTab2 extends ArrayAdapter<Tab2> {
             Date tsfinal = new Date(yourmillisecondsFinal);
 
             Long yourmillisecondsInicial = tab2.getTsinicial() * - 1;
+
+            SimpleDateFormat sdf = new SimpleDateFormat("ddMMMyyyy HH:mm");
+
             Date tsinicial = new Date(yourmillisecondsInicial);
+
+            String datetime = sdf.format(tsinicial).toUpperCase();
+
+            //Log.d("data",(sdf.format(tsinicial)).toUpperCase());
+            //Log.d("data",datetime);
 
             Long inicial = tsinicial.getTime();
 
             Long diffInMillisec = tsfinal.getTime() -tsinicial.getTime();
             Long diffInSec = TimeUnit.MILLISECONDS.toSeconds(diffInMillisec);
-            Log.d("Segundos", diffInSec.toString());
+            //Log.d("Segundos", diffInSec.toString());
             Long seconds = diffInSec % 60;
-            Log.d("Segundos2", seconds.toString());
+            //Log.d("Segundos2", seconds.toString());
             diffInSec /= 60;
             Long minutes =diffInSec % 60;
-            Log.d("minutos", minutes.toString());
+            //Log.d("minutos", minutes.toString());
             diffInSec /= 60;
             Long hours = diffInSec % 24;
             String sHour, sMinute, sSecond = "";
@@ -112,6 +122,7 @@ public class AdapterTab2 extends ArrayAdapter<Tab2> {
                 }
             }
 
+            tv_datetime.setText(datetime);
             placar1.setText(""+tab2.getPlacar1());
             placar2.setText(""+tab2.getPlacar2());
             jog1.setText(""+tab2.getJogador1());
