@@ -80,7 +80,7 @@ class Tab2Partidas : Fragment(){
                     }
                 }
                 ultimoregistro = Tab2()
-                ultimoregistro?.jogador1 =""
+                ultimoregistro?.jogador1=""
                 ultimoregistro?.jogador2=""
                 ultimoregistro?.jogador3=""
                 ultimoregistro?.jogador4=""

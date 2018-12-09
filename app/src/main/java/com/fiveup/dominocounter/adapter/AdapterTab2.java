@@ -10,10 +10,12 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.Chronometer;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import com.fiveup.dominocounter.R;
 import com.fiveup.dominocounter.model.Tab2;
+import com.google.firebase.storage.StorageReference;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -53,6 +55,10 @@ public class AdapterTab2 extends ArrayAdapter<Tab2> {
             TextView jog2 = view.findViewById(R.id.tv_jog2);
             TextView jog3 = view.findViewById(R.id.tv_jog3);
             TextView jog4 = view.findViewById(R.id.tv_jog4);
+            TextView jog1medal = view.findViewById(R.id.tv_jog1medal);
+            TextView jog2medal = view.findViewById(R.id.tv_jog2medal);
+            TextView jog3medal = view.findViewById(R.id.tv_jog3medal);
+            TextView jog4medal = view.findViewById(R.id.tv_jog4medal);
             TextView tv_datetime = view.findViewById(R.id.tv_datetime);
             Chronometer simpleChronometer = view.findViewById(R.id.tv_chronos);
 
@@ -129,6 +135,30 @@ public class AdapterTab2 extends ArrayAdapter<Tab2> {
             jog2.setText(""+tab2.getJogador2());
             jog3.setText(""+tab2.getJogador3());
             jog4.setText(""+tab2.getJogador4());
+            jog1medal.setText(tab2.getJog1gold()+" - "+tab2.getJog1silver()+" - "+tab2.getJog1bronze());
+            jog2medal.setText(tab2.getJog2gold()+" - "+tab2.getJog2silver()+" - "+tab2.getJog2bronze());
+            jog3medal.setText(tab2.getJog3gold()+" - "+tab2.getJog3silver()+" - "+tab2.getJog3bronze());
+            jog4medal.setText(tab2.getJog4gold()+" - "+tab2.getJog4silver()+" - "+tab2.getJog4bronze());
+
+
+            // Get a reference to the storage service, which is used to create references in your storage bucket
+            //StorageReference storage = firebase.storage();
+
+            // Create a storage reference from our storage service
+            //var storageRef = storage.ref();
+
+            // Create a reference with an initial file path and name
+            //var storage = firebase.storage();
+
+            //StorageReference pathReference = storageRef.child("usuarios/cmlnZWxmZXJuYW5kZXNAZ21haWwuY29t/ic_avatar.jpg");
+
+            //ImageView image = (ImageView)findViewById(R.id.imageView);
+
+            // Load the image using Glide
+            //Glide.with(this /*context*/ )
+            //        .using(new FirebaseImageLoader())
+            //        .load(storageReference)
+            //        .into(image );
 
         }
 

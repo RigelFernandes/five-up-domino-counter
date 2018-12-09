@@ -109,12 +109,12 @@
                             android:textColor="@android:color/darker_gray" />
 
                         <TextView
-                            android:id="@+id/textView5"
+                            android:id="@+id/tv_jog1medal"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_gravity="center"
                             android:layout_weight="1"
-                            android:text="3 - 3 - 1"
+                            android:text="000"
                             android:textAlignment="center"
                             android:textColor="@color/light_gray" />
 
@@ -148,12 +148,12 @@
                             android:textColor="@android:color/darker_gray" />
 
                         <TextView
-                            android:id="@+id/textView6"
+                            android:id="@+id/tv_jog2medal"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_gravity="center"
                             android:layout_weight="1"
-                            android:text="0 - 0 - 0"
+                            android:text="000"
                             android:textAlignment="center"
                             android:textColor="@color/light_gray" />
                     </LinearLayout>
@@ -249,12 +249,12 @@
                             android:textColor="@android:color/darker_gray" />
 
                         <TextView
-                            android:id="@+id/textView7"
+                            android:id="@+id/tv_jog3medal"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_gravity="center"
                             android:layout_weight="1"
-                            android:text="0 - 0 - 1"
+                            android:text="000"
                             android:textAlignment="center"
                             android:textColor="@color/light_gray" />
 
@@ -288,12 +288,12 @@
                             android:textColor="@android:color/darker_gray" />
 
                         <TextView
-                            android:id="@+id/textView8"
+                            android:id="@+id/tv_jog4medal"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_gravity="center"
                             android:layout_weight="1"
-                            android:text="2 - 0 - 1"
+                            android:text="000"
                             android:textAlignment="center"
                             android:textColor="@color/light_gray" />
                     </LinearLayout>
