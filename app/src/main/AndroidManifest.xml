@@ -43,10 +43,6 @@
                 android:name="android.support.PARENT_ACTIVITY"
                 android:value=".activity.MainActivity" />
         </activity>
-        <activity
-            android:name=".activity.PreferencesActivity"
-            android:label="@string/title_activity_preferences"
-            android:theme="@style/AppTheme.NoActionBar" />
         <activity android:name=".activity.PreferenceActivity"></activity>
     </application>
 

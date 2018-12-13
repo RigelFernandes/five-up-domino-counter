@@ -156,7 +156,7 @@ class MainActivity : AppCompatActivity() {
                 return Tab1Contador()
             }
             if (position == 1) {
-                return Tab2Partidas()
+                return AllMatchesFragment()
             }
             if (position == 2) {
                 return Tab3Ranking()

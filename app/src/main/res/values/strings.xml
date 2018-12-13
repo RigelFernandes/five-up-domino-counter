@@ -12,4 +12,7 @@
     <string name="action_preferencias">Preferences</string>
     <string name="not_firebase_auth">Nao conseguiu autenticar</string>
     <string name="title_activity_preferences">PreferencesActivity</string>
+
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>
