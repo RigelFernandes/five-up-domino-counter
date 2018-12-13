@@ -8,6 +8,8 @@
     <string name="tab_text_4">Valhala</string>
     <string name="botao_cadastrar">Cadastrar</string>
     <string name="not_log_in">Nao pode inicair a sessao!!!</string>
-    <string name="action_settings">Configurações</string>
+    <string name="action_settings">Configurations</string>
+    <string name="action_preferencias">Preferences</string>
     <string name="not_firebase_auth">Nao conseguiu autenticar</string>
+    <string name="title_activity_preferences">PreferencesActivity</string>
 </resources>

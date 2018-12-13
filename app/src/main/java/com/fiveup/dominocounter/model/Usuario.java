@@ -30,7 +30,10 @@ public class Usuario {
         Log.d("usuario", getNome());
         Log.d("usuario", String.valueOf(getPontos()));
         DatabaseReference referenciaFirebase = ConfiguracaoFirebase.getFirebase();
-        referenciaFirebase.child("usuarios").child( getId() ).setValue( this );
+        //referenciaFirebase.child("usuarios").child( getId() ).setValue( this );
+
+        referenciaFirebase.child("usuarios").child( getId() ).child("nome").setValue(getNome());
+        referenciaFirebase.child("usuarios").child( getId() ).child("email").setValue(getEmail());
         //referenciaFirebase.child("usuarios").child( getId() ).set( {pontos: 0} );
 
         //Map<String, Object> postValues = new HashMap<String,Object>();

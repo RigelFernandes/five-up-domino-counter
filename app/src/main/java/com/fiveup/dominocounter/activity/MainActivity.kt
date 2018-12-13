@@ -127,6 +127,11 @@ class MainActivity : AppCompatActivity() {
             R.id.item_configuracoes -> {
                 return true
             }
+            R.id.item_preferencias -> {
+                val intent = Intent(this@MainActivity, PreferenceActivity::class.java)
+                startActivity(intent)
+                return true
+            }
 
 
             else -> return super.onOptionsItemSelected(item)

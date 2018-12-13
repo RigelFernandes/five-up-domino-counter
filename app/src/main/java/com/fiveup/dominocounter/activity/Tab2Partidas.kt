@@ -74,6 +74,7 @@ class Tab2Partidas : Fragment(){
                 for (objSnapshot in dataSnapshot.children) {
                     val e = objSnapshot.getValue(Tab2::class.java)
            //         Log.d("PLacar", ""+ e?.placar1)
+                    //val f = objSnapshot.
                     Log.d("timestamp inicial", e?.tsinicial.toString())
                     if (e != null) {
                         listPartidas?.add(e)
