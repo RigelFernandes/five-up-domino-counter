@@ -88,11 +88,12 @@
                         android:layout_weight="1"
                         android:orientation="vertical">
 
-                        <ImageView
+                        <de.hdodenhof.circleimageview.CircleImageView
                             android:id="@+id/imageView"
                             android:layout_width="50dp"
                             android:layout_height="50dp"
                             android:layout_weight="1"
+                            app:civ_border_width="2dp"
                             app:srcCompat="@drawable/ic_avatar" />
 
                         <TextView
@@ -105,7 +106,8 @@
                             android:maxLines="1"
                             android:text="jog1"
                             android:textAlignment="center"
-                            android:textColor="@android:color/darker_gray" />
+                            android:textColor="@android:color/black"
+                            android:textStyle="bold" />
 
                         <TextView
                             android:id="@+id/tv_jog1medal"
@@ -144,7 +146,8 @@
                             android:maxLines="1"
                             android:text="jog2"
                             android:textAlignment="center"
-                            android:textColor="@android:color/darker_gray" />
+                            android:textColor="@android:color/black"
+                            android:textStyle="bold" />
 
                         <TextView
                             android:id="@+id/tv_jog2medal"
@@ -245,7 +248,8 @@
                             android:maxLines="1"
                             android:text="jog3"
                             android:textAlignment="center"
-                            android:textColor="@android:color/darker_gray" />
+                            android:textColor="@android:color/black"
+                            android:textStyle="bold" />
 
                         <TextView
                             android:id="@+id/tv_jog3medal"
@@ -284,7 +288,8 @@
                             android:maxLines="1"
                             android:text="jog4"
                             android:textAlignment="center"
-                            android:textColor="@android:color/darker_gray" />
+                            android:textColor="@android:color/black"
+                            android:textStyle="bold" />
 
                         <TextView
                             android:id="@+id/tv_jog4medal"

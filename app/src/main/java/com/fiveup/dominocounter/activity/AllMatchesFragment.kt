@@ -70,7 +70,11 @@ class AllMatchesFragment() : Fragment() {
                     viewHolder.itemView.tv_jog1.text = user?.nome
 
                     val targetImageView = viewHolder.itemView.imageView
-                    //Picasso.get().load(user?.avatar).into(targetImageView)
+                    if (user?.avatar !=null) {
+                        Picasso.get().load(user?.avatar).into(targetImageView)
+                    } else {
+                        viewHolder.itemView.imageView.setBackgroundResource(R.drawable.ic_avatar)
+                    }
                     //TODO Picasso nao esta funcionando com o get na versao 2.5.2 e nao funciona com with ...
                 }
 
