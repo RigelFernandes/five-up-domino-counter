@@ -1,5 +1,6 @@
 package com.fiveup.dominocounter.activity
 
+import android.app.Activity
 import android.content.Context
 import android.os.Bundle
 import android.support.v4.app.Fragment
@@ -50,7 +51,6 @@ class AllMatchesFragment() : Fragment() {
         return rootView
     }
 
-
     class MatchItemRow(val match: Tab2): Item<ViewHolder>() {
         override fun bind(viewHolder: ViewHolder, position: Int) {
             viewHolder.itemView.tv_placar1.text = match.placar1.toString()
@@ -69,8 +69,8 @@ class AllMatchesFragment() : Fragment() {
                     val user = p0.getValue(Usuario::class.java)
                     viewHolder.itemView.tv_jog1.text = user?.nome
 
-                    //val targetImageView = viewHolder.itemView.imageView
-                    //Picasso.with().load(user?.avatar).into(targetImageView)
+                    val targetImageView = viewHolder.itemView.imageView
+                    //Picasso.get().load(user?.avatar).into(targetImageView)
                     //TODO Picasso nao esta funcionando com o get na versao 2.5.2 e nao funciona com with ...
                 }
 
