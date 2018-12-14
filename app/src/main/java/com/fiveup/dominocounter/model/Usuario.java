@@ -18,6 +18,7 @@ public class Usuario {
     private String nome;
     private String email;
     private String senha;
+    private String avatar;
     private double pontos;
 
     public Usuario(){
@@ -69,6 +70,14 @@ public class Usuario {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public String getAvatar() {
+        return avatar;
+    }
+
+    public void setAvatar(String avatar) {
+        this.avatar = avatar;
     }
 
     public double getPontos() {
