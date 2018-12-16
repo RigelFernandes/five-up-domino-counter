@@ -22,7 +22,6 @@ public class Tab2 {
     private Long tsinicial;
     private Long tsinicialelapsed;
     private Long tsfinal;
-
     private Integer jog1gold;
     private Integer jog1silver;
     private Integer jog1bronze;
@@ -60,8 +59,6 @@ public class Tab2 {
     public void setTsfinal(Long tsfinal) {
         this.tsfinal = tsfinal;
     }
-
-
 
     public String getStatus() {
         return status;
