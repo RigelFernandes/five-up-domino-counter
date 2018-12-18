@@ -153,7 +153,7 @@ class MainActivity : AppCompatActivity() {
 
         override fun getItem(position: Int): Fragment {
             if (position == 0) {
-                return Tab1Contador()
+                return MyMatchesFragment()
             }
             if (position == 1) {
                 return AllMatchesFragment()
