@@ -101,7 +101,7 @@ class MatchItemRow(var match: Tab2): Item<ViewHolder>() {
 
                 Picasso.get().load(user?.avatar).into(targetImageView)
 
-                if(user!!.avatar == null) {
+                if(user?.avatar == null) {
                     viewHolder.itemView.imageViewjog1.setBackgroundResource(R.drawable.ic_avatar)
                 }
 
@@ -128,7 +128,7 @@ class MatchItemRow(var match: Tab2): Item<ViewHolder>() {
 
                 Picasso.get().load(user?.avatar).into(targetImageView)
 
-                if(user!!.avatar == null) {
+                if(user?.avatar == null) {
                     viewHolder.itemView.imageViewjog2.setBackgroundResource(R.drawable.ic_avatar)
                 }
 
@@ -156,7 +156,7 @@ class MatchItemRow(var match: Tab2): Item<ViewHolder>() {
 
                 Picasso.get().load(user?.avatar).into(targetImageView)
 
-                if(user!!.avatar == null) {
+                if(user?.avatar == null) {
                     viewHolder.itemView.imageViewjog3.setBackgroundResource(R.drawable.ic_avatar)
                 }
 
@@ -184,7 +184,7 @@ class MatchItemRow(var match: Tab2): Item<ViewHolder>() {
 
                 Picasso.get().load(user?.avatar).into(targetImageView)
 
-                if(user!!.avatar == null) {
+                if(user?.avatar == null) {
                     viewHolder.itemView.imageViewjog4.setBackgroundResource(R.drawable.ic_avatar)
                 }
 
