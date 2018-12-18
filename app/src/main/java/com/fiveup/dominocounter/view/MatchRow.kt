@@ -82,8 +82,6 @@ class MatchItemRow(var match: Tab2): Item<ViewHolder>() {
             }
         }
 
-
-
         viewHolder.itemView.tv_jog1medal.text = match.jog1gold?.toString()+" - "+match.jog1silver?.toString()+" - "+match.jog1bronze?.toString()
         viewHolder.itemView.tv_jog2medal.text = match.jog2gold?.toString()+" - "+match.jog2silver?.toString()+" - "+match.jog2bronze?.toString()
         viewHolder.itemView.tv_jog3medal.text = match.jog3gold?.toString()+" - "+match.jog3silver?.toString()+" - "+match.jog3bronze?.toString()
@@ -100,13 +98,14 @@ class MatchItemRow(var match: Tab2): Item<ViewHolder>() {
                 viewHolder.itemView.tv_jog1.text = user?.nome
 
                 val targetImageView = viewHolder.itemView.imageViewjog1
-                viewHolder.itemView.imageViewjog1.setBackgroundResource(R.drawable.ic_avatar)
 
-                if (user?.avatar !=null)
-                    Picasso.get().load(user.avatar).into(targetImageView)
+                Picasso.get().load(user?.avatar).into(targetImageView)
+
+                if(user!!.avatar == null) {
+                    viewHolder.itemView.imageViewjog1.setBackgroundResource(R.drawable.ic_avatar)
+                }
 
                 //TODO imagens estao sendo mostradas em usuarios diferentes...
-                //TODO trava quando nova partida é inserida
             }
 
             override fun onCancelled(p0: DatabaseError?) {
@@ -126,10 +125,12 @@ class MatchItemRow(var match: Tab2): Item<ViewHolder>() {
                 viewHolder.itemView.tv_jog2.text = user?.nome
 
                 val targetImageView = viewHolder.itemView.imageViewjog2
-                viewHolder.itemView.imageViewjog2.setBackgroundResource(R.drawable.ic_avatar)
 
-                if (user?.avatar !=null)
-                    Picasso.get().load(user.avatar).into(targetImageView)
+                Picasso.get().load(user?.avatar).into(targetImageView)
+
+                if(user!!.avatar == null) {
+                    viewHolder.itemView.imageViewjog2.setBackgroundResource(R.drawable.ic_avatar)
+                }
 
                 //TODO imagens estao sendo mostradas em usuarios diferentes...
                 //TODO trava quando nova partida é inserida
@@ -152,10 +153,12 @@ class MatchItemRow(var match: Tab2): Item<ViewHolder>() {
                 viewHolder.itemView.tv_jog3.text = user?.nome
 
                 val targetImageView = viewHolder.itemView.imageViewjog3
-                viewHolder.itemView.imageViewjog3.setBackgroundResource(R.drawable.ic_avatar)
 
-                if (user?.avatar !=null)
-                    Picasso.get().load(user.avatar).into(targetImageView)
+                Picasso.get().load(user?.avatar).into(targetImageView)
+
+                if(user!!.avatar == null) {
+                    viewHolder.itemView.imageViewjog3.setBackgroundResource(R.drawable.ic_avatar)
+                }
 
                 //TODO imagens estao sendo mostradas em usuarios diferentes...
                 //TODO trava quando nova partida é inserida
@@ -178,10 +181,12 @@ class MatchItemRow(var match: Tab2): Item<ViewHolder>() {
                 viewHolder.itemView.tv_jog4.text = user?.nome
 
                 val targetImageView = viewHolder.itemView.imageViewjog4
-                viewHolder.itemView.imageViewjog4.setBackgroundResource(R.drawable.ic_avatar)
 
-                if (user?.avatar !=null)
-                    Picasso.get().load(user.avatar).into(targetImageView)
+                Picasso.get().load(user?.avatar).into(targetImageView)
+
+                if(user!!.avatar == null) {
+                    viewHolder.itemView.imageViewjog4.setBackgroundResource(R.drawable.ic_avatar)
+                }
 
                 //TODO imagens estao sendo mostradas em usuarios diferentes...
                 //TODO trava quando nova partida é inserida
