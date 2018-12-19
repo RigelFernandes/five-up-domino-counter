@@ -8,14 +8,18 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        app:layout_goneMarginBottom="@dimen/activity_vertical_margin">
 
         <ListView
             android:id="@+id/listV_dados"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:divider="@color/colorPrimary"
-            android:dividerHeight="2dp" />
+            android:divider="@android:color/transparent"
+            android:dividerHeight="0dp">
+
+        </ListView>
+
 
     </LinearLayout>
 

@@ -2,6 +2,7 @@ package com.fiveup.dominocounter.activity
 
 import android.content.Intent
 import android.os.Bundle
+import android.os.SystemClock
 import android.support.v7.app.AppCompatActivity
 import android.text.Editable
 import android.text.TextWatcher
@@ -41,7 +42,6 @@ class ChamaPartida : AppCompatActivity() {
     private val list = ArrayList<String>()
     private val listParametrosPartida = ArrayList<String>()
     internal lateinit var usuarioSelecionado: String
-
     //var actionVisible: MenuItem? = null
 
     //companion object {
@@ -190,25 +190,155 @@ class ChamaPartida : AppCompatActivity() {
                 Log.d("Teste","Pressionado")
                 if (text1!!.text != "" && text2!!.text != "" && text3!!.text != "" && text4!!.text != "") {
                     val database = FirebaseDatabase.getInstance()
+
+                    val jog1hash = Base64Custom.codificarBase64(text1!!.text as String)
+                    val jog2hash = Base64Custom.codificarBase64(text2!!.text as String)
+                    val jog3hash = Base64Custom.codificarBase64(text3!!.text as String)
+                    val jog4hash = Base64Custom.codificarBase64(text4!!.text as String)
+
+                    //Log.d("medal golden",""+goldMedal1)
+
                     val myRef = database.getReference("partidas")
                     val key = database.getReference("jobs").push().key
 
                     data class Partida(
-                            val jogador1: String ,
-                            val jogador2: String ,
-                            val jogador3: String ,
-                            val jogador4: String ,
+                            val jogador1: String,
+                            val jogador2: String,
+                            val jogador3: String,
+                            val jogador4: String,
                             val placar1: Int,
                             val placar2: Int,
                             val status: String = "Andamento",
                             val tsinicial: Long = -1*System.currentTimeMillis(),
+                            val tsinicialelapsed: Long = SystemClock.elapsedRealtime(),
                             val tsfinal: Long = 0)
 
+                    data class Medals(
+                            val jog1Gold: Int,
+                            val jog1Silver: Int,
+                            val jog1Bronze: Int,
+                            val jog2Gold: Int,
+                            val jog2Silver: Int,
+                            val jog2Bronze: Int,
+                            val jog3Gold: Int,
+                            val jog3Silver: Int,
+                            val jog3Bronze: Int,
+                            val jog4Gold: Int,
+                            val jog4Silver: Int,
+                            val jog4Bronze: Int)
                     //val partidas = HashMap<String, Partida>()
                     //partidas.put("$key", Partida(true, true,false,false,0,0))
                     //myRef.setValue(partidas)
 
                     myRef.child("$key").setValue(Partida(text1!!.text as String,text2!!.text as String,text3!!.text as String,text4!!.text as String,0,0))
+
+
+                    val refHall = database.getReference("hall")
+
+                    refHall.addListenerForSingleValueEvent(object : ValueEventListener {
+                        override fun onDataChange(dataSnapshot: DataSnapshot) {
+                            if (dataSnapshot.hasChild(jog1hash)) {
+                                var goldMedal1 = dataSnapshot.child("$jog1hash").child("golden").getValue(Long::class.java)
+                                var silverMedal1 = dataSnapshot.child("$jog1hash").child("silver").getValue(Long::class.java)
+                                var bronzeMedal1 = dataSnapshot.child("$jog1hash").child("bronze").getValue(Long::class.java)
+                                //val jog1Medals = "$goldMedal - $silverMedal - $bronzeMedal"
+                                Log.d("medalhas retornada",""+goldMedal1)
+                                if (goldMedal1 != null && goldMedal1 > 0 || goldMedal1 != null && goldMedal1 < 0) {
+                                    goldMedal1 = goldMedal1?.times(-1)
+                                }
+                                if (silverMedal1 != null && silverMedal1 > 0 || silverMedal1 != null && silverMedal1 < 0) {
+                                    silverMedal1 = silverMedal1?.times(-1)
+                                }
+                                if (bronzeMedal1 != null && bronzeMedal1 > 0 || bronzeMedal1 != null && bronzeMedal1 < 0) {
+                                    bronzeMedal1 = bronzeMedal1?.times(-1)
+                                }
+                                myRef.child("$key").child("jog1gold").setValue(goldMedal1)
+                                myRef.child("$key").child("jog1silver").setValue(silverMedal1)
+                                myRef.child("$key").child("jog1bronze").setValue(bronzeMedal1)
+
+                            } else {
+                                myRef.child("$key").child("jog1gold").setValue(0)
+                                myRef.child("$key").child("jog1silver").setValue(0)
+                                myRef.child("$key").child("jog1bronze").setValue(0)
+                            }
+                            if (dataSnapshot.hasChild(jog2hash)) {
+                                var goldMedal2 = dataSnapshot.child("$jog2hash").child("golden").getValue(Long::class.java)
+                                var silverMedal2 = dataSnapshot.child("$jog2hash").child("silver").getValue(Long::class.java)
+                                var bronzeMedal2 = dataSnapshot.child("$jog2hash").child("bronze").getValue(Long::class.java)
+                                Log.d("medalha retornada",""+goldMedal2)
+                                if (goldMedal2 != null && goldMedal2 > 0 || goldMedal2 != null && goldMedal2 < 0) {
+                                    goldMedal2 = goldMedal2?.times(-1)
+                                }
+                                if (silverMedal2 != null && silverMedal2 > 0 || silverMedal2 != null && silverMedal2 < 0) {
+                                    silverMedal2 = silverMedal2?.times(-1)
+                                }
+                                if (bronzeMedal2 != null && bronzeMedal2 > 0 || bronzeMedal2 != null && bronzeMedal2 < 0) {
+                                    bronzeMedal2 = bronzeMedal2?.times(-1)
+                                }
+                                myRef.child("$key").child("jog2gold").setValue(goldMedal2)
+                                myRef.child("$key").child("jog2silver").setValue(silverMedal2)
+                                myRef.child("$key").child("jog2bronze").setValue(bronzeMedal2)
+
+                            } else {
+                                myRef.child("$key").child("jog2gold").setValue(0)
+                                myRef.child("$key").child("jog2silver").setValue(0)
+                                myRef.child("$key").child("jog2bronze").setValue(0)
+                            }
+                            if (dataSnapshot.hasChild(jog3hash)) {
+                                var goldMedal3 = dataSnapshot.child("$jog3hash").child("golden").getValue(Long::class.java)
+                                var silverMedal3 = dataSnapshot.child("$jog3hash").child("silver").getValue(Long::class.java)
+                                var bronzeMedal3 = dataSnapshot.child("$jog3hash").child("bronze").getValue(Long::class.java)
+                                Log.d("medalha retornada",""+goldMedal3)
+                                if (goldMedal3 != null && goldMedal3 > 0 || goldMedal3 != null && goldMedal3 < 0) {
+                                    goldMedal3 = goldMedal3?.times(-1)
+                                }
+                                if (silverMedal3 != null && silverMedal3 > 0 || silverMedal3 != null && silverMedal3 < 0) {
+                                    silverMedal3 = silverMedal3?.times(-1)
+                                }
+                                if (bronzeMedal3 != null && bronzeMedal3 > 0 || bronzeMedal3 != null && bronzeMedal3 < 0) {
+                                    bronzeMedal3 = bronzeMedal3?.times(-1)
+                                }
+                                myRef.child("$key").child("jog3gold").setValue(goldMedal3)
+                                myRef.child("$key").child("jog3silver").setValue(silverMedal3)
+                                myRef.child("$key").child("jog3bronze").setValue(bronzeMedal3)
+
+                            } else {
+                                myRef.child("$key").child("jog3gold").setValue(0)
+                                myRef.child("$key").child("jog3silver").setValue(0)
+                                myRef.child("$key").child("jog3bronze").setValue(0)
+                            }
+                            if (dataSnapshot.hasChild(jog4hash)) {
+                                var goldMedal4 = dataSnapshot.child("$jog4hash").child("golden").getValue(Long::class.java)
+                                var silverMedal4 = dataSnapshot.child("$jog4hash").child("silver").getValue(Long::class.java)
+                                var bronzeMedal4 = dataSnapshot.child("$jog4hash").child("bronze").getValue(Long::class.java)
+                                Log.d("medalha retornada",""+goldMedal4)
+                                if (goldMedal4 != null && goldMedal4 > 0 || goldMedal4 != null && goldMedal4 < 0) {
+                                    goldMedal4 = goldMedal4?.times(-1)
+                                }
+                                if (silverMedal4 != null && silverMedal4 > 0 || silverMedal4 != null && silverMedal4 < 0) {
+                                    silverMedal4 = silverMedal4?.times(-1)
+                                }
+                                if (bronzeMedal4 != null && bronzeMedal4 > 0 || bronzeMedal4 != null && bronzeMedal4 < 0) {
+                                    bronzeMedal4 = bronzeMedal4?.times(-1)
+                                }
+                                myRef.child("$key").child("jog4gold").setValue(goldMedal4)
+                                myRef.child("$key").child("jog4silver").setValue(silverMedal4)
+                                myRef.child("$key").child("jog4bronze").setValue(bronzeMedal4)
+
+                            } else {
+                                myRef.child("$key").child("jog4gold").setValue(0)
+                                myRef.child("$key").child("jog4silver").setValue(0)
+                                myRef.child("$key").child("jog4bronze").setValue(0)
+                            }
+                            //myRef.child("$key").setValue(Medals(goldMedal1 as Int, silverMedal1 as Int, bronzeMedal1 as Int))
+                            //val nome2 = dataSnapshot.child("$jog2hash").getValue(String::class.java)
+                            //val nome3 = dataSnapshot.child("$jog3hash").getValue(String::class.java)
+                            //val nome4 = dataSnapshot.child("$jog4hash").getValue(String::class.java)
+                        }
+                        override fun onCancelled(databaseError: DatabaseError) {
+                            // ...
+                        }
+                    }) // end of listener
 
 
                     //Toast.makeText(this, "asdf", Toast.LENGTH_SHORT).show()
@@ -230,10 +360,7 @@ class ChamaPartida : AppCompatActivity() {
                     val myReff = database.getReference("ranking")
                     val myRefuser = database.getReference("usuarios")
 
-                    val jog1hash = Base64Custom.codificarBase64(text1!!.text as String)
-                    val jog2hash = Base64Custom.codificarBase64(text2!!.text as String)
-                    val jog3hash = Base64Custom.codificarBase64(text3!!.text as String)
-                    val jog4hash = Base64Custom.codificarBase64(text4!!.text as String)
+                    //retrieveMedals()
 
                     /*myRefuser.addListenerForSingleValueEvent(object : ValueEventListener {
                         override fun onDataChange(dataSnapshot: DataSnapshot) {
@@ -324,6 +451,85 @@ class ChamaPartida : AppCompatActivity() {
             else -> return super.onOptionsItemSelected(item)
         }
     }
+
+    /*
+    data class jogMedals(
+            val jog1Gold: Int,
+            val jog1Silver: Int,
+            val jog1Bronze: Int,
+            val jog2Gold: Int,
+            val jog2Silver: Int,
+            val jog2Bronze: Int,
+            val jog3Gold: Int,
+            val jog3Silver: Int,
+            val jog3Bronze: Int,
+            val jog4Gold: Int,
+            val jog4Silver: Int,
+            val jog4Bronze: Int)
+
+    private var goldMedal1 = null
+
+    private fun retrieveMedals() {
+
+        val jog1hash = Base64Custom.codificarBase64(text1!!.text as String)
+        val jog2hash = Base64Custom.codificarBase64(text2!!.text as String)
+        val jog3hash = Base64Custom.codificarBase64(text3!!.text as String)
+        val jog4hash = Base64Custom.codificarBase64(text4!!.text as String)
+
+        Log.d("UID",jog1hash)
+
+        val database = FirebaseDatabase.getInstance()
+        val refHall = database.getReference("hall")
+
+        refHall.addListenerForSingleValueEvent(object : ValueEventListener {
+    override fun onDataChange(dataSnapshot: DataSnapshot) {
+        if (dataSnapshot.hasChild(jog1hash)) {
+            val goldMedal1 = dataSnapshot.child("$jog1hash").child("golden").getValue(Long::class.java)
+            val silverMedal = dataSnapshot.child("$jog1hash").child("silver").getValue(Long::class.java)
+            val bronzeMedal = dataSnapshot.child("$jog1hash").child("bronze").getValue(Long::class.java)
+            //val jog1Medals = "$goldMedal - $silverMedal - $bronzeMedal"
+            Log.d("medalhas retornada",""+goldMedal1)
+        } else {
+            // return 0 - 0 - 0
+        }
+        if (dataSnapshot.hasChild(jog2hash)) {
+            val goldMedal = dataSnapshot.child("$jog2hash").child("golden").getValue(Long::class.java)
+            val silverMedal = dataSnapshot.child("$jog2hash").child("silver").getValue(Long::class.java)
+            val bronzeMedal = dataSnapshot.child("$jog2hash").child("bronze").getValue(Long::class.java)
+            Log.d("medalha retornada",""+goldMedal)
+        } else {
+            // return 0 - 0 - 0
+        }
+        if (dataSnapshot.hasChild(jog3hash)) {
+            val goldMedal = dataSnapshot.child("$jog3hash").child("golden").getValue(Long::class.java)
+            val silverMedal = dataSnapshot.child("$jog3hash").child("silver").getValue(Long::class.java)
+            val bronzeMedal = dataSnapshot.child("$jog3hash").child("bronze").getValue(Long::class.java)
+            Log.d("medalha retornada",""+goldMedal)
+        } else {
+            // return 0 - 0 - 0
+        }
+        if (dataSnapshot.hasChild(jog4hash)) {
+            val goldMedal = dataSnapshot.child("$jog4hash").child("golden").getValue(Long::class.java)
+            val silverMedal = dataSnapshot.child("$jog4hash").child("silver").getValue(Long::class.java)
+            val bronzeMedal = dataSnapshot.child("$jog4hash").child("bronze").getValue(Long::class.java)
+            Log.d("medalha retornada",""+goldMedal)
+        } else {
+            // return 0 - 0 - 0
+        }
+        //val nome2 = dataSnapshot.child("$jog2hash").getValue(String::class.java)
+        //val nome3 = dataSnapshot.child("$jog3hash").getValue(String::class.java)
+        //val nome4 = dataSnapshot.child("$jog4hash").getValue(String::class.java)
+    }
+    override fun onCancelled(databaseError: DatabaseError) {
+        // ...
+    }
+    })
+        // return array of Strings containing medals for each player
+
+        Log.d("medalha return",""+goldMedal1)
+        Log.d("medalha return",""+goldMedal1)
+        //return jogMedals(jog1Gold = goldMedal1)
+    }*/
 
 
 }

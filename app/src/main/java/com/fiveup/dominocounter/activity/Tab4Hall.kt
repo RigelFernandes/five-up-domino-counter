@@ -34,7 +34,7 @@ class Tab4Hall : Fragment(){
                               savedInstanceState: Bundle?): View? {
         val rootView = inflater.inflate(R.layout.tab4hall, container, false)
 
-        listV_hall = rootView?.findViewById<ListView>(R.id.listV_hall)
+        listV_hall = rootView?.findViewById(R.id.listV_hall)
 
         listHall = ArrayList<Hall>()
 
@@ -44,7 +44,7 @@ class Tab4Hall : Fragment(){
 
         listV_hall?.adapter = arrayAdapterHall;
 
-        Log.d("Tab3", "Entrou tab 3")
+        Log.d("Tab4", "Entrou tab 4")
 
         databaseReference = ConfiguracaoFirebase.getFirebase()
                 .child("hall")

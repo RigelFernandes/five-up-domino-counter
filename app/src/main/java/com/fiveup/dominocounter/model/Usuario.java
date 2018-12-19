@@ -18,6 +18,7 @@ public class Usuario {
     private String nome;
     private String email;
     private String senha;
+    private String avatar;
     private double pontos;
 
     public Usuario(){
@@ -30,7 +31,10 @@ public class Usuario {
         Log.d("usuario", getNome());
         Log.d("usuario", String.valueOf(getPontos()));
         DatabaseReference referenciaFirebase = ConfiguracaoFirebase.getFirebase();
-        referenciaFirebase.child("usuarios").child( getId() ).setValue( this );
+        //referenciaFirebase.child("usuarios").child( getId() ).setValue( this );
+
+        referenciaFirebase.child("usuarios").child( getId() ).child("nome").setValue(getNome());
+        referenciaFirebase.child("usuarios").child( getId() ).child("email").setValue(getEmail());
         //referenciaFirebase.child("usuarios").child( getId() ).set( {pontos: 0} );
 
         //Map<String, Object> postValues = new HashMap<String,Object>();
@@ -66,6 +70,14 @@ public class Usuario {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public String getAvatar() {
+        return avatar;
+    }
+
+    public void setAvatar(String avatar) {
+        this.avatar = avatar;
     }
 
     public double getPontos() {
