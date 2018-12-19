@@ -127,6 +127,11 @@ class MainActivity : AppCompatActivity() {
             R.id.item_configuracoes -> {
                 return true
             }
+            R.id.item_preferencias -> {
+                val intent = Intent(this@MainActivity, PreferenceActivity::class.java)
+                startActivity(intent)
+                return true
+            }
 
 
             else -> return super.onOptionsItemSelected(item)
@@ -148,10 +153,10 @@ class MainActivity : AppCompatActivity() {
 
         override fun getItem(position: Int): Fragment {
             if (position == 0) {
-                return Tab1Contador()
+                return MyMatchesFragment()
             }
             if (position == 1) {
-                return Tab2Partidas()
+                return AllMatchesFragment()
             }
             if (position == 2) {
                 return Tab3Ranking()
