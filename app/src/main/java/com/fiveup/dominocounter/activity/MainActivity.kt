@@ -125,6 +125,8 @@ class MainActivity : AppCompatActivity() {
                 return true
             }
             R.id.item_configuracoes -> {
+                val intent = Intent(this@MainActivity, Main2Activity::class.java)
+                startActivity(intent)
                 return true
             }
             R.id.item_preferencias -> {
