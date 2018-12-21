@@ -8,4 +8,5 @@
     tools:context="com.fiveup.dominocounter.activity.Main2Activity"
     tools:showIn="@layout/app_bar_main2">
 
+
 </android.support.constraint.ConstraintLayout>
