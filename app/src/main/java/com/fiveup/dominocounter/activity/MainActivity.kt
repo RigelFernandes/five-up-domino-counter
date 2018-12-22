@@ -23,9 +23,16 @@ import com.fiveup.dominocounter.help.Base64Custom
 import com.fiveup.dominocounter.help.Preferencias
 import com.fiveup.dominocounter.model.Usuario
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.database.DataSnapshot
+import com.google.firebase.database.DatabaseError
+import com.google.firebase.database.FirebaseDatabase
+import com.google.firebase.database.ValueEventListener
+import com.squareup.picasso.Picasso
 import kotlinx.android.synthetic.main.activity_main.*
 import kotlinx.android.synthetic.main.app_bar_main.*
+import kotlinx.android.synthetic.main.lista_tab2.view.*
 import kotlinx.android.synthetic.main.nav_header_main.*
+import kotlinx.android.synthetic.main.nav_header_main.view.*
 
 class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListener {
 
@@ -33,6 +40,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     private var identificadorUsuarioLogado: String? = null
     private var usuario: Usuario? = null
     val EXTRA_MESSAGE = "com.fiveup.dominocounter.MESSAGE"
+    private val TAG = "MainActivity"
     /*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               **
  * The [android.support.v4.view.PagerAdapter] that will provide
  * fragments for each of the sections. We use a
@@ -49,16 +57,15 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
         usuarioAutenticacao = ConfiguracaoFirebase.getFirebaseAutenticacao()
 
-        var user = usuarioAutenticacao!!.currentUser;
-        Log.d("teste", user?.displayName);
-        Log.d("teste", user?.email);
+        var user = usuarioAutenticacao!!.currentUser
+        Log.d("teste", user?.displayName)
+        Log.d("teste", user?.email)
 
         val preferencias = Preferencias(this@MainActivity)
         identificadorUsuarioLogado = Base64Custom.codificarBase64(user?.email)
         preferencias.salvarDados(identificadorUsuarioLogado);
 
         usuario = Usuario()
-
         usuario?.setId(identificadorUsuarioLogado)
         usuario?.setNome(user?.displayName)
         usuario?.setEmail(user?.email)
@@ -94,6 +101,31 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         toggle.syncState()
 
         nav_view.setNavigationItemSelectedListener(this)
+        //val nav_Header_View = nav_view.inflateHeaderView(R.layout.nav_header_main)
+        val header = nav_view.getHeaderView(0)
+        val tvHeaderName = header.findViewById<TextView>(R.id.tv_header_name_main)
+        val tvHeaderEmail = header.findViewById<TextView>(R.id.tv_header_email_main)
+        val targetImageView = header.img_header_profile_image
+        Log.d(TAG,"nome: "+usuario?.nome+" email: "+usuario?.email+" url: "+usuario?.avatar)
+        tvHeaderName.text = usuario?.nome
+        tvHeaderEmail.text = usuario?.email
+
+        val ref = FirebaseDatabase.getInstance().getReference("/usuarios")
+        ref.child("/$identificadorUsuarioLogado").addListenerForSingleValueEvent(object: ValueEventListener {
+            override fun onDataChange(p0: DataSnapshot) {
+                val user = p0.getValue(Usuario::class.java)
+                Picasso.get().load(user?.avatar).into(targetImageView)
+                Log.d(TAG,"url: "+usuario?.avatar)
+            }
+
+            override fun onCancelled(p0: DatabaseError?) {
+            }
+        })
+
+
+        Picasso.get().load(usuario?.avatar).into(targetImageView)
+
+        //img_header_profile_image?.setImageBitmap(usuario?.avatar)
     }
 
 
