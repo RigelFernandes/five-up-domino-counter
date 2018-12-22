@@ -4,13 +4,20 @@ import android.content.Intent
 import android.os.Bundle
 import android.support.design.widget.Snackbar
 import android.support.design.widget.NavigationView
+import android.support.design.widget.TabLayout
+import android.support.v4.app.Fragment
+import android.support.v4.app.FragmentManager
+import android.support.v4.app.FragmentPagerAdapter
 import android.support.v4.view.GravityCompat
 import android.support.v7.app.ActionBarDrawerToggle
 import android.support.v7.app.AppCompatActivity
+import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
 import com.fiveup.dominocounter.R
 import com.fiveup.dominocounter.config.ConfiguracaoFirebase
+import com.fiveup.dominocounter.help.Base64Custom
+import com.fiveup.dominocounter.help.Preferencias
 import com.fiveup.dominocounter.model.Usuario
 import com.google.firebase.auth.FirebaseAuth
 import kotlinx.android.synthetic.main.activity_main2.*
@@ -22,14 +29,51 @@ class Main2Activity : AppCompatActivity(), NavigationView.OnNavigationItemSelect
     private var identificadorUsuarioLogado: String? = null
     private var usuario: Usuario? = null
     val EXTRA_MESSAGE = "com.fiveup.dominocounter.MESSAGE"
+    /*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               **
+ * The [android.support.v4.view.PagerAdapter] that will provide
+ * fragments for each of the sections. We use a
+ * {@link FragmentPagerAdapter} derivative, which will keep every
+ * loaded fragment in memory. If this becomes too memory intensive, it
+ * may be best to switch to a
+ * [android.support.v4.app.FragmentStatePagerAdapter].
+ */
+    private var mSectionsPagerAdapter: Main2Activity.SectionsPagerAdapter? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main2)
-        setSupportActionBar(toolbar)
 
         usuarioAutenticacao = ConfiguracaoFirebase.getFirebaseAutenticacao()
 
+        var user = usuarioAutenticacao!!.currentUser;
+        Log.d("teste", user?.displayName);
+        Log.d("teste", user?.email);
+
+        val preferencias = Preferencias(this@Main2Activity)
+        identificadorUsuarioLogado = Base64Custom.codificarBase64(user?.email)
+        preferencias.salvarDados(identificadorUsuarioLogado);
+
+        usuario = Usuario()
+
+        usuario?.setId(identificadorUsuarioLogado)
+        usuario?.setNome(user?.displayName)
+        usuario?.setEmail(user?.email)
+        usuario?.salvar()
+
+        Log.d("usuariomain", usuario?.id)
+        Log.d("usuariomain", usuario?.email)
+        Log.d("usuariomain", usuario?.nome)
+
+        setSupportActionBar(toolbar)
+        // Create the adapter that will return a fragment for each of the three
+        // primary sections of the activity.
+        mSectionsPagerAdapter = SectionsPagerAdapter(supportFragmentManager)
+
+        // Set up the ViewPager with the sections adapter.
+        container.adapter = mSectionsPagerAdapter
+
+        container.addOnPageChangeListener(TabLayout.TabLayoutOnPageChangeListener(tabs))
+        tabs.addOnTabSelectedListener(TabLayout.ViewPagerOnTabSelectedListener(container))
 
         fab.setOnClickListener { view ->
             val intent = Intent(this@Main2Activity, ChamaPartida::class.java)
@@ -115,5 +159,32 @@ class Main2Activity : AppCompatActivity(), NavigationView.OnNavigationItemSelect
 
         drawer_layout.closeDrawer(GravityCompat.START)
         return true
+    }
+
+
+    /**
+     * A [FragmentPagerAdapter] that returns a fragment corresponding to
+     * one of the sections/tabs/pages.
+     */
+    inner class SectionsPagerAdapter(fm: FragmentManager) : FragmentPagerAdapter(fm) {
+
+        override fun getItem(position: Int): Fragment {
+            if (position == 0) {
+                return MyMatchesFragment()
+            }
+            if (position == 1) {
+                return AllMatchesFragment()
+            }
+            if (position == 2) {
+                return Tab3Ranking()
+            } else {
+                return Tab4Hall()
+            }
+        }
+
+        override fun getCount(): Int {
+            // Show 3 total pages.
+            return 4
+        }
     }
 }
