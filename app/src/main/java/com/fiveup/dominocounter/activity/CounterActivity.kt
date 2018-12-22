@@ -16,14 +16,12 @@ import com.fiveup.dominocounter.help.Preferencias
 import com.fiveup.dominocounter.model.Tab2
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.*
-import kotlinx.android.synthetic.main.activity_display_message.*
+import kotlinx.android.synthetic.main.activity_counter.*
 import java.text.SimpleDateFormat
 import java.util.*
 import java.util.concurrent.TimeUnit
-import com.google.firebase.database.DatabaseReference
 import android.media.MediaPlayer
 import android.content.DialogInterface
-import android.icu.util.UniversalTimeScale.toLong
 
 
 //import javax.swing.UIManager.put
@@ -35,7 +33,7 @@ import android.icu.util.UniversalTimeScale.toLong
 
 
 
-class DisplayMessageActivity : AppCompatActivity() {
+class CounterActivity : AppCompatActivity() {
     private var identificadorUsuarioLogado: String? = null
     private var usuarioAutenticacao: FirebaseAuth? = null
     var actionVisible: MenuItem? = null
@@ -44,7 +42,7 @@ class DisplayMessageActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_display_message)
+        setContentView(R.layout.activity_counter)
 
         //       and use variable actionBar instead
         getSupportActionBar()!!.setDisplayHomeAsUpEnabled(true);
@@ -68,7 +66,7 @@ class DisplayMessageActivity : AppCompatActivity() {
         minusTeamUs.setPadding(buttonWidth-150,minusTeamThem.paddingTop, minusTeamThem.paddingRight, minusTeamThem.paddingBottom)
 
 
-        val preferencias = Preferencias(this@DisplayMessageActivity)
+        val preferencias = Preferencias(this@CounterActivity)
         identificadorUsuarioLogado = preferencias.getIdentificador()
 
         usuarioAutenticacao = ConfiguracaoFirebase.getFirebaseAutenticacao()
@@ -618,7 +616,7 @@ class DisplayMessageActivity : AppCompatActivity() {
 
                 //val myRefRanking = database.getReference("ranking").child(identificadorUsuarioLogado)
 
-                val alertDialogTotalvento = AlertDialog.Builder(this@DisplayMessageActivity)
+                val alertDialogTotalvento = AlertDialog.Builder(this@CounterActivity)
                 val layout = LinearLayout(this)
 
                 var resumo = "A partida teve "+hours+" horas, "+minutes+" minutos e "+seconds+" segundos"
@@ -648,7 +646,7 @@ class DisplayMessageActivity : AppCompatActivity() {
 
     override fun onBackPressed() {
 
-        val alertConfirmationBox = AlertDialog.Builder(this@DisplayMessageActivity)
+        val alertConfirmationBox = AlertDialog.Builder(this@CounterActivity)
         alertConfirmationBox.setTitle("Delete?")
         alertConfirmationBox.setMessage("Are you sure you want to delete this match?")
 

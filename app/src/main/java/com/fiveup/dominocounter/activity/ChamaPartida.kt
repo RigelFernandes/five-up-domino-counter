@@ -342,7 +342,7 @@ class ChamaPartida : AppCompatActivity() {
 
 
                     //Toast.makeText(this, "asdf", Toast.LENGTH_SHORT).show()
-                    val intent = Intent(this@ChamaPartida, DisplayMessageActivity::class.java)
+                    val intent = Intent(this@ChamaPartida, CounterActivity::class.java)
                     val message = "$key"
                     listParametrosPartida.add("$key" )
                     listParametrosPartida.add(text1!!.text as String)
