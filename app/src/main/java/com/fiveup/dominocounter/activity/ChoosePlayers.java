@@ -51,9 +51,6 @@ public class ChoosePlayers extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.add_jogadores);
 
-        // Get the Intent that started this activity and extract the string
-        /*Intent intent = getIntent();
-        String key = intent.getStringExtra(new MainActivity().getEXTRA_MESSAGE());*/
         inicializarComponentes();
         inicializarFirebase();
         eventoEdit();

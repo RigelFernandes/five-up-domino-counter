@@ -2,7 +2,7 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    tools:context="com.fiveup.dominocounter.activity.MainActivity">
+    tools:context="com.fiveup.dominocounter.activity.Main2Activity">
     <item
         android:id="@+id/item_finalizar"
         android:orderInCategory="100"

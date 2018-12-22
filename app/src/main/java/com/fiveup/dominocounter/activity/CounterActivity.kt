@@ -50,7 +50,7 @@ class CounterActivity : AppCompatActivity() {
 
         // Get the Intent that started this activity and extract the string
         val intent = getIntent()
-        val key = intent.getStringExtra(MainActivity().EXTRA_MESSAGE)
+        val key = intent.getStringExtra(Main2Activity().EXTRA_MESSAGE)
 
         val displaymetrics = DisplayMetrics()
         windowManager.defaultDisplay.getMetrics(displaymetrics)
@@ -240,7 +240,7 @@ class CounterActivity : AppCompatActivity() {
             R.id.item_finalizar -> {
 
                 val intent = getIntent()
-                val key = intent.getStringExtra(MainActivity().EXTRA_MESSAGE)
+                val key = intent.getStringExtra(Main2Activity().EXTRA_MESSAGE)
                 val database = FirebaseDatabase.getInstance()
                 val myRef = database.getReference("partidas")
                 myRef.child("$key").child("status").setValue("Finalizada")
@@ -652,10 +652,10 @@ class CounterActivity : AppCompatActivity() {
 
         alertConfirmationBox.setPositiveButton("Yes", DialogInterface.OnClickListener { dialog, which ->
             super.onBackPressed()
-            Log.d("MainActivity", "onBackPressed")
+            Log.d("Main2Activity", "onBackPressed")
             Toast.makeText(this, "Match Erased!", Toast.LENGTH_LONG).show()
             val intent = getIntent()
-            val key = intent.getStringExtra(MainActivity().EXTRA_MESSAGE)
+            val key = intent.getStringExtra(Main2Activity().EXTRA_MESSAGE)
             val database = FirebaseDatabase.getInstance()
             val myRef = database.getReference("partidas")
             myRef.child("$key").removeValue()
