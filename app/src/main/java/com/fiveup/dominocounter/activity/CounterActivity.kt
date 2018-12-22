@@ -38,7 +38,8 @@ class CounterActivity : AppCompatActivity() {
     private var usuarioAutenticacao: FirebaseAuth? = null
     var actionVisible: MenuItem? = null
     private var partida = Tab2()
-
+    val database = FirebaseDatabase.getInstance()
+    val ref1 = database.getReference("ranking")
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -50,7 +51,7 @@ class CounterActivity : AppCompatActivity() {
 
         // Get the Intent that started this activity and extract the string
         val intent = getIntent()
-        val key = intent.getStringExtra(Main2Activity().EXTRA_MESSAGE)
+        val key = intent.getStringExtra(MainActivity().EXTRA_MESSAGE)
 
         val displaymetrics = DisplayMetrics()
         windowManager.defaultDisplay.getMetrics(displaymetrics)
@@ -70,8 +71,6 @@ class CounterActivity : AppCompatActivity() {
         identificadorUsuarioLogado = preferencias.getIdentificador()
 
         usuarioAutenticacao = ConfiguracaoFirebase.getFirebaseAutenticacao()
-
-        val database = FirebaseDatabase.getInstance()
 
         val rootRef = database.reference.child("partidas")
                 .child("$key")
@@ -192,8 +191,6 @@ class CounterActivity : AppCompatActivity() {
             a = a +1
             //Toast.makeText(this,"$a", Toast.LENGTH_LONG).show()
 
-            val tsLong = System.currentTimeMillis() / 1000
-
             val database = FirebaseDatabase.getInstance()
             val myRef = database.getReference("partidas")
 
@@ -203,9 +200,6 @@ class CounterActivity : AppCompatActivity() {
         minusTeamUs.setOnClickListener({
             a = a - 1
             //Toast.makeText(this,"enviou os dados", Toast.LENGTH_LONG).show()
-
-            val tsLong = System.currentTimeMillis() / 1000
-            val ts = tsLong.toString()
 
             val database = FirebaseDatabase.getInstance()
             val myRef = database.getReference("partidas")
@@ -240,7 +234,7 @@ class CounterActivity : AppCompatActivity() {
             R.id.item_finalizar -> {
 
                 val intent = getIntent()
-                val key = intent.getStringExtra(Main2Activity().EXTRA_MESSAGE)
+                val key = intent.getStringExtra(MainActivity().EXTRA_MESSAGE)
                 val database = FirebaseDatabase.getInstance()
                 val myRef = database.getReference("partidas")
                 myRef.child("$key").child("status").setValue("Finalizada")
@@ -266,8 +260,6 @@ class CounterActivity : AppCompatActivity() {
                         val jog2 = Base64Custom.codificarBase64(jogador2)
                         val jog3 = Base64Custom.codificarBase64(jogador3)
                         val jog4 = Base64Custom.codificarBase64(jogador4)
-
-                        val ref1 = database.getReference("ranking")
 
                         val jog1refe = ref1.child("$jog1")
                         val jog2refe = ref1.child("$jog2")
@@ -443,7 +435,6 @@ class CounterActivity : AppCompatActivity() {
                             val jog3 = Base64Custom.codificarBase64(jogador3)
                             val jog4 = Base64Custom.codificarBase64(jogador4)
 
-                            val ref1 = database.getReference("ranking")
                             val jog1refe = ref1.child("$jog1")
                             val jog2ref = ref1.child("$jog2").child("pontos")
                             val jog3ref = ref1.child("$jog3").child("pontos")
@@ -520,8 +511,6 @@ class CounterActivity : AppCompatActivity() {
                             val jog3 = Base64Custom.codificarBase64(jogador3)
                             val jog4 = Base64Custom.codificarBase64(jogador4)
 
-
-                            val ref1 = database.getReference("ranking")
                             val jog1ref = ref1.child("$jog1").child("pontos")
                             val jog2ref = ref1.child("$jog2").child("pontos")
                             val jog3ref = ref1.child("$jog3").child("pontos")
@@ -627,7 +616,7 @@ class CounterActivity : AppCompatActivity() {
                 alertDialogTotalvento.setMessage(resumo)
                 alertDialogTotalvento.setCancelable(false)
 
-                alertDialogTotalvento.setNegativeButton("OK") { dialogInterface, i ->
+                alertDialogTotalvento.setNegativeButton("OK") { _, _ ->
                         finish()
                 }
 
@@ -650,19 +639,19 @@ class CounterActivity : AppCompatActivity() {
         alertConfirmationBox.setTitle("Delete?")
         alertConfirmationBox.setMessage("Are you sure you want to delete this match?")
 
-        alertConfirmationBox.setPositiveButton("Yes", DialogInterface.OnClickListener { dialog, which ->
+        alertConfirmationBox.setPositiveButton("Yes", DialogInterface.OnClickListener { _, _ ->
             super.onBackPressed()
-            Log.d("Main2Activity", "onBackPressed")
+            Log.d("MainActivity", "onBackPressed")
             Toast.makeText(this, "Match Erased!", Toast.LENGTH_LONG).show()
             val intent = getIntent()
-            val key = intent.getStringExtra(Main2Activity().EXTRA_MESSAGE)
+            val key = intent.getStringExtra(MainActivity().EXTRA_MESSAGE)
             val database = FirebaseDatabase.getInstance()
             val myRef = database.getReference("partidas")
             myRef.child("$key").removeValue()
 
         })
 
-        alertConfirmationBox.setNegativeButton("No", DialogInterface.OnClickListener { dialog, which -> dialog.dismiss() })
+        alertConfirmationBox.setNegativeButton("No", DialogInterface.OnClickListener { dialog, _ -> dialog.dismiss() })
 
         alertConfirmationBox.show()
 

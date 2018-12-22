@@ -1,8 +1,8 @@
 package com.fiveup.dominocounter.activity
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import android.support.design.widget.Snackbar
 import android.support.design.widget.NavigationView
 import android.support.design.widget.TabLayout
 import android.support.v4.app.Fragment
@@ -11,19 +11,23 @@ import android.support.v4.app.FragmentPagerAdapter
 import android.support.v4.view.GravityCompat
 import android.support.v7.app.ActionBarDrawerToggle
 import android.support.v7.app.AppCompatActivity
+import android.util.AttributeSet
 import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
+import android.view.View
+import android.widget.TextView
 import com.fiveup.dominocounter.R
 import com.fiveup.dominocounter.config.ConfiguracaoFirebase
 import com.fiveup.dominocounter.help.Base64Custom
 import com.fiveup.dominocounter.help.Preferencias
 import com.fiveup.dominocounter.model.Usuario
 import com.google.firebase.auth.FirebaseAuth
-import kotlinx.android.synthetic.main.activity_main2.*
-import kotlinx.android.synthetic.main.app_bar_main2.*
+import kotlinx.android.synthetic.main.activity_main.*
+import kotlinx.android.synthetic.main.app_bar_main.*
+import kotlinx.android.synthetic.main.nav_header_main.*
 
-class Main2Activity : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListener {
+class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListener {
 
     private var usuarioAutenticacao: FirebaseAuth? = null
     private var identificadorUsuarioLogado: String? = null
@@ -37,11 +41,11 @@ class Main2Activity : AppCompatActivity(), NavigationView.OnNavigationItemSelect
  * may be best to switch to a
  * [android.support.v4.app.FragmentStatePagerAdapter].
  */
-    private var mSectionsPagerAdapter: Main2Activity.SectionsPagerAdapter? = null
+    private var mSectionsPagerAdapter: MainActivity.SectionsPagerAdapter? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main2)
+        setContentView(R.layout.activity_main)
 
         usuarioAutenticacao = ConfiguracaoFirebase.getFirebaseAutenticacao()
 
@@ -49,7 +53,7 @@ class Main2Activity : AppCompatActivity(), NavigationView.OnNavigationItemSelect
         Log.d("teste", user?.displayName);
         Log.d("teste", user?.email);
 
-        val preferencias = Preferencias(this@Main2Activity)
+        val preferencias = Preferencias(this@MainActivity)
         identificadorUsuarioLogado = Base64Custom.codificarBase64(user?.email)
         preferencias.salvarDados(identificadorUsuarioLogado);
 
@@ -64,6 +68,10 @@ class Main2Activity : AppCompatActivity(), NavigationView.OnNavigationItemSelect
         Log.d("usuariomain", usuario?.email)
         Log.d("usuariomain", usuario?.nome)
 
+        //TODO retrieve the elements of header and after that set text of the textview
+        // View header = navigationView.getHeaderView(0)
+        //TextView text = (TextView) header.findViewById(R.id.textView);
+
         setSupportActionBar(toolbar)
         // Create the adapter that will return a fragment for each of the three
         // primary sections of the activity.
@@ -75,8 +83,8 @@ class Main2Activity : AppCompatActivity(), NavigationView.OnNavigationItemSelect
         container.addOnPageChangeListener(TabLayout.TabLayoutOnPageChangeListener(tabs))
         tabs.addOnTabSelectedListener(TabLayout.ViewPagerOnTabSelectedListener(container))
 
-        fab.setOnClickListener { view ->
-            val intent = Intent(this@Main2Activity, ChamaPartida::class.java)
+        fab.setOnClickListener { _ ->
+            val intent = Intent(this@MainActivity, ChamaPartida::class.java)
             startActivity(intent)
         }
 
@@ -87,6 +95,7 @@ class Main2Activity : AppCompatActivity(), NavigationView.OnNavigationItemSelect
 
         nav_view.setNavigationItemSelectedListener(this)
     }
+
 
     override fun onBackPressed() {
         if (drawer_layout.isDrawerOpen(GravityCompat.START)) {
@@ -112,12 +121,10 @@ class Main2Activity : AppCompatActivity(), NavigationView.OnNavigationItemSelect
                 return true
             }
             R.id.item_configuracoes -> {
-                val intent = Intent(this@Main2Activity, Main2Activity::class.java)
-                startActivity(intent)
                 return true
             }
             R.id.item_preferencias -> {
-                val intent = Intent(this@Main2Activity, PreferenceActivity::class.java)
+                val intent = Intent(this@MainActivity, PreferenceActivity::class.java)
                 startActivity(intent)
                 return true
             }
@@ -129,7 +136,7 @@ class Main2Activity : AppCompatActivity(), NavigationView.OnNavigationItemSelect
 
     fun deslogarUsuario() {
         usuarioAutenticacao!!.signOut()
-        val intent = Intent(this@Main2Activity, LoginActivity::class.java)
+        val intent = Intent(this@MainActivity, LoginActivity::class.java)
         startActivity(intent)
         finish()
     }

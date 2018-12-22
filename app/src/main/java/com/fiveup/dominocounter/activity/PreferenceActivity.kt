@@ -79,7 +79,7 @@ class PreferenceActivity : AppCompatActivity() {
                         Log.d("PreferenceActivity","File Location: $it")
                         saveUserReferenceAvatar(it.toString())
                         Toast.makeText(this,"Image updated!",Toast.LENGTH_SHORT).show()
-                        val intent = Intent(this,Main2Activity::class.java)
+                        val intent = Intent(this,MainActivity::class.java)
                         startActivity(intent)
                     }
                 }
