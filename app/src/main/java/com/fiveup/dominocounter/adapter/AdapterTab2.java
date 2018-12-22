@@ -48,7 +48,6 @@ public class AdapterTab2 extends ArrayAdapter<Tab2> {
             // Monta view a partir do xml
             view = inflater.inflate(R.layout.lista_tab2, parent, false);
 
-            // recupera elemento para exibição TODO recuperar e setar os 4 jogadores
             TextView placar1 = view.findViewById(R.id.tv_placar1);
             TextView placar2 = view.findViewById(R.id.tv_placar2);
             TextView jog1 = view.findViewById(R.id.tv_jog1);

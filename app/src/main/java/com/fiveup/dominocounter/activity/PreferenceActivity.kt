@@ -7,6 +7,7 @@ import android.support.v7.app.AppCompatActivity
 import android.os.Bundle
 import android.provider.MediaStore
 import android.util.Log
+import android.widget.Toast
 import com.fiveup.dominocounter.R
 import com.fiveup.dominocounter.help.Base64Custom
 import com.google.firebase.auth.FirebaseAuth
@@ -22,7 +23,7 @@ class PreferenceActivity : AppCompatActivity() {
 
         fetchCurrentUser()
 
-        fabe.setOnClickListener { view ->
+        fabe.setOnClickListener { _ ->
             //Snackbar.make(view, "Replace with your own action", Snackbar.LENGTH_LONG).setAction("Action", null).show()
             uploadImageFirebase()
         }
@@ -73,11 +74,13 @@ class PreferenceActivity : AppCompatActivity() {
         ref.putFile(selectedPhotoUri!!)
                 .addOnSuccessListener {
                     Log.d("PreferencesActivity","uploaded image sucessfully! ${it.metadata?.path}")
-
                     ref.downloadUrl.addOnSuccessListener {
                         it.toString()
                         Log.d("PreferenceActivity","File Location: $it")
                         saveUserReferenceAvatar(it.toString())
+                        Toast.makeText(this,"Image updated!",Toast.LENGTH_SHORT).show()
+                        val intent = Intent(this,Main2Activity::class.java)
+                        startActivity(intent)
                     }
                 }
     }

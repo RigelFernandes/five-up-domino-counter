@@ -40,7 +40,7 @@ class AdapterTab2Kt(private var activity: Activity, private var items: ArrayList
         val view: View?
         val viewHolder: ViewHolder
         if (convertView == null) {
-            val inflater = activity?.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+            val inflater = activity.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             view = inflater.inflate(R.layout.lista_tab2, null)
             viewHolder = ViewHolder(view)
             view?.tag = viewHolder

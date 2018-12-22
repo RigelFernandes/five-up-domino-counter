@@ -149,7 +149,6 @@ class Tab4Hall : Fragment(){
                     }
                 }
 
-                //TODO verificar como adicionar terceiro e quarto criterios - saldo e saldo de capotes
 
                 arrayAdapterHall?.notifyDataSetChanged()
                 Log.d("Ciclo", "aqiu passou")

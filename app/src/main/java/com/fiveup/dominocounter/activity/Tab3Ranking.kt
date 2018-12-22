@@ -90,7 +90,6 @@ class Tab3Ranking : Fragment(){
                         /*Log.d("Aproveitamento", ""+ e.accu)
                         Log.d("Saldo", ""+ e.saldo)*/
 
-                        //TODO manipular dados obtidos (partidas ganhas / total de partidas) e inserir novo valor no datasnapshot (variável 'e')
                     }
 
                     databaseReference?.child("teste2")
@@ -196,7 +195,6 @@ class Tab3Ranking : Fragment(){
                     }
                 }
 
-                //TODO verificar como adicionar terceiro e quarto criterios - saldo e saldo de capotes
 
                 arrayAdapterRanking?.notifyDataSetChanged()
                 Log.d("Ciclo", "aqiu passou")

@@ -85,7 +85,6 @@ public class AdapterRanking extends ArrayAdapter<Ranking> {
             //jogos.setText(""+String.format("Accu: %.2f%%", apro)+" ("+a+"/"+d+")");
             saldo.setText("Saldo: "+ranking.getSaldo());
             jogos.setText(""+String.format("Accu: %.2f%%", ranking.getAccu() * 100)+" ("+a+"/"+d+")");
-            //TODO manipular dados obtidos (partidas ganhas / total de partidas)... pode ser aqui ou em Tab3Ranking
 
             //(Integer.parseInt(editText1.getText().toString()) + Integer.parseInt(editText2.getText().toString())
 
