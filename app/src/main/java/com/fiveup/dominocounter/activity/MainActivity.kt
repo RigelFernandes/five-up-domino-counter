@@ -19,6 +19,7 @@ import com.fiveup.dominocounter.R
 import com.fiveup.dominocounter.config.ConfiguracaoFirebase
 import com.fiveup.dominocounter.help.Base64Custom
 import com.fiveup.dominocounter.help.Preferencias
+import com.fiveup.dominocounter.model.Campeonato
 import com.fiveup.dominocounter.model.Usuario
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.DataSnapshot
@@ -110,7 +111,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         //set section 1 items
         val navView = findViewById<NavigationView>(R.id.nav_view)
         val m = navView.menu
-        val championshipMenu = m.addSubMenu(0,0,0,"Championship")
+        val championshipMenu = m.addSubMenu(0,0,0,"Championship Manager")
 
         val ref = FirebaseDatabase.getInstance().getReference("/usuarios")
         ref.child("/$identificadorUsuarioLogado").addListenerForSingleValueEvent(object: ValueEventListener {
@@ -131,7 +132,19 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                 val teste = p0.key
                 val conte = p0.childrenCount
 
-                
+                champChildren.forEach {
+
+                    val ref = FirebaseDatabase.getInstance().getReference()
+                    ref.child(it.key).child("config").addListenerForSingleValueEvent(object: ValueEventListener {
+                        override fun onDataChange(p0: DataSnapshot?) {
+                            val snap = p0?.getValue(Campeonato::class.java)
+                            championshipMenu.add(snap?.nome)
+                        }
+                        override fun onCancelled(p0: DatabaseError?) {
+                        }
+                    })
+                    Log.d(TAG,"key "+it.key)
+                }
 
                 Log.d(TAG,"url: "+usuario?.avatar)
             }
@@ -141,11 +154,6 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         })
 
         Picasso.get().load(usuario?.avatar).into(targetImageView)
-
-        championshipMenu.add("Championship 1")
-        championshipMenu.add("Championship 2")
-        championshipMenu.add("Championship 3")
-        championshipMenu.add("Create Championship")
 
         //img_header_profile_image?.setImageBitmap(usuario?.avatar)
     }
