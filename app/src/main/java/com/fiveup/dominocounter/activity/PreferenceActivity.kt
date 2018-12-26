@@ -21,7 +21,7 @@ class PreferenceActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_preference)
 
-        fetchCurrentUser()
+        fetchCurrentUser() //recuperar avatar atual...
 
         fabe.setOnClickListener { _ ->
             //Snackbar.make(view, "Replace with your own action", Snackbar.LENGTH_LONG).setAction("Action", null).show()
@@ -40,6 +40,8 @@ class PreferenceActivity : AppCompatActivity() {
 
     private fun fetchCurrentUser() {
         //val uid = FirebaseAuth.getInstance().uid
+
+
     }
 
     var selectedPhotoUri: Uri? = null

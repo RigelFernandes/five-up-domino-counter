@@ -1,8 +1,8 @@
 package com.fiveup.dominocounter.activity
 
-import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.provider.ContactsContract
 import android.support.design.widget.NavigationView
 import android.support.design.widget.TabLayout
 import android.support.v4.app.Fragment
@@ -11,11 +11,9 @@ import android.support.v4.app.FragmentPagerAdapter
 import android.support.v4.view.GravityCompat
 import android.support.v7.app.ActionBarDrawerToggle
 import android.support.v7.app.AppCompatActivity
-import android.util.AttributeSet
 import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
-import android.view.View
 import android.widget.TextView
 import com.fiveup.dominocounter.R
 import com.fiveup.dominocounter.config.ConfiguracaoFirebase
@@ -30,8 +28,6 @@ import com.google.firebase.database.ValueEventListener
 import com.squareup.picasso.Picasso
 import kotlinx.android.synthetic.main.activity_main.*
 import kotlinx.android.synthetic.main.app_bar_main.*
-import kotlinx.android.synthetic.main.lista_tab2.view.*
-import kotlinx.android.synthetic.main.nav_header_main.*
 import kotlinx.android.synthetic.main.nav_header_main.view.*
 
 class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListener {
@@ -100,6 +96,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         drawer_layout.addDrawerListener(toggle)
         toggle.syncState()
 
+        // set header items
         nav_view.setNavigationItemSelectedListener(this)
         //val nav_Header_View = nav_view.inflateHeaderView(R.layout.nav_header_main)
         val header = nav_view.getHeaderView(0)
@@ -109,6 +106,11 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         Log.d(TAG,"nome: "+usuario?.nome+" email: "+usuario?.email+" url: "+usuario?.avatar)
         tvHeaderName.text = usuario?.nome
         tvHeaderEmail.text = usuario?.email
+
+        //set section 1 items
+        val navView = findViewById<NavigationView>(R.id.nav_view)
+        val m = navView.menu
+        val championshipMenu = m.addSubMenu(0,0,0,"Championship")
 
         val ref = FirebaseDatabase.getInstance().getReference("/usuarios")
         ref.child("/$identificadorUsuarioLogado").addListenerForSingleValueEvent(object: ValueEventListener {
@@ -122,8 +124,28 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             }
         })
 
+        ref.child("/$identificadorUsuarioLogado").child("championship").addListenerForSingleValueEvent(object: ValueEventListener {
+            override fun onDataChange(p0: DataSnapshot) {
+                val championship = p0.getValue(Usuario::class.java)
+                val champChildren = p0.children
+                val teste = p0.key
+                val conte = p0.childrenCount
+
+                
+
+                Log.d(TAG,"url: "+usuario?.avatar)
+            }
+
+            override fun onCancelled(p0: DatabaseError?) {
+            }
+        })
 
         Picasso.get().load(usuario?.avatar).into(targetImageView)
+
+        championshipMenu.add("Championship 1")
+        championshipMenu.add("Championship 2")
+        championshipMenu.add("Championship 3")
+        championshipMenu.add("Create Championship")
 
         //img_header_profile_image?.setImageBitmap(usuario?.avatar)
     }
@@ -139,7 +161,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         // Inflate the menu; this adds items to the action bar if it is present.
-        menuInflater.inflate(R.menu.main2, menu)
+        menuInflater.inflate(R.menu.main, menu)
         return true
     }
 
