@@ -1,8 +1,9 @@
 package com.fiveup.dominocounter.activity
 
+import android.content.Context
 import android.content.Intent
+import android.content.SharedPreferences
 import android.os.Bundle
-import android.provider.ContactsContract
 import android.support.design.widget.NavigationView
 import android.support.design.widget.TabLayout
 import android.support.v4.app.Fragment
@@ -15,6 +16,7 @@ import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
 import android.widget.TextView
+import android.widget.Toast
 import com.fiveup.dominocounter.R
 import com.fiveup.dominocounter.config.ConfiguracaoFirebase
 import com.fiveup.dominocounter.help.Base64Custom
@@ -36,6 +38,12 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     private var usuarioAutenticacao: FirebaseAuth? = null
     private var identificadorUsuarioLogado: String? = null
     private var usuario: Usuario? = null
+    private var groupid = 0
+    private var itemid = 0
+    private var championshipSubmenu: Menu? = null
+    val PREFS_FILENAME = "com.fiveup.dominocounter.prefs"
+    var prefs: SharedPreferences? = null
+
     val EXTRA_MESSAGE = "com.fiveup.dominocounter.MESSAGE"
     private val TAG = "MainActivity"
     /*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               **
@@ -51,6 +59,8 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+
+        prefs = this.getSharedPreferences(PREFS_FILENAME, Context.MODE_PRIVATE)
 
         usuarioAutenticacao = ConfiguracaoFirebase.getFirebaseAutenticacao()
 
@@ -71,10 +81,6 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         Log.d("usuariomain", usuario?.id)
         Log.d("usuariomain", usuario?.email)
         Log.d("usuariomain", usuario?.nome)
-
-        //TODO retrieve the elements of header and after that set text of the textview
-        // View header = navigationView.getHeaderView(0)
-        //TextView text = (TextView) header.findViewById(R.id.textView);
 
         setSupportActionBar(toolbar)
         // Create the adapter that will return a fragment for each of the three
@@ -99,7 +105,6 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
         // set header items
         nav_view.setNavigationItemSelectedListener(this)
-        //val nav_Header_View = nav_view.inflateHeaderView(R.layout.nav_header_main)
         val header = nav_view.getHeaderView(0)
         val tvHeaderName = header.findViewById<TextView>(R.id.tv_header_name_main)
         val tvHeaderEmail = header.findViewById<TextView>(R.id.tv_header_email_main)
@@ -111,7 +116,11 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         //set section 1 items
         val navView = findViewById<NavigationView>(R.id.nav_view)
         val m = navView.menu
-        val championshipMenu = m.addSubMenu(0,0,0,"Championship Manager")
+        m.add(0,0,0,"Create Championship").setIcon(R.drawable.ic_menu_send)
+        m.add(0,1,0,"Invite Players").setIcon(R.drawable.ic_menu_send)
+
+        val championshipSubmenu = m.addSubMenu(1,0,0,"Championship Manager")
+        //championshipSubmenu.setGroupCheckable(0, true, true);
 
         val ref = FirebaseDatabase.getInstance().getReference("/usuarios")
         ref.child("/$identificadorUsuarioLogado").addListenerForSingleValueEvent(object: ValueEventListener {
@@ -129,23 +138,31 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             override fun onDataChange(p0: DataSnapshot) {
                 val championship = p0.getValue(Usuario::class.java)
                 val champChildren = p0.children
-                val teste = p0.key
-                val conte = p0.childrenCount
+                //val teste = p0.key //get key of a given value
+                //val conte = p0.childrenCount //get number of children of a given query
 
                 champChildren.forEach {
 
-                    val ref = FirebaseDatabase.getInstance().getReference()
-                    ref.child(it.key).child("config").addListenerForSingleValueEvent(object: ValueEventListener {
+                    val reff = FirebaseDatabase.getInstance().getReference()
+                    reff.child(it.key).child("config").addListenerForSingleValueEvent(object: ValueEventListener {
                         override fun onDataChange(p0: DataSnapshot?) {
                             val snap = p0?.getValue(Campeonato::class.java)
-                            championshipMenu.add(snap?.nome)
+                            // adicionar campeonatos
+                            championshipSubmenu.add(1,itemid,0,snap?.nome)
+
+                            val editor = prefs!!.edit()
+                            editor.putString(itemid.toString(), it.key)
+                            editor.apply()
+
+                            Log.d(TAG,"nome: "+snap?.nome+" gID: "+groupid+" iID: "+itemid)
+                            groupid = groupid + 1
+                            itemid = itemid + 1
                         }
                         override fun onCancelled(p0: DatabaseError?) {
                         }
                     })
-                    Log.d(TAG,"key "+it.key)
+                    Log.d(TAG,"key: "+it.key)
                 }
-
                 Log.d(TAG,"url: "+usuario?.avatar)
             }
 
@@ -155,7 +172,6 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
         Picasso.get().load(usuario?.avatar).into(targetImageView)
 
-        //img_header_profile_image?.setImageBitmap(usuario?.avatar)
     }
 
 
@@ -205,25 +221,19 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
     override fun onNavigationItemSelected(item: MenuItem): Boolean {
         // Handle navigation view item clicks here.
-        when (item.itemId) {
-            R.id.nav_camera -> {
-                // Handle the camera action
+        if (item.groupId == 0) {
+            if (item.itemId == 0) {
+                //TODO comecar aqui a criacao de campeonato
+                Log.d(TAG,"gID: "+item.groupId+" itemID: "+item.itemId.toString()+" order: "+item.order.toString()+" primeiro if")
+            } else if (item.itemId == 1) {
+                //TODO opcao para convidar jogadores para o campeonato atual
+                Log.d(TAG,"gID: "+item.groupId+" itemID: "+item.itemId.toString()+" order: "+item.order.toString()+" primeiro if")
             }
-            R.id.nav_gallery -> {
-
-            }
-            R.id.nav_slideshow -> {
-
-            }
-            R.id.nav_manage -> {
-
-            }
-            R.id.nav_share -> {
-
-            }
-            R.id.nav_send -> {
-
-            }
+        } else if (item.groupId == 1) {
+            val keyChampionship = prefs!!.getString(item.itemId.toString(),"DEFAULT")
+            //TODO salvar a key como shared preference para o usuario trocar de campeonato
+            // Toast.makeText(this,"funfou 0 key: "+keyChampionship,Toast.LENGTH_SHORT).show()
+            Log.d(TAG,"key: "+keyChampionship+" gID: "+item.groupId+" itemID: "+item.itemId.toString()+" order: "+item.order.toString()+" segundo if")
         }
 
         drawer_layout.closeDrawer(GravityCompat.START)
