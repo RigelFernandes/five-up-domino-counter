@@ -1,5 +1,8 @@
 package com.fiveup.dominocounter.activity
 
+import android.app.Activity
+import android.content.Context
+import android.content.SharedPreferences
 import android.os.Bundle
 import android.os.SystemClock
 import android.support.v4.app.Fragment
@@ -37,6 +40,8 @@ class AllMatchesFragment() : Fragment() {
         // Inflate the layout for this fragment
         val rootView = inflater.inflate(R.layout.fragment_all_matches, container, false)
 
+        prefs = this.activity?.getSharedPreferences(PREFS_FILENAME, Context.MODE_PRIVATE)
+
         rootView.recyclerview_all_matches.adapter = adapter
 
         rootView.recyclerview_all_matches.layoutManager = LinearLayoutManager(activity)
@@ -46,7 +51,12 @@ class AllMatchesFragment() : Fragment() {
         return rootView
     }
 
+    val PREFS_FILENAME = "com.fiveup.dominocounter.prefs"
+    var prefs: SharedPreferences? = null
+    var aux = String()
+    val TAG = "AllMatchesFragment"
     val allMatchesMap = HashMap<String, Tab2>()
+    val adapter = GroupAdapter<ViewHolder>()
 
     private fun refreshRecyclerViewMatches() {
         adapter.clear()
@@ -58,7 +68,14 @@ class AllMatchesFragment() : Fragment() {
     }
 
     private fun fetchMatches() {
-        val ref = FirebaseDatabase.getInstance().getReference("/partidas").orderByChild("tsinicial")
+        val keyChampionship = prefs!!.getString("keyChampionship","DEFAULT")
+        if (keyChampionship == "DEFAULT" || keyChampionship != aux) {
+            adapter.clear()
+            Log.d(TAG,"adapter.clear() -> DEFAULT ou Key diferente da antiga: "+keyChampionship)
+        }
+        aux = keyChampionship
+        if (keyChampionship != "DEFAULT") {
+        val ref = FirebaseDatabase.getInstance().getReference("/championship/$keyChampionship/partidas").orderByChild("tsinicial")
         ref.addChildEventListener(object: ChildEventListener {
 
             override fun onChildAdded(p0: DataSnapshot?, p1: String?) {
@@ -85,6 +102,6 @@ class AllMatchesFragment() : Fragment() {
 
             }
         })
+        }
     }
-    val adapter = GroupAdapter<ViewHolder>()
 }

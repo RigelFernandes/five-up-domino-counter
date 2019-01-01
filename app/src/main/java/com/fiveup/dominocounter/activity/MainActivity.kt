@@ -144,7 +144,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                 champChildren.forEach {
 
                     val reff = FirebaseDatabase.getInstance().getReference()
-                    reff.child(it.key).child("config").addListenerForSingleValueEvent(object: ValueEventListener {
+                    reff.child("championship").child(it.key).child("config").addListenerForSingleValueEvent(object: ValueEventListener {
                         override fun onDataChange(p0: DataSnapshot?) {
                             val snap = p0?.getValue(Campeonato::class.java)
                             // adicionar campeonatos
@@ -230,10 +230,16 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                 Log.d(TAG,"gID: "+item.groupId+" itemID: "+item.itemId.toString()+" order: "+item.order.toString()+" primeiro if")
             }
         } else if (item.groupId == 1) {
+            // resgata key do campeonato do item pressionado
             val keyChampionship = prefs!!.getString(item.itemId.toString(),"DEFAULT")
-            //TODO salvar a key como shared preference para o usuario trocar de campeonato
+            // salva a key do campeonato resgatado do item menu pressionado e salva em "keyChampionship"
+            val editor = prefs!!.edit()
+            editor.putString("keyChampionship", keyChampionship)
+            editor.apply()
             // Toast.makeText(this,"funfou 0 key: "+keyChampionship,Toast.LENGTH_SHORT).show()
             Log.d(TAG,"key: "+keyChampionship+" gID: "+item.groupId+" itemID: "+item.itemId.toString()+" order: "+item.order.toString()+" segundo if")
+            //TODO salvar a key como shared preference para o usuario trocar de campeonato
+            Log.d(TAG,"key salva em prefs/keyChampioniship: "+prefs!!.getString("keyChampionship","DEFAULT"))
         }
 
         drawer_layout.closeDrawer(GravityCompat.START)

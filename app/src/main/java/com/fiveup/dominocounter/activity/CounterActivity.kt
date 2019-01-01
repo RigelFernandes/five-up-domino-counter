@@ -1,5 +1,6 @@
 package com.fiveup.dominocounter.activity
 
+import android.content.Context
 import android.os.Bundle
 import android.support.v7.app.AlertDialog
 import android.support.v7.app.AppCompatActivity
@@ -22,28 +23,30 @@ import java.util.*
 import java.util.concurrent.TimeUnit
 import android.media.MediaPlayer
 import android.content.DialogInterface
-
-
-//import javax.swing.UIManager.put
-
-
-
-
-
-
-
+import android.content.SharedPreferences
 
 class CounterActivity : AppCompatActivity() {
     private var identificadorUsuarioLogado: String? = null
     private var usuarioAutenticacao: FirebaseAuth? = null
     var actionVisible: MenuItem? = null
     private var partida = Tab2()
+    private val TAG = "CounterActivity"
+    val PREFS_FILENAME = "com.fiveup.dominocounter.prefs"
+    var prefs: SharedPreferences? = null
+    internal lateinit var keyChampionship: String
+    internal lateinit var rootRef: DatabaseReference
+
     val database = FirebaseDatabase.getInstance()
-    val ref1 = database.getReference("ranking")
+
+    val ref1 = database.getReference("championship")
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_counter)
+
+        prefs = this.getSharedPreferences(PREFS_FILENAME, Context.MODE_PRIVATE)
+
+        keyChampionship = prefs!!.getString("keyChampionship","DEFAULT")
 
         //       and use variable actionBar instead
         getSupportActionBar()!!.setDisplayHomeAsUpEnabled(true);
@@ -58,8 +61,8 @@ class CounterActivity : AppCompatActivity() {
         val width = displaymetrics.widthPixels
         val buttonWidth = width / 2
 
-        Log.d("Teste display", ""+width )
-        Log.d("Teste display",""+buttonWidth )
+        Log.d(TAG, ""+width )
+        Log.d(TAG,""+buttonWidth )
 
         plusTeamThem.setPadding(buttonWidth-150,minusTeamThem.paddingTop, minusTeamThem.paddingRight, minusTeamThem.paddingBottom)
         minusTeamThem.setPadding(buttonWidth-150,minusTeamThem.paddingTop, minusTeamThem.paddingRight, minusTeamThem.paddingBottom)
@@ -72,12 +75,12 @@ class CounterActivity : AppCompatActivity() {
 
         usuarioAutenticacao = ConfiguracaoFirebase.getFirebaseAutenticacao()
 
-        val rootRef = database.reference.child("partidas")
-                .child("$key")
+        rootRef = database.reference
+                .child("championship").child(keyChampionship).child("partidas").child("$key")
         rootRef.addListenerForSingleValueEvent(object : ValueEventListener {
             override fun onDataChange(snapshot: DataSnapshot) {
                 partida = snapshot.getValue(Tab2::class.java)!!
-                Log.d("Valor do tsinicial", partida.tsinicial.toString())
+                Log.d(TAG, partida.tsinicial.toString())
             }
 
             override fun onCancelled(databaseError: DatabaseError) {
@@ -85,8 +88,7 @@ class CounterActivity : AppCompatActivity() {
             }
         })
 
-        val myjog1 = database.getReference("partidas").child("$key")
-        myjog1.addValueEventListener(object : ValueEventListener {
+        rootRef.addValueEventListener(object : ValueEventListener {
             override fun onDataChange(dataSnapshot: DataSnapshot) {
                 // This method is called once with the initial value and again
                 // whenever data at this location is updated.
@@ -102,15 +104,14 @@ class CounterActivity : AppCompatActivity() {
             }
 
             override fun onCancelled(error: DatabaseError) {
-                // Failed to read value
-                //Log.w(TAG, "Failed to read value.", error.toException())
+
             }
         })
 
         val mp = MediaPlayer.create(applicationContext, R.raw.horn)
 
         val myRef1 = database.getReference("partidas").child("$key").child("placar1")
-        myRef1.addValueEventListener(object : ValueEventListener {
+        rootRef.child("placar1").addValueEventListener(object : ValueEventListener {
             override fun onDataChange(dataSnapshot: DataSnapshot) {
                 // This method is called once with the initial value and again
                 // whenever data at this location is updated.
@@ -136,7 +137,7 @@ class CounterActivity : AppCompatActivity() {
         })
 
         val myRef2 = database.getReference("partidas").child("$key").child("placar2")
-        myRef2.addValueEventListener(object : ValueEventListener {
+        rootRef.child("placar2").addValueEventListener(object : ValueEventListener {
             override fun onDataChange(dataSnapshot: DataSnapshot) {
                 // This method is called once with the initial value and again
                 // whenever data at this location is updated.
@@ -173,7 +174,7 @@ class CounterActivity : AppCompatActivity() {
             val myRef = database.getReference("partidas")
 
 
-            myRef.child("$key").child("placar1").setValue(b)
+            rootRef.child("placar1").setValue(b)
         })
 
         minusTeamThem.setOnClickListener({
@@ -184,7 +185,7 @@ class CounterActivity : AppCompatActivity() {
             val database = FirebaseDatabase.getInstance()
             val myRef = database.getReference("partidas")
 
-            myRef.child("$key").child("placar1").setValue(b)
+            rootRef.child("placar1").setValue(b)
         })
 
         plusTeamUs.setOnClickListener({
@@ -194,7 +195,7 @@ class CounterActivity : AppCompatActivity() {
             val database = FirebaseDatabase.getInstance()
             val myRef = database.getReference("partidas")
 
-            myRef.child("$key").child("placar2").setValue(a)
+            rootRef.child("placar2").setValue(a)
         })
 
         minusTeamUs.setOnClickListener({
@@ -204,7 +205,7 @@ class CounterActivity : AppCompatActivity() {
             val database = FirebaseDatabase.getInstance()
             val myRef = database.getReference("partidas")
 
-            myRef.child("$key").child("placar2").setValue(a)
+            rootRef.child("placar2").setValue(a)
         })
 
     }
@@ -225,7 +226,7 @@ class CounterActivity : AppCompatActivity() {
         //Timestamp format must be yyyy-MM-dd HH:mm:ss.fffffffff; was '1512760172116'
         when (item.itemId) {
             android.R.id.home->{
-                Log.d("Botao sair", "pressionado")
+                Log.d(TAG, "botao sair pressionado")
                 onBackPressed();
 
                 return true
@@ -237,8 +238,8 @@ class CounterActivity : AppCompatActivity() {
                 val key = intent.getStringExtra(MainActivity().EXTRA_MESSAGE)
                 val database = FirebaseDatabase.getInstance()
                 val myRef = database.getReference("partidas")
-                myRef.child("$key").child("status").setValue("Finalizada")
-                myRef.child("$key").child("tsfinal").setValue(-1*System.currentTimeMillis())
+                rootRef.child("status").setValue("Finalizada")
+                rootRef.child("tsfinal").setValue(-1*System.currentTimeMillis())
                 val yourmilliseconds = System.currentTimeMillis()
                 val sdf = SimpleDateFormat("yyyy-MM-dd HH:mm:ss")
                 val tsfinal = Date(yourmilliseconds)
@@ -246,7 +247,7 @@ class CounterActivity : AppCompatActivity() {
 
                 // ler placar1 e placar2
                 val myRef1 = database.getReference("partidas").child("$key")
-                myRef1.addListenerForSingleValueEvent(object : ValueEventListener {
+                rootRef.addListenerForSingleValueEvent(object : ValueEventListener {
                     override fun onDataChange(dataSnapshot: DataSnapshot) {
                         val placar1 = dataSnapshot.child("placar1").getValue(Long::class.java)
                         val placar2 = dataSnapshot.child("placar2").getValue(Long::class.java)
@@ -261,10 +262,10 @@ class CounterActivity : AppCompatActivity() {
                         val jog3 = Base64Custom.codificarBase64(jogador3)
                         val jog4 = Base64Custom.codificarBase64(jogador4)
 
-                        val jog1refe = ref1.child("$jog1")
-                        val jog2refe = ref1.child("$jog2")
-                        val jog3refe = ref1.child("$jog3")
-                        val jog4refe = ref1.child("$jog4")
+                        val jog1refe = ref1.child("$keyChampionship").child("ranking").child("$jog1")
+                        val jog2refe = ref1.child("$keyChampionship").child("ranking").child("$jog2")
+                        val jog3refe = ref1.child("$keyChampionship").child("ranking").child("$jog3")
+                        val jog4refe = ref1.child("$keyChampionship").child("ranking").child("$jog4")
 
                         jog1refe.addListenerForSingleValueEvent(object : ValueEventListener {
                             override fun onDataChange(dataSnapshot: DataSnapshot) {
@@ -435,10 +436,10 @@ class CounterActivity : AppCompatActivity() {
                             val jog3 = Base64Custom.codificarBase64(jogador3)
                             val jog4 = Base64Custom.codificarBase64(jogador4)
 
-                            val jog1refe = ref1.child("$jog1")
-                            val jog2ref = ref1.child("$jog2").child("pontos")
-                            val jog3ref = ref1.child("$jog3").child("pontos")
-                            val jog4ref = ref1.child("$jog4").child("pontos")
+                            val jog1refe = ref1.child("$keyChampionship").child("ranking").child("$jog1")
+                            val jog2ref = ref1.child("$keyChampionship").child("ranking").child("$jog2").child("pontos")
+                            val jog3ref = ref1.child("$keyChampionship").child("ranking").child("$jog3").child("pontos")
+                            val jog4ref = ref1.child("$keyChampionship").child("ranking").child("$jog4").child("pontos")
 
                             jog1refe.addListenerForSingleValueEvent(object : ValueEventListener {
                                 override fun onDataChange(dataSnapshot: DataSnapshot) {
@@ -511,10 +512,10 @@ class CounterActivity : AppCompatActivity() {
                             val jog3 = Base64Custom.codificarBase64(jogador3)
                             val jog4 = Base64Custom.codificarBase64(jogador4)
 
-                            val jog1ref = ref1.child("$jog1").child("pontos")
-                            val jog2ref = ref1.child("$jog2").child("pontos")
-                            val jog3ref = ref1.child("$jog3").child("pontos")
-                            val jog4ref = ref1.child("$jog4").child("pontos")
+                            val jog1ref = ref1.child("$keyChampionship").child("ranking").child("$jog1").child("pontos")
+                            val jog2ref = ref1.child("$keyChampionship").child("ranking").child("$jog2").child("pontos")
+                            val jog3ref = ref1.child("$keyChampionship").child("ranking").child("$jog3").child("pontos")
+                            val jog4ref = ref1.child("$keyChampionship").child("ranking").child("$jog4").child("pontos")
 
                             jog1ref.addListenerForSingleValueEvent(object : ValueEventListener {
                                 override fun onDataChange(dataSnapshot: DataSnapshot) {
@@ -587,19 +588,19 @@ class CounterActivity : AppCompatActivity() {
                     }
                 })
 
-                Log.d("Valor do tsinicial fora", partida.tsinicial.toString())
+                Log.d(TAG, "Valor do tsinicial fora "+partida.tsinicial.toString())
                 val yourmillisecondsInicial = partida.tsinicial.toLong() * - 1
                 val tsinicial = Date(yourmillisecondsInicial)
                 System.out.println(sdf.format(tsinicial))
 
                 val diffInMillisec = tsfinal.getTime() -tsinicial.getTime();
                 var diffInSec = TimeUnit.MILLISECONDS.toSeconds(diffInMillisec);
-                Log.d("Segundos", diffInSec.toString())
+                Log.d(TAG,"Segundos: "+diffInSec.toString())
                 val seconds = diffInSec % 60;
-                Log.d("Segundos2", seconds.toString())
+                Log.d(TAG,"Segundos: "+seconds.toString())
                 diffInSec /= 60;
                 val minutes =diffInSec % 60;
-                Log.d("minutos", minutes.toString())
+                Log.d(TAG,"minutos: "+minutes.toString())
                 diffInSec /= 60;
                 val hours = diffInSec % 24;
 
@@ -646,7 +647,7 @@ class CounterActivity : AppCompatActivity() {
             val intent = getIntent()
             val key = intent.getStringExtra(MainActivity().EXTRA_MESSAGE)
             val database = FirebaseDatabase.getInstance()
-            val myRef = database.getReference("partidas")
+            val myRef = database.getReference("championship/$keyChampionship/partidas")
             myRef.child("$key").removeValue()
 
         })
