@@ -1,6 +1,9 @@
 package com.fiveup.dominocounter.view
 
 import android.util.Log
+import android.view.View
+import android.widget.ImageView
+import android.widget.Toast
 import com.fiveup.dominocounter.R
 import com.fiveup.dominocounter.model.Usuario
 import com.google.firebase.database.DataSnapshot
@@ -25,6 +28,13 @@ class InviteRow(var user: Usuario): Item<ViewHolder>() {
         if(user.avatar == null) {
             viewHolder.itemView.img_avatar_player.setBackgroundResource(R.drawable.ic_avatar)
         }
+
+        val iconAdd = viewHolder.itemView.img_add_player
+        iconAdd.setOnClickListener(View.OnClickListener {
+            //viewHolder.itemView.tv_nome_player.text = user.email
+            //TODO insert the championship key in user node and add this user to the usuarios node of the new championship
+            Log.d(TAG,"add_player icon works")
+        })
     }
 
     override fun getLayout(): Int {

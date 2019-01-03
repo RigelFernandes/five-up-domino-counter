@@ -76,7 +76,12 @@ class InviteActivity : AppCompatActivity() {
                         val user = p0!!.children
                         user.forEach {
                             val usu = it.getValue(Usuario::class.java)
-                            adapter.add(InviteRow(usu!!))
+                            if (usu?.nome.equals(newText,ignoreCase = true)) {
+                                adapter.clear()
+                                adapter.add(InviteRow(usu!!))
+                            } /*else {
+                                adapter.clear()
+                            }*/
                             Log.d(TAG,it.toString())
                         }
                     }
