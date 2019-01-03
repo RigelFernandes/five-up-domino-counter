@@ -110,7 +110,7 @@ class CounterActivity : AppCompatActivity() {
 
         val mp = MediaPlayer.create(applicationContext, R.raw.horn)
 
-        val myRef1 = database.getReference("partidas").child("$key").child("placar1")
+        //val myRef1 = database.getReference("partidas").child("$key").child("placar1")
         rootRef.child("placar1").addValueEventListener(object : ValueEventListener {
             override fun onDataChange(dataSnapshot: DataSnapshot) {
                 // This method is called once with the initial value and again
@@ -136,7 +136,7 @@ class CounterActivity : AppCompatActivity() {
             }
         })
 
-        val myRef2 = database.getReference("partidas").child("$key").child("placar2")
+        //val myRef2 = database.getReference("partidas").child("$key").child("placar2")
         rootRef.child("placar2").addValueEventListener(object : ValueEventListener {
             override fun onDataChange(dataSnapshot: DataSnapshot) {
                 // This method is called once with the initial value and again
@@ -171,7 +171,7 @@ class CounterActivity : AppCompatActivity() {
             //val ts = tsLong.toString()
 
             val database = FirebaseDatabase.getInstance()
-            val myRef = database.getReference("partidas")
+            //val myRef = database.getReference("partidas")
 
 
             rootRef.child("placar1").setValue(b)
@@ -183,7 +183,7 @@ class CounterActivity : AppCompatActivity() {
             //val tsLong = System.currentTimeMillis() / 1000
             //val ts = tsLong.toString()
             val database = FirebaseDatabase.getInstance()
-            val myRef = database.getReference("partidas")
+            //val myRef = database.getReference("partidas")
 
             rootRef.child("placar1").setValue(b)
         })
@@ -193,7 +193,7 @@ class CounterActivity : AppCompatActivity() {
             //Toast.makeText(this,"$a", Toast.LENGTH_LONG).show()
 
             val database = FirebaseDatabase.getInstance()
-            val myRef = database.getReference("partidas")
+            //val myRef = database.getReference("partidas")
 
             rootRef.child("placar2").setValue(a)
         })
@@ -203,7 +203,7 @@ class CounterActivity : AppCompatActivity() {
             //Toast.makeText(this,"enviou os dados", Toast.LENGTH_LONG).show()
 
             val database = FirebaseDatabase.getInstance()
-            val myRef = database.getReference("partidas")
+            //val myRef = database.getReference("partidas")
 
             rootRef.child("placar2").setValue(a)
         })
@@ -237,7 +237,7 @@ class CounterActivity : AppCompatActivity() {
                 val intent = getIntent()
                 val key = intent.getStringExtra(MainActivity().EXTRA_MESSAGE)
                 val database = FirebaseDatabase.getInstance()
-                val myRef = database.getReference("partidas")
+                //val myRef = database.getReference("partidas")
                 rootRef.child("status").setValue("Finalizada")
                 rootRef.child("tsfinal").setValue(-1*System.currentTimeMillis())
                 val yourmilliseconds = System.currentTimeMillis()
@@ -246,7 +246,7 @@ class CounterActivity : AppCompatActivity() {
                 System.out.println(sdf.format(tsfinal))
 
                 // ler placar1 e placar2
-                val myRef1 = database.getReference("partidas").child("$key")
+                //val myRef1 = database.getReference("partidas").child("$key")
                 rootRef.addListenerForSingleValueEvent(object : ValueEventListener {
                     override fun onDataChange(dataSnapshot: DataSnapshot) {
                         val placar1 = dataSnapshot.child("placar1").getValue(Long::class.java)

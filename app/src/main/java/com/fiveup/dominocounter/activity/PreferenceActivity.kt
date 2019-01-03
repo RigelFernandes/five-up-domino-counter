@@ -7,19 +7,23 @@ import android.support.v7.app.AppCompatActivity
 import android.os.Bundle
 import android.provider.MediaStore
 import android.util.Log
+import android.view.View
+import android.widget.ProgressBar
 import android.widget.Toast
 import com.fiveup.dominocounter.R
 import com.fiveup.dominocounter.help.Base64Custom
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.FirebaseDatabase
 import com.google.firebase.storage.FirebaseStorage
-import kotlinx.android.synthetic.main.activity_preference.*
+import kotlinx.android.synthetic.main.activity_profile.*
 
 class PreferenceActivity : AppCompatActivity() {
 
+    private var progressBar:ProgressBar? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_preference)
+        setContentView(R.layout.activity_profile)
 
         fetchCurrentUser() //recuperar avatar atual...
 
@@ -36,6 +40,10 @@ class PreferenceActivity : AppCompatActivity() {
 
             Log.d("PreferencesActivity", "botao funcionando")
         }
+
+        progressBar = findViewById<View>(R.id.progressBar2) as ProgressBar?
+        progressBar?.setVisibility(View.GONE)
+
     }
 
     private fun fetchCurrentUser() {
@@ -71,6 +79,7 @@ class PreferenceActivity : AppCompatActivity() {
         val user = FirebaseAuth.getInstance().currentUser!!.email
         val filename = Base64Custom.codificarBase64(user)
         Log.d("PreferenceActivity", "The current user is: $filename")
+        progressBar?.setVisibility(View.VISIBLE)
 
         val ref = FirebaseStorage.getInstance().getReference("/users/avatar/$filename")
         ref.putFile(selectedPhotoUri!!)
@@ -80,6 +89,7 @@ class PreferenceActivity : AppCompatActivity() {
                         it.toString()
                         Log.d("PreferenceActivity","File Location: $it")
                         saveUserReferenceAvatar(it.toString())
+                        progressBar?.setVisibility(View.GONE)
                         Toast.makeText(this,"Image updated!",Toast.LENGTH_SHORT).show()
                         val intent = Intent(this,MainActivity::class.java)
                         startActivity(intent)

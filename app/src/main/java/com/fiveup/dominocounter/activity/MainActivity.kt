@@ -109,6 +109,12 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         val tvHeaderName = header.findViewById<TextView>(R.id.tv_header_name_main)
         val tvHeaderEmail = header.findViewById<TextView>(R.id.tv_header_email_main)
         val targetImageView = header.img_header_profile_image
+
+        targetImageView.setOnClickListener { _ ->
+            val intent = Intent(this@MainActivity, PreferenceActivity::class.java)
+            startActivity(intent)
+        }
+
         Log.d(TAG,"nome: "+usuario?.nome+" email: "+usuario?.email+" url: "+usuario?.avatar)
         tvHeaderName.text = usuario?.nome
         tvHeaderEmail.text = usuario?.email
@@ -116,8 +122,8 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         //set section 1 items
         val navView = findViewById<NavigationView>(R.id.nav_view)
         val m = navView.menu
-        m.add(0,0,0,"Create Championship").setIcon(R.drawable.ic_menu_send)
-        m.add(0,1,0,"Invite Players").setIcon(R.drawable.ic_menu_send)
+        m.add(0,0,0,"New Championship").setIcon(R.drawable.ic_add_championship2)
+        //m.add(0,1,0,"Invite Players").setIcon(R.drawable.ic_menu_send)
 
         val championshipSubmenu = m.addSubMenu(1,0,0,"Championship Manager")
         //championshipSubmenu.setGroupCheckable(0, true, true);
@@ -136,7 +142,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
         ref.child("/$identificadorUsuarioLogado").child("championship").addListenerForSingleValueEvent(object: ValueEventListener {
             override fun onDataChange(p0: DataSnapshot) {
-                val championship = p0.getValue(Usuario::class.java)
+                //val championship = p0.getValue(Usuario::class.java)
                 val champChildren = p0.children
                 //val teste = p0.key //get key of a given value
                 //val conte = p0.childrenCount //get number of children of a given query
@@ -198,16 +204,12 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                 deslogarUsuario()
                 return true
             }
+            R.id.item_invite -> {
+                return true
+            }
             R.id.item_configuracoes -> {
                 return true
             }
-            R.id.item_preferencias -> {
-                val intent = Intent(this@MainActivity, PreferenceActivity::class.java)
-                startActivity(intent)
-                return true
-            }
-
-
             else -> return super.onOptionsItemSelected(item)
         }
     }
@@ -223,7 +225,8 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         // Handle navigation view item clicks here.
         if (item.groupId == 0) {
             if (item.itemId == 0) {
-                //TODO comecar aqui a criacao de campeonato
+                val intent = Intent(this@MainActivity, NewChampionshipActivity::class.java)
+                startActivity(intent)
                 Log.d(TAG,"gID: "+item.groupId+" itemID: "+item.itemId.toString()+" order: "+item.order.toString()+" primeiro if")
             } else if (item.itemId == 1) {
                 //TODO opcao para convidar jogadores para o campeonato atual

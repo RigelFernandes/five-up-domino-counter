@@ -49,7 +49,7 @@ public class ChoosePlayers extends AppCompatActivity {
 
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.add_jogadores);
+        setContentView(R.layout.activity_chama_partida);
 
         inicializarComponentes();
         inicializarFirebase();

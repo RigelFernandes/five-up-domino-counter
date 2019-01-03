@@ -45,7 +45,7 @@ public class AdapterRanking extends ArrayAdapter<Ranking> {
             ImageView imageView = (ImageView) view.findViewById(R.id.imageOuro);
             ImageView imageView2 = (ImageView) view.findViewById(R.id.imagePrata) ;
             ImageView imageView3 = (ImageView) view.findViewById(R.id.imageBronze) ;
-            TextView nome = (TextView) view.findViewById(R.id.tv_nome);
+            TextView nome = (TextView) view.findViewById(R.id.tv_nome_player);
             TextView pontos = (TextView) view.findViewById(R.id.tv_trophy);
             TextView capote = (TextView) view.findViewById(R.id.tv_bronze);
             TextView capotecontra = (TextView) view.findViewById(R.id.tv_capotecontra);

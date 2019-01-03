@@ -61,7 +61,7 @@ class ChamaPartida : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.add_jogadores)
+        setContentView(R.layout.activity_chama_partida)
 
         prefs = this.getSharedPreferences(PREFS_FILENAME, Context.MODE_PRIVATE)
 
@@ -249,13 +249,13 @@ class ChamaPartida : AppCompatActivity() {
                                 //val jog1Medals = "$goldMedal - $silverMedal - $bronzeMedal"
                                 Log.d(TAG, "medalhas retornada " + goldMedal1)
                                 if (goldMedal1 != null && goldMedal1 > 0 || goldMedal1 != null && goldMedal1 < 0) {
-                                    goldMedal1 = goldMedal1?.times(-1)
+                                    goldMedal1 = goldMedal1.times(-1)
                                 }
                                 if (silverMedal1 != null && silverMedal1 > 0 || silverMedal1 != null && silverMedal1 < 0) {
-                                    silverMedal1 = silverMedal1?.times(-1)
+                                    silverMedal1 = silverMedal1.times(-1)
                                 }
                                 if (bronzeMedal1 != null && bronzeMedal1 > 0 || bronzeMedal1 != null && bronzeMedal1 < 0) {
-                                    bronzeMedal1 = bronzeMedal1?.times(-1)
+                                    bronzeMedal1 = bronzeMedal1.times(-1)
                                 }
                                 myRef.child("partidas").child("$key").child("jog1gold").setValue(goldMedal1)
                                 myRef.child("partidas").child("$key").child("jog1silver").setValue(silverMedal1)
@@ -272,13 +272,13 @@ class ChamaPartida : AppCompatActivity() {
                                 var bronzeMedal2 = dataSnapshot.child("$jog2hash").child("bronze").getValue(Long::class.java)
                                 Log.d(TAG, "medalha retornada " + goldMedal2)
                                 if (goldMedal2 != null && goldMedal2 > 0 || goldMedal2 != null && goldMedal2 < 0) {
-                                    goldMedal2 = goldMedal2?.times(-1)
+                                    goldMedal2 = goldMedal2.times(-1)
                                 }
                                 if (silverMedal2 != null && silverMedal2 > 0 || silverMedal2 != null && silverMedal2 < 0) {
-                                    silverMedal2 = silverMedal2?.times(-1)
+                                    silverMedal2 = silverMedal2.times(-1)
                                 }
                                 if (bronzeMedal2 != null && bronzeMedal2 > 0 || bronzeMedal2 != null && bronzeMedal2 < 0) {
-                                    bronzeMedal2 = bronzeMedal2?.times(-1)
+                                    bronzeMedal2 = bronzeMedal2.times(-1)
                                 }
                                 myRef.child("partidas").child("$key").child("jog2gold").setValue(goldMedal2)
                                 myRef.child("partidas").child("$key").child("jog2silver").setValue(silverMedal2)
@@ -295,13 +295,13 @@ class ChamaPartida : AppCompatActivity() {
                                 var bronzeMedal3 = dataSnapshot.child("$jog3hash").child("bronze").getValue(Long::class.java)
                                 Log.d(TAG, "medalha retornada: " + goldMedal3)
                                 if (goldMedal3 != null && goldMedal3 > 0 || goldMedal3 != null && goldMedal3 < 0) {
-                                    goldMedal3 = goldMedal3?.times(-1)
+                                    goldMedal3 = goldMedal3.times(-1)
                                 }
                                 if (silverMedal3 != null && silverMedal3 > 0 || silverMedal3 != null && silverMedal3 < 0) {
-                                    silverMedal3 = silverMedal3?.times(-1)
+                                    silverMedal3 = silverMedal3.times(-1)
                                 }
                                 if (bronzeMedal3 != null && bronzeMedal3 > 0 || bronzeMedal3 != null && bronzeMedal3 < 0) {
-                                    bronzeMedal3 = bronzeMedal3?.times(-1)
+                                    bronzeMedal3 = bronzeMedal3.times(-1)
                                 }
                                 myRef.child("partidas").child("$key").child("jog3gold").setValue(goldMedal3)
                                 myRef.child("partidas").child("$key").child("jog3silver").setValue(silverMedal3)
@@ -318,13 +318,13 @@ class ChamaPartida : AppCompatActivity() {
                                 var bronzeMedal4 = dataSnapshot.child("$jog4hash").child("bronze").getValue(Long::class.java)
                                 Log.d(TAG, "medalha retornada: " + goldMedal4)
                                 if (goldMedal4 != null && goldMedal4 > 0 || goldMedal4 != null && goldMedal4 < 0) {
-                                    goldMedal4 = goldMedal4?.times(-1)
+                                    goldMedal4 = goldMedal4.times(-1)
                                 }
                                 if (silverMedal4 != null && silverMedal4 > 0 || silverMedal4 != null && silverMedal4 < 0) {
-                                    silverMedal4 = silverMedal4?.times(-1)
+                                    silverMedal4 = silverMedal4.times(-1)
                                 }
                                 if (bronzeMedal4 != null && bronzeMedal4 > 0 || bronzeMedal4 != null && bronzeMedal4 < 0) {
-                                    bronzeMedal4 = bronzeMedal4?.times(-1)
+                                    bronzeMedal4 = bronzeMedal4.times(-1)
                                 }
                                 myRef.child("partidas").child("$key").child("jog4gold").setValue(goldMedal4)
                                 myRef.child("partidas").child("$key").child("jog4silver").setValue(silverMedal4)
