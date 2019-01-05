@@ -5,6 +5,7 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.os.Bundle
 import android.support.design.widget.NavigationView
+import android.support.design.widget.Snackbar
 import android.support.design.widget.TabLayout
 import android.support.v4.app.Fragment
 import android.support.v4.app.FragmentManager
@@ -241,7 +242,25 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             val editor = prefs!!.edit()
             editor.putString("keyChampionship", keyChampionship)
             editor.apply()
-            // Toast.makeText(this,"funfou 0 key: "+keyChampionship,Toast.LENGTH_SHORT).show()
+
+            val ref = FirebaseDatabase.getInstance().getReference("championship/$keyChampionship/config/nome")
+            ref.addListenerForSingleValueEvent(object : ValueEventListener {
+                override fun onDataChange(p0: DataSnapshot?) {
+                    val nameChampionship = p0!!.getValue(String::class.java)
+                    Toast.makeText(this@MainActivity,"Championship $nameChampionship selected!",Toast.LENGTH_LONG).show()
+                    /*Snackbar.make(nav_view, "Championship $nameChampionship selected!", Snackbar.LENGTH_LONG)
+                            .setAction("Action", null).show()*/
+                }
+
+                override fun onCancelled(p0: DatabaseError?) {
+
+                }
+            })
+
+            finish()
+
+            startActivity(intent)
+
             Log.d(TAG,"key: "+keyChampionship+" gID: "+item.groupId+" itemID: "+item.itemId.toString()+" order: "+item.order.toString()+" segundo if")
             //TODO salvar a key como shared preference para o usuario trocar de campeonato
             Log.d(TAG,"key salva em prefs/keyChampioniship: "+prefs!!.getString("keyChampionship","DEFAULT"))
