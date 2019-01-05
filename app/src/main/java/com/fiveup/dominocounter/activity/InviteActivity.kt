@@ -62,7 +62,7 @@ class InviteActivity : AppCompatActivity() {
 
     private fun refreshPlayerRow() {
         adapter.clear()
-        adapter.add(InviteRow(usuu))
+        adapter.add(InviteRow(this,usuu))
     }
 
     private fun searchPlayers(searchView: SearchView) {

@@ -44,6 +44,7 @@ class NewChampionshipActivity : AppCompatActivity() {
 
                 Log.d(TAG,name+" "+email+" "+uid)
 
+                // championship
                 val ref = FirebaseDatabase.getInstance().getReference("championship")
                 val keyChampionship = ref.push().key
 
@@ -56,6 +57,7 @@ class NewChampionshipActivity : AppCompatActivity() {
 
                 ref.child("$keyChampionship").child("config").setValue(Championship(ed_text.toString(),inicio))
 
+                // usuario
                 data class Usuario(
                         val nome: String,
                         val email: String
