@@ -26,7 +26,8 @@ class InviteActivity : AppCompatActivity() {
     val PREFS_FILENAME = "com.fiveup.dominocounter.prefs"
     var prefs: SharedPreferences? = null
     val adapter = GroupAdapter<ViewHolder>()
-    //val myMatchesMap = HashMap<String,Usuario>()
+    var myPlayersMap = HashMap<String,Usuario>()
+    var usuu = Usuario()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -48,7 +49,7 @@ class InviteActivity : AppCompatActivity() {
         Log.d(TAG,"PrepareOptionMenu item: "+searchItem)
         val searchView = searchItem?.actionView as SearchView
         Log.d(TAG,"PrepareOptionMenu view: "+searchView)
-        searchView.setQueryHint("Search View Hint")
+        searchView.setQueryHint("Search using email")
         searchPlayers(searchView)
         return super.onCreateOptionsMenu(menu)
     }
@@ -57,6 +58,11 @@ class InviteActivity : AppCompatActivity() {
         Log.d(TAG,"PrepareOptionMenu")
         //val searchItem = menu?.findItem(R.id.action_search)
         return super.onPrepareOptionsMenu(menu)
+    }
+
+    private fun refreshPlayerRow() {
+        adapter.clear()
+        adapter.add(InviteRow(usuu))
     }
 
     private fun searchPlayers(searchView: SearchView) {
@@ -76,9 +82,12 @@ class InviteActivity : AppCompatActivity() {
                         val user = p0!!.children
                         user.forEach {
                             val usu = it.getValue(Usuario::class.java)
-                            if (usu?.nome.equals(newText,ignoreCase = true)) {
-                                adapter.clear()
-                                adapter.add(InviteRow(usu!!))
+                            if (usu?.email.equals(newText,ignoreCase = true)) {
+                                myPlayersMap[it.key!!] = usu!!
+                                usuu = usu
+                                refreshPlayerRow()
+                                /*adapter.clear()
+                                adapter.add(InviteRow(usu!!))*/
                             } /*else {
                                 adapter.clear()
                             }*/

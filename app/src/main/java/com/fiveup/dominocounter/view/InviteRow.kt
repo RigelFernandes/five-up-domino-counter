@@ -15,10 +15,14 @@ import kotlinx.android.synthetic.main.lista_invite.view.*
 /**
  * Created by rigel on 02/01/19.
  */
-class InviteRow(var user: Usuario): Item<ViewHolder>() {
+//class InviteRow(val mapData:Map<String,Usuario>): Item<ViewHolder>() {
+class InviteRow(val user:Usuario): Item<ViewHolder>() {
     val TAG = "InviteRow"
     override fun bind(viewHolder: ViewHolder, position: Int) {
         Log.d(TAG,"chegou bind")
+
+        //mapData.values
+
         viewHolder.itemView.tv_nome_player.text = user.nome
         viewHolder.itemView.tv_email_player.text = user.email
 

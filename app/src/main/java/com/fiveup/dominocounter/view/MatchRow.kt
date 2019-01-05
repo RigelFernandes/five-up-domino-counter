@@ -4,7 +4,7 @@ import android.os.SystemClock
 import android.util.Log
 import com.fiveup.dominocounter.R
 import com.fiveup.dominocounter.help.Base64Custom
-import com.fiveup.dominocounter.model.Tab2
+import com.fiveup.dominocounter.model.Partida
 import com.fiveup.dominocounter.model.Usuario
 import com.google.firebase.database.DataSnapshot
 import com.google.firebase.database.DatabaseError
@@ -23,7 +23,7 @@ import java.util.concurrent.TimeUnit
  */
 
 
-class MatchItemRow(var match: Tab2): Item<ViewHolder>() {
+class MatchItemRow(var match: Partida): Item<ViewHolder>() {
     override fun bind(viewHolder: ViewHolder, position: Int) {
         viewHolder.itemView.tv_placar1.text = match.placar1.toString()
         viewHolder.itemView.tv_placar2.text = match.placar2.toString()
@@ -176,7 +176,6 @@ class MatchItemRow(var match: Tab2): Item<ViewHolder>() {
                 viewHolder.itemView.tv_jog4.text = user?.nome
 
                 val targetImageView = viewHolder.itemView.imageViewjog4
-
                 Picasso.get().load(user?.avatar).into(targetImageView)
 
                 if(user?.avatar == null) {

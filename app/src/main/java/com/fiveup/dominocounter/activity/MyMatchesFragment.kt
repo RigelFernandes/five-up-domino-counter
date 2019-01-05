@@ -2,7 +2,6 @@ package com.fiveup.dominocounter.activity
 
 import android.content.Context
 import android.content.SharedPreferences
-import android.net.Uri
 import android.os.Bundle
 import android.support.v4.app.Fragment
 import android.support.v7.widget.LinearLayoutManager
@@ -13,7 +12,7 @@ import android.view.ViewGroup
 
 import com.fiveup.dominocounter.R
 import com.fiveup.dominocounter.config.ConfiguracaoFirebase
-import com.fiveup.dominocounter.model.Tab2
+import com.fiveup.dominocounter.model.Partida
 import com.fiveup.dominocounter.view.MatchItemRow
 import com.google.firebase.database.ChildEventListener
 import com.google.firebase.database.DataSnapshot
@@ -55,7 +54,7 @@ class MyMatchesFragment : Fragment() {
     val PREFS_FILENAME = "com.fiveup.dominocounter.prefs"
     var prefs: SharedPreferences? = null
     var aux = String()
-    val myMatchesMap = HashMap<String,Tab2>()
+    val myMatchesMap = HashMap<String, Partida>()
     val adapter = GroupAdapter<ViewHolder>()
 
     private fun refreshRecyclerViewMatches() {
@@ -77,7 +76,7 @@ class MyMatchesFragment : Fragment() {
             val ref = FirebaseDatabase.getInstance().getReference("/championship/$keyChampionship/partidas").orderByChild("tsinicial")
             ref.addChildEventListener(object : ChildEventListener {
                 override fun onChildAdded(p0: DataSnapshot?, p1: String?) {
-                    val match = p0!!.getValue(Tab2::class.java) ?: return
+                    val match = p0!!.getValue(Partida::class.java) ?: return
                     Log.d(TAG, "email $emailUser")
                     if (match.jogador1 == emailUser ||
                             match.jogador2 == emailUser ||
@@ -90,7 +89,7 @@ class MyMatchesFragment : Fragment() {
                 }
 
                 override fun onChildChanged(p0: DataSnapshot?, p1: String?) {
-                    val match = p0!!.getValue(Tab2::class.java) ?: return
+                    val match = p0!!.getValue(Partida::class.java) ?: return
                     if (match.jogador1 == emailUser ||
                             match.jogador2 == emailUser ||
                             match.jogador3 == emailUser ||
@@ -102,7 +101,7 @@ class MyMatchesFragment : Fragment() {
                 }
 
                 override fun onChildRemoved(p0: DataSnapshot?) {
-                    val match = p0!!.getValue(Tab2::class.java) ?: return
+                    val match = p0!!.getValue(Partida::class.java) ?: return
                     if (match.jogador1 == emailUser ||
                             match.jogador2 == emailUser ||
                             match.jogador3 == emailUser ||

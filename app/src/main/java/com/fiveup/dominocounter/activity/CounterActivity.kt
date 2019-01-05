@@ -14,7 +14,7 @@ import com.fiveup.dominocounter.R
 import com.fiveup.dominocounter.config.ConfiguracaoFirebase
 import com.fiveup.dominocounter.help.Base64Custom
 import com.fiveup.dominocounter.help.Preferencias
-import com.fiveup.dominocounter.model.Tab2
+import com.fiveup.dominocounter.model.Partida
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.*
 import kotlinx.android.synthetic.main.activity_counter.*
@@ -29,7 +29,7 @@ class CounterActivity : AppCompatActivity() {
     private var identificadorUsuarioLogado: String? = null
     private var usuarioAutenticacao: FirebaseAuth? = null
     var actionVisible: MenuItem? = null
-    private var partida = Tab2()
+    private var partida = Partida()
     private val TAG = "CounterActivity"
     val PREFS_FILENAME = "com.fiveup.dominocounter.prefs"
     var prefs: SharedPreferences? = null
@@ -79,7 +79,7 @@ class CounterActivity : AppCompatActivity() {
                 .child("championship").child(keyChampionship).child("partidas").child("$key")
         rootRef.addListenerForSingleValueEvent(object : ValueEventListener {
             override fun onDataChange(snapshot: DataSnapshot) {
-                partida = snapshot.getValue(Tab2::class.java)!!
+                partida = snapshot.getValue(Partida::class.java)!!
                 Log.d(TAG, partida.tsinicial.toString())
             }
 

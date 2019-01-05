@@ -205,6 +205,8 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                 return true
             }
             R.id.item_invite -> {
+                val intent = Intent(this@MainActivity, InviteActivity::class.java)
+                startActivity(intent)
                 return true
             }
             R.id.item_configuracoes -> {
