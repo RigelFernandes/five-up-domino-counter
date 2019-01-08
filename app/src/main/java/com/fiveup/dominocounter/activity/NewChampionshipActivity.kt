@@ -7,6 +7,7 @@ import android.os.Bundle
 import android.support.design.widget.Snackbar
 import android.support.v7.app.AppCompatActivity
 import android.util.Log
+import android.widget.Toast
 import com.fiveup.dominocounter.R
 import com.fiveup.dominocounter.help.Base64Custom
 import com.google.firebase.auth.FirebaseAuth
@@ -55,18 +56,24 @@ class NewChampionshipActivity : AppCompatActivity() {
                         val inicio: Long
                 )
 
-                ref.child("$keyChampionship").child("config").setValue(Championship(ed_text.toString(),inicio))
-
                 // usuario
                 data class Usuario(
                         val nome: String,
                         val email: String
                 )
-                ref.child("$keyChampionship").child("usuarios").child(uid).setValue(Usuario(name!!,email!!))
 
                 val reff = FirebaseDatabase.getInstance().getReference("usuarios")
 
-                reff.child(uid).child("championship").child("$keyChampionship").setValue(true)
+                ref.child("$keyChampionship").child("config").setValue(Championship(ed_text.toString(),inicio))
+                        .addOnSuccessListener {
+                            ref.child("$keyChampionship").child("usuarios").child(uid).setValue(Usuario(name!!,email!!))
+                                    .addOnSuccessListener {
+                                        reff.child(uid).child("championship").child("$keyChampionship").setValue(true)
+                                                .addOnSuccessListener {
+                                                    Toast.makeText(this,"Championship '$ed_text' created :D",Toast.LENGTH_LONG).show()
+                                                }
+                                    }
+                        }
 
                 //  sharedPreferences
                 val editor = prefs!!.edit()

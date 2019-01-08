@@ -4,6 +4,8 @@ package com.fiveup.dominocounter.activity
  * Created by rigel on 18/11/17.
  */
 
+import android.content.Context
+import android.content.SharedPreferences
 import android.os.Bundle
 import android.support.v4.app.Fragment
 import android.util.Log
@@ -28,17 +30,19 @@ class Tab4Hall : Fragment(){
     private var valueEventListenerHall: ValueEventListener? = null
     private var listHall: ArrayList<Hall>? = null
     private var databaseReference: DatabaseReference? = null
-
+    val PREFS_FILENAME = "com.fiveup.dominocounter.prefs"
+    var prefs: SharedPreferences? = null
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
         val rootView = inflater.inflate(R.layout.tab4hall, container, false)
 
+        prefs = activity?.getSharedPreferences(PREFS_FILENAME, Context.MODE_PRIVATE)
+        val keyChampionship = prefs!!.getString("keyChampionship","DEFAULT")
+
         listV_hall = rootView?.findViewById(R.id.listV_hall)
 
         listHall = ArrayList<Hall>()
-
-
 
         arrayAdapterHall = AdapterHall(activity, listHall)
 
@@ -47,7 +51,7 @@ class Tab4Hall : Fragment(){
         Log.d("Tab4", "Entrou tab 4")
 
         databaseReference = ConfiguracaoFirebase.getFirebase()
-                .child("hall")
+                .child("championship").child("$keyChampionship").child("hall")
 
         eventoDatabase()
         return rootView

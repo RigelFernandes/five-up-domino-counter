@@ -4,6 +4,8 @@ package com.fiveup.dominocounter.activity
  * Created by rigel on 18/11/17.
  */
 
+import android.content.Context
+import android.content.SharedPreferences
 import android.os.Bundle
 import android.support.v4.app.Fragment
 import android.util.Log
@@ -28,11 +30,16 @@ class Tab3Ranking : Fragment(){
     private var valueEventListenerRanking: ValueEventListener? = null
     private var listRanking: ArrayList<Ranking>? = null
     private var databaseReference: DatabaseReference? = null
+    val PREFS_FILENAME = "com.fiveup.dominocounter.prefs"
+    var prefs: SharedPreferences? = null
 
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
         val rootView = inflater.inflate(R.layout.tab3ranking, container, false)
+
+        prefs = activity?.getSharedPreferences(PREFS_FILENAME, Context.MODE_PRIVATE)
+        val keyChampionship = prefs!!.getString("keyChampionship","DEFAULT")
 
         listV_ranking = rootView?.findViewById<ListView>(R.id.listV_ranking)
 
@@ -45,7 +52,7 @@ class Tab3Ranking : Fragment(){
         Log.d("Tab3", "Entrou tab 3")
 
         databaseReference = ConfiguracaoFirebase.getFirebase()
-                .child("ranking")
+                .child("championship").child("$keyChampionship").child("ranking")
 
         eventoDatabase()
         return rootView
@@ -60,7 +67,13 @@ class Tab3Ranking : Fragment(){
                 for (objSnapshot in dataSnapshot.children) {
                     val e = objSnapshot.getValue(Ranking::class.java)
                     if (e != null) {
-                        e.pontos = e.pontos * -1
+                        if (e.pontos.equals(0)) {
+
+                        } else {
+                            e.pontos = e.pontos * -1
+                        }
+
+
                         e.capotepro = e.capotepro * -1
                         e.partidaganha = e.partidaganha * -1
                         e.placarpro = e.placarpro * -1
