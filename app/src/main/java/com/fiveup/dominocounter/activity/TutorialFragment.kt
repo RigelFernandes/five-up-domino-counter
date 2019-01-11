@@ -2,6 +2,7 @@ package com.fiveup.dominocounter.activity
 
 import android.content.Context
 import android.content.SharedPreferences
+import android.graphics.Color
 import android.support.v7.app.AppCompatActivity
 import android.os.Bundle
 import android.util.Log
@@ -22,25 +23,49 @@ class TutorialFragment : TutorialActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        addFragment(Step.Builder().setTitle("Money")
-                .setContent("Money Content")
-                .setBackgroundColor(R.color.accent_material_light)
-                .setDrawable(R.drawable.ic_person_black_24dp)
-                .setSummary("Money summary")
+        addFragment(Step.Builder().setTitle("Account created!")
+                .setContent("You have successfully created an Five-up account!")
+                .setBackgroundColor(Color.parseColor("#3F51B5"))
+                .setDrawable(R.drawable.ic_login)
+                .setSummary("The data provided so far is your email and your name, you can upload your photo later!")
                 .build())
 
-        addFragment(Step.Builder().setTitle("Music")
-                .setContent("Music Content")
-                .setBackgroundColor(R.color.primary_dark_material_dark)
-                .setDrawable(R.drawable.ic_group_black_24dp)
-                .setSummary("Music summary")
+        addFragment(Step.Builder().setTitle("Cloud")
+                .setContent("Now you can save data of your in-person games in the cloud")
+                .setBackgroundColor(Color.parseColor("#3F51B5"))
+                .setDrawable(R.drawable.ic_cloudy)
+                .setSummary("Every match created is saved in the cloud, including players data, points of the match, date, hour and time elapsed. You only need two more steps to save your first match!")
                 .build())
 
-        addFragment(Step.Builder().setTitle("Time")
-                .setContent("Time Content")
-                .setBackgroundColor(R.color.primary_dark_material_dark)
-                .setDrawable(R.drawable.ic_person_black_24dp)
-                .setSummary("Time summary")
+        addFragment(Step.Builder().setTitle("Championship")
+                .setContent("Just choose a great name and click next! Yeah! Your championship is created!")
+                .setBackgroundColor(Color.parseColor("#3F51B5"))
+                .setDrawable(R.drawable.ic_championship_tutorial)
+                .setSummary("The date and hour is created automatically! Later you can edit your championiship and upload a photo!")
+                .build())
+
+        addFragment(Step.Builder().setTitle("Add your Friends")
+                .setContent("Invite your friends")
+                .setBackgroundColor(Color.parseColor("#3F51B5"))
+                .setDrawable(R.drawable.ic_add_player)
+                .setSummary("Your friends have to download the app and login with a Google Account to appear to you!")
+                .build())
+
+        addFragment(Step.Builder().setTitle("Create a new Match")
+                .setContent("Choose the players of the two teams for the in-person match " +
+                        "and create the match here in Five-up!!!")
+                .setBackgroundColor(Color.parseColor("#3F51B5"))
+                .setDrawable(R.drawable.ic_in_person_match)
+                .setSummary("Your friends have to be invited to this championship!")
+                .build())
+
+        addFragment(Step.Builder().setTitle("Use the counter!")
+                .setContent("Using the counter your friend can see the match in real time!")
+                .setBackgroundColor(Color.parseColor("#3F51B5"))
+                .setDrawable(R.drawable.ic_scoreboard)
+                .setSummary("The team that achieves a multiplier of 5 (the sum of the " +
+                        "two edges) gains one point! After 40 points you can end the match! The" +
+                        "data is saved in the cloud and generate a monthly ranking!")
                 .build())
     }
 
