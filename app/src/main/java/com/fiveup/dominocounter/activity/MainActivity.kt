@@ -63,6 +63,13 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
         prefs = this.getSharedPreferences(PREFS_FILENAME, Context.MODE_PRIVATE)
 
+        val tutorialStatus = prefs!!.getBoolean("tutorialStatus",false)
+
+        if (tutorialStatus == false) {
+            val intent = Intent(this@MainActivity, TutorialFragment::class.java)
+            startActivity(intent)
+        }
+
         usuarioAutenticacao = ConfiguracaoFirebase.getFirebaseAutenticacao()
 
         var user = usuarioAutenticacao!!.currentUser
@@ -211,6 +218,14 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                 return true
             }
             R.id.item_configuracoes -> {
+                return true
+            }
+            R.id.item_help -> {
+                val editor = prefs!!.edit()
+                editor.putBoolean("tutorialStatus", false)
+                editor.apply()
+                val intent = Intent(this@MainActivity, TutorialFragment::class.java)
+                startActivity(intent)
                 return true
             }
             else -> return super.onOptionsItemSelected(item)
