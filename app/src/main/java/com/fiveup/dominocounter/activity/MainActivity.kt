@@ -217,9 +217,9 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                 startActivity(intent)
                 return true
             }
-            R.id.item_configuracoes -> {
+            /*R.id.item_configuracoes -> {
                 return true
-            }
+            }*/
             R.id.item_help -> {
                 val editor = prefs!!.edit()
                 editor.putBoolean("tutorialStatus", false)

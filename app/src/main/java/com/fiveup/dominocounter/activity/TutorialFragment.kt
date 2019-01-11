@@ -72,22 +72,22 @@ class TutorialFragment : TutorialActivity() {
     override fun onClick(v: View?) {
         super.onClick(v)
         if (v?.id == R.id.prev) {
-            Toast.makeText(this,"Previous",Toast.LENGTH_LONG).show()
+            //Toast.makeText(this,"Previous",Toast.LENGTH_LONG).show()
             Log.d(TAG,"Previous page $page")
             return
         }
         if (v?.id == R.id.next) {
-            Toast.makeText(this,"Next",Toast.LENGTH_LONG).show()
+            //Toast.makeText(this,"Next",Toast.LENGTH_LONG).show()
             Log.d(TAG,"Next page $page")
             return
         }
         if (v?.id == R.id.prev) {
-            Toast.makeText(this,"Cancelled",Toast.LENGTH_LONG).show()
+            //Toast.makeText(this,"Cancelled",Toast.LENGTH_LONG).show()
             Log.d(TAG,"Cancelled page $page")
             return
         }
         if (v?.id == R.id.next) {
-            Toast.makeText(this,"This is the end",Toast.LENGTH_LONG).show()
+            //Toast.makeText(this,"This is the end",Toast.LENGTH_LONG).show()
             //mostra que o usuario ja conhece o app
             /*val editor = prefs!!.edit()
             editor.putBoolean("tutorialStatus", true)
@@ -110,6 +110,7 @@ class TutorialFragment : TutorialActivity() {
             val editor = prefs!!.edit()
             editor.putBoolean("tutorialStatus", true)
             editor.apply()
+            Toast.makeText(this,"This tutorial will not appear anymore!",Toast.LENGTH_LONG).show()
             Log.d(TAG,"Finally finish button")
         }
     }
