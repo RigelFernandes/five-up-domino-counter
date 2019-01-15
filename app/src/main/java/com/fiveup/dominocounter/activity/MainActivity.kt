@@ -18,6 +18,7 @@ import android.view.Menu
 import android.view.MenuItem
 import android.widget.TextView
 import android.widget.Toast
+import android.widget.Toolbar
 import com.fiveup.dominocounter.R
 import com.fiveup.dominocounter.config.ConfiguracaoFirebase
 import com.fiveup.dominocounter.help.Base64Custom
@@ -64,6 +65,15 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         prefs = this.getSharedPreferences(PREFS_FILENAME, Context.MODE_PRIVATE)
 
         val tutorialStatus = prefs!!.getBoolean("tutorialStatus",false)
+
+        val nameChampionship = prefs!!.getString("nameChampionship","DEFAULT")
+
+        if (nameChampionship != "DEFAULT") {
+            val mActionBarToolbar = findViewById<android.support.v7.widget.Toolbar>(R.id.toolbar)
+            setSupportActionBar(mActionBarToolbar)
+            supportActionBar?.setTitle("Five-up - $nameChampionship")
+            //setTitle("Five-up - $nameChampionship")
+        }
 
         if (tutorialStatus == false) {
             val intent = Intent(this@MainActivity, TutorialFragment::class.java)
@@ -263,6 +273,8 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                 override fun onDataChange(p0: DataSnapshot?) {
                     val nameChampionship = p0!!.getValue(String::class.java)
                     Toast.makeText(this@MainActivity,"Championship $nameChampionship selected!",Toast.LENGTH_LONG).show()
+                    editor.putString("nameChampionship", nameChampionship)
+                    editor.apply()
                     /*Snackbar.make(nav_view, "Championship $nameChampionship selected!", Snackbar.LENGTH_LONG)
                             .setAction("Action", null).show()*/
                 }
