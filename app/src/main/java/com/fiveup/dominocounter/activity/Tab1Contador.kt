@@ -11,11 +11,10 @@ import android.widget.ListView
 import com.fiveup.dominocounter.R
 import com.fiveup.dominocounter.adapter.AdapterTab2
 import com.fiveup.dominocounter.config.ConfiguracaoFirebase
-import com.fiveup.dominocounter.model.Tab2
+import com.fiveup.dominocounter.model.Partida
 import com.fiveup.dominocounter.model.Usuario
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.*
-import kotlinx.android.synthetic.main.tab1contador.*
 import java.util.ArrayList
 
 class Tab1Contador : Fragment(){
@@ -24,7 +23,7 @@ class Tab1Contador : Fragment(){
     var listV_tab2: ListView? = null
     private var arrayAdapterTab2: ArrayAdapter<*>? = null
     private var valueEventListenerPartidas: ValueEventListener? = null
-    private var listPartidas: ArrayList<Tab2>? = null
+    private var listPartidas: ArrayList<Partida>? = null
     private var databaseReference: DatabaseReference? = null
     private var usuario: Usuario? = null
     private var userAux: String? = null
@@ -47,13 +46,13 @@ class Tab1Contador : Fragment(){
 
         listV_tab2 = rootView?.findViewById<ListView>(R.id.listV_dadostab1)
 
-        listPartidas = ArrayList<Tab2>()
+        listPartidas = ArrayList<Partida>()
 
         arrayAdapterTab2 = AdapterTab2(activity, listPartidas)
 
         listV_tab2?.adapter = arrayAdapterTab2;
 
-        Log.d("Tab2", "Entrou tab 2")
+        Log.d("Partida", "Entrou tab 2")
 
         databaseReference = ConfiguracaoFirebase.getFirebase()
                 .child("partidas")
@@ -70,9 +69,9 @@ class Tab1Contador : Fragment(){
         valueEventListenerPartidas = object : ValueEventListener {
             override fun onDataChange(dataSnapshot: DataSnapshot) {
                 listPartidas?.clear()
-                Log.d("Tab2", "entrou")
+                Log.d("Partida", "entrou")
                 for (objSnapshot in dataSnapshot.children) {
-                    val e = objSnapshot.getValue(Tab2::class.java)
+                    val e = objSnapshot.getValue(Partida::class.java)
                     //         Log.d("PLacar", ""+ e?.placar1)
                     Log.d("timestamp inicial", e?.tsinicial.toString())
                     if (e != null) {

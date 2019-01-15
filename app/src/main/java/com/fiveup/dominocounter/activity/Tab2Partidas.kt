@@ -11,12 +11,11 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ArrayAdapter
 import android.widget.ListView
 import com.fiveup.dominocounter.R
 import com.fiveup.dominocounter.adapter.AdapterTab2
 import com.fiveup.dominocounter.config.ConfiguracaoFirebase
-import com.fiveup.dominocounter.model.Tab2
+import com.fiveup.dominocounter.model.Partida
 import com.google.firebase.database.DataSnapshot
 import com.google.firebase.database.DatabaseError
 import com.google.firebase.database.DatabaseReference
@@ -28,10 +27,10 @@ class Tab2Partidas : Fragment(){
     var listV_tab2: ListView? = null
     private var arrayAdapterTab2: AdapterTab2? = null
     private var valueEventListenerPartidas: ValueEventListener? = null
-    private var listPartidas: ArrayList<Tab2>? = null
+    private var listPartidas: ArrayList<Partida>? = null
     private var databaseReference: DatabaseReference? = null
     private var mListView: ListView? = null
-    private var ultimoregistro: Tab2? = null
+    private var ultimoregistro: Partida? = null
 
 
 
@@ -41,13 +40,13 @@ class Tab2Partidas : Fragment(){
 
         listV_tab2 = rootView?.findViewById(R.id.listV_dados)
 
-        listPartidas = ArrayList<Tab2>()
+        listPartidas = ArrayList<Partida>()
 
         arrayAdapterTab2 = AdapterTab2(activity, listPartidas)
 
         listV_tab2?.adapter = arrayAdapterTab2
 
-        Log.d("Tab2", "Entrou tab 2")
+        Log.d("Partida", "Entrou tab 2")
 
         databaseReference = ConfiguracaoFirebase.getFirebase()
                 .child("partidas")
@@ -70,9 +69,9 @@ class Tab2Partidas : Fragment(){
         valueEventListenerPartidas = object : ValueEventListener {
             override fun onDataChange(dataSnapshot: DataSnapshot) {
                 listPartidas?.clear()
-                Log.d("Tab2", "entrou")
+                Log.d("Partida", "entrou")
                 for (objSnapshot in dataSnapshot.children) {
-                    val e = objSnapshot.getValue(Tab2::class.java)
+                    val e = objSnapshot.getValue(Partida::class.java)
            //         Log.d("PLacar", ""+ e?.placar1)
                     //val f = objSnapshot.
                     Log.d("timestamp inicial", e?.tsinicial.toString())
@@ -80,7 +79,7 @@ class Tab2Partidas : Fragment(){
                         listPartidas?.add(e)
                     }
                 }
-                ultimoregistro = Tab2()
+                ultimoregistro = Partida()
                 ultimoregistro?.jogador1=""
                 ultimoregistro?.jogador2=""
                 ultimoregistro?.jogador3=""

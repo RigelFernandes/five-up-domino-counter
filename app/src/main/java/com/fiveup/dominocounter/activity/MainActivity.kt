@@ -1,63 +1,96 @@
 package com.fiveup.dominocounter.activity
 
-
+import android.content.Context
 import android.content.Intent
+import android.content.SharedPreferences
 import android.os.Bundle
+import android.support.design.widget.NavigationView
+import android.support.design.widget.Snackbar
 import android.support.design.widget.TabLayout
 import android.support.v4.app.Fragment
 import android.support.v4.app.FragmentManager
 import android.support.v4.app.FragmentPagerAdapter
+import android.support.v4.view.GravityCompat
+import android.support.v7.app.ActionBarDrawerToggle
 import android.support.v7.app.AppCompatActivity
 import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
+import android.widget.TextView
+import android.widget.Toast
+import android.widget.Toolbar
 import com.fiveup.dominocounter.R
 import com.fiveup.dominocounter.config.ConfiguracaoFirebase
 import com.fiveup.dominocounter.help.Base64Custom
 import com.fiveup.dominocounter.help.Preferencias
+import com.fiveup.dominocounter.model.Campeonato
 import com.fiveup.dominocounter.model.Usuario
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.database.DataSnapshot
+import com.google.firebase.database.DatabaseError
+import com.google.firebase.database.FirebaseDatabase
+import com.google.firebase.database.ValueEventListener
+import com.squareup.picasso.Picasso
 import kotlinx.android.synthetic.main.activity_main.*
+import kotlinx.android.synthetic.main.app_bar_main.*
+import kotlinx.android.synthetic.main.nav_header_main.view.*
 
+class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListener {
 
-class MainActivity : AppCompatActivity() {
     private var usuarioAutenticacao: FirebaseAuth? = null
     private var identificadorUsuarioLogado: String? = null
     private var usuario: Usuario? = null
-    //companion object {
-        val EXTRA_MESSAGE = "com.fiveup.dominocounter.MESSAGE"
-        val EXTRA_JOG1 = "com.fiveup.dominocounter.MESSAGE"
-        val EXTRA_JOG2 = "com.fiveup.dominocounter.MESSAGE"
-        val EXTRA_JOG3 = "com.fiveup.dominocounter.MESSAGE"
-        val EXTRA_JOG4 = "com.fiveup.dominocounter.MESSAGE"
-    //}
+    private var groupid = 0
+    private var itemid = 0
+    private var championshipSubmenu: Menu? = null
+    val PREFS_FILENAME = "com.fiveup.dominocounter.prefs"
+    var prefs: SharedPreferences? = null
 
+    val EXTRA_MESSAGE = "com.fiveup.dominocounter.MESSAGE"
+    private val TAG = "MainActivity"
     /*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               **
-     * The [android.support.v4.view.PagerAdapter] that will provide
-     * fragments for each of the sections. We use a
-     * {@link FragmentPagerAdapter} derivative, which will keep every
-     * loaded fragment in memory. If this becomes too memory intensive, it
-     * may be best to switch to a
-     * [android.support.v4.app.FragmentStatePagerAdapter].
-     */
-    private var mSectionsPagerAdapter: SectionsPagerAdapter? = null
+ * The [android.support.v4.view.PagerAdapter] that will provide
+ * fragments for each of the sections. We use a
+ * {@link FragmentPagerAdapter} derivative, which will keep every
+ * loaded fragment in memory. If this becomes too memory intensive, it
+ * may be best to switch to a
+ * [android.support.v4.app.FragmentStatePagerAdapter].
+ */
+    private var mSectionsPagerAdapter: MainActivity.SectionsPagerAdapter? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
+        prefs = this.getSharedPreferences(PREFS_FILENAME, Context.MODE_PRIVATE)
+
+        val tutorialStatus = prefs!!.getBoolean("tutorialStatus",false)
+
+        val nameChampionship = prefs!!.getString("nameChampionship","DEFAULT")
+
+        if (nameChampionship != "DEFAULT") {
+            val mActionBarToolbar = findViewById<android.support.v7.widget.Toolbar>(R.id.toolbar)
+            setSupportActionBar(mActionBarToolbar)
+            supportActionBar?.setTitle("Five-up - $nameChampionship")
+            //setTitle("Five-up - $nameChampionship")
+        }
+
+        if (tutorialStatus == false) {
+            val intent = Intent(this@MainActivity, TutorialFragment::class.java)
+            startActivity(intent)
+        }
+
         usuarioAutenticacao = ConfiguracaoFirebase.getFirebaseAutenticacao()
 
-        var user = usuarioAutenticacao!!.currentUser;
-        Log.d("teste", user?.displayName);
-        Log.d("teste", user?.email);
+        var user = usuarioAutenticacao!!.currentUser
+        Log.d("teste", user?.displayName)
+        Log.d("teste", user?.email)
 
         val preferencias = Preferencias(this@MainActivity)
         identificadorUsuarioLogado = Base64Custom.codificarBase64(user?.email)
         preferencias.salvarDados(identificadorUsuarioLogado);
 
         usuario = Usuario()
-
         usuario?.setId(identificadorUsuarioLogado)
         usuario?.setNome(user?.displayName)
         usuario?.setEmail(user?.email)
@@ -78,40 +111,105 @@ class MainActivity : AppCompatActivity() {
         container.addOnPageChangeListener(TabLayout.TabLayoutOnPageChangeListener(tabs))
         tabs.addOnTabSelectedListener(TabLayout.ViewPagerOnTabSelectedListener(container))
 
-        fab.setOnClickListener { view ->
-            /*val database = FirebaseDatabase.getInstance()
-            val myRef = database.getReference("partidas")
-            val key = database.getReference("jobs").push().key
-
-            data class Partida(
-                    val jogador1: Boolean,
-                    val jogador2: Boolean,
-                    val jogador3: Boolean,
-                    val jogador4: Boolean,
-                    val placar1: Int,
-                    val placar2: Int,
-                    val status: String = "Andamento",
-                    val tsinicial: Long = -1*System.currentTimeMillis(),
-                    val tsfinal: Long = 0)*/
-
-            //val partidas = HashMap<String, Partida>()
-            //partidas.put("$key", Partida(true, true,false,false,0,0))
-            //myRef.setValue(partidas)
-
-            //myRef.child("$key").setValue(Partida(true,true,false,false,0,0))
-
-            //Toast.makeText(this, "asdf", Toast.LENGTH_SHORT).show()
+        fab.setOnClickListener { _ ->
             val intent = Intent(this@MainActivity, ChamaPartida::class.java)
-            //val message = "$key"
-            //intent.putExtra(EXTRA_MESSAGE, message)
             startActivity(intent)
         }
 
+        val toggle = ActionBarDrawerToggle(
+                this, drawer_layout, toolbar, R.string.navigation_drawer_open, R.string.navigation_drawer_close)
+        drawer_layout.addDrawerListener(toggle)
+        toggle.syncState()
+
+        // set header items
+        nav_view.setNavigationItemSelectedListener(this)
+        val header = nav_view.getHeaderView(0)
+        val tvHeaderName = header.findViewById<TextView>(R.id.tv_header_name_main)
+        val tvHeaderEmail = header.findViewById<TextView>(R.id.tv_header_email_main)
+        val targetImageView = header.img_header_profile_image
+
+        targetImageView.setOnClickListener { _ ->
+            val intent = Intent(this@MainActivity, PreferenceActivity::class.java)
+            startActivity(intent)
+        }
+
+        Log.d(TAG,"nome: "+usuario?.nome+" email: "+usuario?.email+" url: "+usuario?.avatar)
+        tvHeaderName.text = usuario?.nome
+        tvHeaderEmail.text = usuario?.email
+
+        //set section 1 items
+        val navView = findViewById<NavigationView>(R.id.nav_view)
+        val m = navView.menu
+        m.add(0,0,0,"New Championship").setIcon(R.drawable.ic_add_championship2)
+        //m.add(0,1,0,"Invite Players").setIcon(R.drawable.ic_menu_send)
+
+        val championshipSubmenu = m.addSubMenu(1,0,0,"Championship Manager")
+        //championshipSubmenu.setGroupCheckable(0, true, true);
+
+        val ref = FirebaseDatabase.getInstance().getReference("/usuarios")
+        ref.child("/$identificadorUsuarioLogado").addListenerForSingleValueEvent(object: ValueEventListener {
+            override fun onDataChange(p0: DataSnapshot) {
+                val user = p0.getValue(Usuario::class.java)
+                Picasso.get().load(user?.avatar).into(targetImageView)
+                Log.d(TAG,"url: "+usuario?.avatar)
+            }
+
+            override fun onCancelled(p0: DatabaseError?) {
+            }
+        })
+
+        ref.child("/$identificadorUsuarioLogado").child("championship").addListenerForSingleValueEvent(object: ValueEventListener {
+            override fun onDataChange(p0: DataSnapshot) {
+                //val championship = p0.getValue(Usuario::class.java)
+                val champChildren = p0.children
+                //val teste = p0.key //get key of a given value
+                //val conte = p0.childrenCount //get number of children of a given query
+
+                champChildren.forEach {
+
+                    val reff = FirebaseDatabase.getInstance().getReference()
+                    reff.child("championship").child(it.key).child("config").addListenerForSingleValueEvent(object: ValueEventListener {
+                        override fun onDataChange(p0: DataSnapshot?) {
+                            val snap = p0?.getValue(Campeonato::class.java)
+                            // adicionar campeonatos
+                            championshipSubmenu.add(1,itemid,0,snap?.nome)
+
+                            val editor = prefs!!.edit()
+                            editor.putString(itemid.toString(), it.key)
+                            editor.apply()
+
+                            Log.d(TAG,"nome: "+snap?.nome+" gID: "+groupid+" iID: "+itemid)
+                            groupid = groupid + 1
+                            itemid = itemid + 1
+                        }
+                        override fun onCancelled(p0: DatabaseError?) {
+                        }
+                    })
+                    Log.d(TAG,"key: "+it.key)
+                }
+                Log.d(TAG,"url: "+usuario?.avatar)
+            }
+
+            override fun onCancelled(p0: DatabaseError?) {
+            }
+        })
+
+        Picasso.get().load(usuario?.avatar).into(targetImageView)
+
+    }
+
+
+    override fun onBackPressed() {
+        if (drawer_layout.isDrawerOpen(GravityCompat.START)) {
+            drawer_layout.closeDrawer(GravityCompat.START)
+        } else {
+            super.onBackPressed()
+        }
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         // Inflate the menu; this adds items to the action bar if it is present.
-        menuInflater.inflate(R.menu.menu_main, menu)
+        menuInflater.inflate(R.menu.main, menu)
         return true
     }
 
@@ -124,16 +222,22 @@ class MainActivity : AppCompatActivity() {
                 deslogarUsuario()
                 return true
             }
-            R.id.item_configuracoes -> {
-                return true
-            }
-            R.id.item_preferencias -> {
-                val intent = Intent(this@MainActivity, PreferenceActivity::class.java)
+            R.id.item_invite -> {
+                val intent = Intent(this@MainActivity, InviteActivity::class.java)
                 startActivity(intent)
                 return true
             }
-
-
+            /*R.id.item_configuracoes -> {
+                return true
+            }*/
+            R.id.item_help -> {
+                val editor = prefs!!.edit()
+                editor.putBoolean("tutorialStatus", false)
+                editor.apply()
+                val intent = Intent(this@MainActivity, TutorialFragment::class.java)
+                startActivity(intent)
+                return true
+            }
             else -> return super.onOptionsItemSelected(item)
         }
     }
@@ -144,6 +248,55 @@ class MainActivity : AppCompatActivity() {
         startActivity(intent)
         finish()
     }
+
+    override fun onNavigationItemSelected(item: MenuItem): Boolean {
+        // Handle navigation view item clicks here.
+        if (item.groupId == 0) {
+            if (item.itemId == 0) {
+                val intent = Intent(this@MainActivity, NewChampionshipActivity::class.java)
+                startActivity(intent)
+                Log.d(TAG,"gID: "+item.groupId+" itemID: "+item.itemId.toString()+" order: "+item.order.toString()+" primeiro if")
+            } else if (item.itemId == 1) {
+                //TODO opcao para convidar jogadores para o campeonato atual
+                Log.d(TAG,"gID: "+item.groupId+" itemID: "+item.itemId.toString()+" order: "+item.order.toString()+" primeiro if")
+            }
+        } else if (item.groupId == 1) {
+            // resgata key do campeonato do item pressionado
+            val keyChampionship = prefs!!.getString(item.itemId.toString(),"DEFAULT")
+            // salva a key do campeonato resgatado do item menu pressionado e salva em "keyChampionship"
+            val editor = prefs!!.edit()
+            editor.putString("keyChampionship", keyChampionship)
+            editor.apply()
+
+            val ref = FirebaseDatabase.getInstance().getReference("championship/$keyChampionship/config/nome")
+            ref.addListenerForSingleValueEvent(object : ValueEventListener {
+                override fun onDataChange(p0: DataSnapshot?) {
+                    val nameChampionship = p0!!.getValue(String::class.java)
+                    Toast.makeText(this@MainActivity,"Championship $nameChampionship selected!",Toast.LENGTH_LONG).show()
+                    editor.putString("nameChampionship", nameChampionship)
+                    editor.apply()
+                    /*Snackbar.make(nav_view, "Championship $nameChampionship selected!", Snackbar.LENGTH_LONG)
+                            .setAction("Action", null).show()*/
+                }
+
+                override fun onCancelled(p0: DatabaseError?) {
+
+                }
+            })
+
+            finish()
+
+            startActivity(intent)
+
+            Log.d(TAG,"key: "+keyChampionship+" gID: "+item.groupId+" itemID: "+item.itemId.toString()+" order: "+item.order.toString()+" segundo if")
+            //TODO salvar a key como shared preference para o usuario trocar de campeonato
+            Log.d(TAG,"key salva em prefs/keyChampioniship: "+prefs!!.getString("keyChampionship","DEFAULT"))
+        }
+
+        drawer_layout.closeDrawer(GravityCompat.START)
+        return true
+    }
+
 
     /**
      * A [FragmentPagerAdapter] that returns a fragment corresponding to

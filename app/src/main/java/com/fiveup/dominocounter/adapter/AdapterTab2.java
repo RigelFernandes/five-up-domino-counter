@@ -1,21 +1,15 @@
 package com.fiveup.dominocounter.adapter;
 
 import android.content.Context;
-import android.graphics.Color;
-import android.os.SystemClock;
-import android.support.v4.content.ContextCompat;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.Chronometer;
-import android.widget.ImageView;
 import android.widget.TextView;
 
 import com.fiveup.dominocounter.R;
-import com.fiveup.dominocounter.model.Tab2;
-import com.google.firebase.storage.StorageReference;
+import com.fiveup.dominocounter.model.Partida;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -26,11 +20,11 @@ import java.util.concurrent.TimeUnit;
  * Created by goett on 22/11/17.
  */
 
-public class AdapterTab2 extends ArrayAdapter<Tab2> {
-    private ArrayList<Tab2> contatos;
+public class AdapterTab2 extends ArrayAdapter<Partida> {
+    private ArrayList<Partida> contatos;
     private Context context;
 
-    public AdapterTab2(Context c, ArrayList<Tab2> objects) {
+    public AdapterTab2(Context c, ArrayList<Partida> objects) {
         super(c, 0, objects);
         this.contatos = objects;
         this.context = c;
@@ -48,7 +42,6 @@ public class AdapterTab2 extends ArrayAdapter<Tab2> {
             // Monta view a partir do xml
             view = inflater.inflate(R.layout.lista_tab2, parent, false);
 
-            // recupera elemento para exibição TODO recuperar e setar os 4 jogadores
             TextView placar1 = view.findViewById(R.id.tv_placar1);
             TextView placar2 = view.findViewById(R.id.tv_placar2);
             TextView jog1 = view.findViewById(R.id.tv_jog1);
@@ -62,7 +55,7 @@ public class AdapterTab2 extends ArrayAdapter<Tab2> {
             TextView tv_datetime = view.findViewById(R.id.tv_datetime);
             Chronometer simpleChronometer = view.findViewById(R.id.tv_chronos);
 
-            Tab2 tab2 = contatos.get( position );
+            Partida tab2 = contatos.get( position );
 
             // recupera tempo da partida
             Long yourmillisecondsFinal = tab2.getTsfinal() * - 1;

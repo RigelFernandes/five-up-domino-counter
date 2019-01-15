@@ -45,7 +45,7 @@ public class AdapterRanking extends ArrayAdapter<Ranking> {
             ImageView imageView = (ImageView) view.findViewById(R.id.imageOuro);
             ImageView imageView2 = (ImageView) view.findViewById(R.id.imagePrata) ;
             ImageView imageView3 = (ImageView) view.findViewById(R.id.imageBronze) ;
-            TextView nome = (TextView) view.findViewById(R.id.tv_nome);
+            TextView nome = (TextView) view.findViewById(R.id.tv_nome_player);
             TextView pontos = (TextView) view.findViewById(R.id.tv_trophy);
             TextView capote = (TextView) view.findViewById(R.id.tv_bronze);
             TextView capotecontra = (TextView) view.findViewById(R.id.tv_capotecontra);
@@ -85,7 +85,6 @@ public class AdapterRanking extends ArrayAdapter<Ranking> {
             //jogos.setText(""+String.format("Accu: %.2f%%", apro)+" ("+a+"/"+d+")");
             saldo.setText("Saldo: "+ranking.getSaldo());
             jogos.setText(""+String.format("Accu: %.2f%%", ranking.getAccu() * 100)+" ("+a+"/"+d+")");
-            //TODO manipular dados obtidos (partidas ganhas / total de partidas)... pode ser aqui ou em Tab3Ranking
 
             //(Integer.parseInt(editText1.getText().toString()) + Integer.parseInt(editText2.getText().toString())
 

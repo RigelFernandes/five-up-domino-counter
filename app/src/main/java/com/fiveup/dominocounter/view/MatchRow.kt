@@ -4,7 +4,7 @@ import android.os.SystemClock
 import android.util.Log
 import com.fiveup.dominocounter.R
 import com.fiveup.dominocounter.help.Base64Custom
-import com.fiveup.dominocounter.model.Tab2
+import com.fiveup.dominocounter.model.Partida
 import com.fiveup.dominocounter.model.Usuario
 import com.google.firebase.database.DataSnapshot
 import com.google.firebase.database.DatabaseError
@@ -23,7 +23,7 @@ import java.util.concurrent.TimeUnit
  */
 
 
-class MatchItemRow(var match: Tab2): Item<ViewHolder>() {
+class MatchItemRow(var match: Partida): Item<ViewHolder>() {
     override fun bind(viewHolder: ViewHolder, position: Int) {
         viewHolder.itemView.tv_placar1.text = match.placar1.toString()
         viewHolder.itemView.tv_placar2.text = match.placar2.toString()
@@ -33,12 +33,12 @@ class MatchItemRow(var match: Tab2): Item<ViewHolder>() {
 
         //cronometro
         val yourmillisecondsFinal = match.tsfinal!! * -1
-        val tsfinal = Date(yourmillisecondsFinal!!)
+        val tsfinal = Date(yourmillisecondsFinal)
         val yourmillisecondsInicial = match.tsinicial!! * -1
         val tsinicial = Date(yourmillisecondsInicial)
 
         val diffInMillisec = tsfinal.getTime() - tsinicial.getTime()
-        var diffInSec: Long? = TimeUnit.MILLISECONDS.toSeconds(diffInMillisec!!)
+        var diffInSec: Long? = TimeUnit.MILLISECONDS.toSeconds(diffInMillisec)
         //Log.d("Segundos", diffInSec.toString());
         val seconds = diffInSec!! % 60
         //Log.d("Segundos2", seconds.toString());
@@ -49,7 +49,7 @@ class MatchItemRow(var match: Tab2): Item<ViewHolder>() {
         val hours = diffInSec % 24
         val sHour: String
         val sMinute: String
-        var sSecond = ""
+        var sSecond: String
 
         if (hours < 10)
             sHour = "0$hours"
@@ -105,7 +105,6 @@ class MatchItemRow(var match: Tab2): Item<ViewHolder>() {
                     viewHolder.itemView.imageViewjog1.setBackgroundResource(R.drawable.ic_avatar)
                 }
 
-                //TODO imagens estao sendo mostradas em usuarios diferentes...
             }
 
             override fun onCancelled(p0: DatabaseError?) {
@@ -132,8 +131,6 @@ class MatchItemRow(var match: Tab2): Item<ViewHolder>() {
                     viewHolder.itemView.imageViewjog2.setBackgroundResource(R.drawable.ic_avatar)
                 }
 
-                //TODO imagens estao sendo mostradas em usuarios diferentes...
-                //TODO trava quando nova partida é inserida
             }
 
             override fun onCancelled(p0: DatabaseError?) {
@@ -160,8 +157,6 @@ class MatchItemRow(var match: Tab2): Item<ViewHolder>() {
                     viewHolder.itemView.imageViewjog3.setBackgroundResource(R.drawable.ic_avatar)
                 }
 
-                //TODO imagens estao sendo mostradas em usuarios diferentes...
-                //TODO trava quando nova partida é inserida
             }
 
             override fun onCancelled(p0: DatabaseError?) {
@@ -181,15 +176,12 @@ class MatchItemRow(var match: Tab2): Item<ViewHolder>() {
                 viewHolder.itemView.tv_jog4.text = user?.nome
 
                 val targetImageView = viewHolder.itemView.imageViewjog4
-
                 Picasso.get().load(user?.avatar).into(targetImageView)
 
                 if(user?.avatar == null) {
                     viewHolder.itemView.imageViewjog4.setBackgroundResource(R.drawable.ic_avatar)
                 }
 
-                //TODO imagens estao sendo mostradas em usuarios diferentes...
-                //TODO trava quando nova partida é inserida
             }
 
             override fun onCancelled(p0: DatabaseError?) {
