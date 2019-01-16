@@ -11,13 +11,13 @@ import android.view.ViewGroup
 import android.widget.BaseAdapter
 import android.widget.TextView
 import com.fiveup.dominocounter.R
-import com.fiveup.dominocounter.model.Tab2
+import com.fiveup.dominocounter.model.Partida
 
 
 /**
  * Created by bett on 8/21/17.
  */
-class AdapterTab2Kt(private var activity: Activity, private var items: ArrayList<Tab2>): BaseAdapter() {
+class AdapterTab2Kt(private var activity: Activity, private var items: ArrayList<Partida>): BaseAdapter() {
 //    var items = ArrayList<UserDto>()
 //    var activity: Activity? = null
 
@@ -40,7 +40,7 @@ class AdapterTab2Kt(private var activity: Activity, private var items: ArrayList
         val view: View?
         val viewHolder: ViewHolder
         if (convertView == null) {
-            val inflater = activity?.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+            val inflater = activity.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             view = inflater.inflate(R.layout.lista_tab2, null)
             viewHolder = ViewHolder(view)
             view?.tag = viewHolder
@@ -56,7 +56,7 @@ class AdapterTab2Kt(private var activity: Activity, private var items: ArrayList
         return view as View
     }
 
-    override fun getItem(i: Int): Tab2 {
+    override fun getItem(i: Int): Partida {
         return items[i]
     }
 

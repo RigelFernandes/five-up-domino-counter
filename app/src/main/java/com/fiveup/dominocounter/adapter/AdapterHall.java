@@ -45,7 +45,7 @@ public class AdapterHall extends ArrayAdapter<Hall> {
             ImageView imageView = view.findViewById(R.id.imageOuro);
             ImageView imageView2 = view.findViewById(R.id.imagePrata) ;
             ImageView imageView3 = view.findViewById(R.id.imageBronze) ;
-            TextView nome = view.findViewById(R.id.tv_nome);
+            TextView nome = view.findViewById(R.id.tv_nome_player);
             //TextView trophy = view.findViewById(R.id.tv_trophy);
             TextView golden = view.findViewById(R.id.tv_golden);
             TextView silver = view.findViewById(R.id.tv_silver);

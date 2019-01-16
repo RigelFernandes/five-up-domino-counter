@@ -4,7 +4,7 @@ package com.fiveup.dominocounter.model;
  * Created by goett on 22/11/17.
  */
 
-public class Tab2 {
+public class Partida {
 
 
 
@@ -36,7 +36,7 @@ public class Tab2 {
     private Integer jog4bronze;
 
 
-    public Tab2() {
+    public Partida() {
 
     }
 
