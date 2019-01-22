@@ -6,6 +6,8 @@ package com.fiveup.dominocounter.model;
 
 public class Campeonato {
     private String nome;
+    private String owner;
+    private Long inicio;
 
     public String getNome() {
         return nome;
@@ -13,5 +15,21 @@ public class Campeonato {
 
     public void setNome(String nome) {
         this.nome = nome;
+    }
+
+    public String getOwner() {
+        return owner;
+    }
+
+    public void setOwner(String owner) {
+        this.owner = owner;
+    }
+
+    public Long getInicio() {
+        return inicio;
+    }
+
+    public void setInicio(Long inicio) {
+        this.inicio = inicio;
     }
 }
