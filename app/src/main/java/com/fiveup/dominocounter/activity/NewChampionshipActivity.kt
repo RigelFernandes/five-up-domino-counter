@@ -53,7 +53,8 @@ class NewChampionshipActivity : AppCompatActivity() {
 
                 data class Championship(
                         val nome: String,
-                        val inicio: Long
+                        val inicio: Long,
+                        val owner: String
                 )
 
                 // usuario
@@ -64,21 +65,21 @@ class NewChampionshipActivity : AppCompatActivity() {
 
                 val reff = FirebaseDatabase.getInstance().getReference("usuarios")
 
-                ref.child("$keyChampionship").child("config").setValue(Championship(ed_text.toString(),inicio))
+                ref.child("$keyChampionship").child("config").setValue(Championship(ed_text.toString(),inicio,uid))
                         .addOnSuccessListener {
                             ref.child("$keyChampionship").child("usuarios").child(uid).setValue(Usuario(name!!,email!!))
                                     .addOnSuccessListener {
                                         reff.child(uid).child("championship").child("$keyChampionship").setValue(true)
                                                 .addOnSuccessListener {
+                                                    //  sharedPreferences
+                                                    val editor = prefs!!.edit()
+                                                    editor.putString("keyChampionship", keyChampionship)
+                                                    editor.putString("nameChampionship", "${ed_text}")
+                                                    editor.apply()
                                                     Toast.makeText(this,"Championship '$ed_text' created :D",Toast.LENGTH_LONG).show()
                                                 }
                                     }
                         }
-
-                //  sharedPreferences
-                val editor = prefs!!.edit()
-                editor.putString("keyChampionship", keyChampionship)
-                editor.apply()
 
                 // associate this championship to the user entry as admmin
 
