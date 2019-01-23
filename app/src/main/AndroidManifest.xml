@@ -38,7 +38,9 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity android:name=".activity.TutorialFragment"></activity>
+        <activity android:name=".activity.TutorialFragment" />
+        <activity android:name=".activity.ViewChampionshipActivity" />
+        <activity android:name=".activity.EditChampionshipActivity"></activity>
     </application>
 
 </manifest>

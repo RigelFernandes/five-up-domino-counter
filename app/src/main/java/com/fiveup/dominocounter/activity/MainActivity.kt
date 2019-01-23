@@ -5,7 +5,6 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.os.Bundle
 import android.support.design.widget.NavigationView
-import android.support.design.widget.Snackbar
 import android.support.design.widget.TabLayout
 import android.support.v4.app.Fragment
 import android.support.v4.app.FragmentManager
@@ -16,9 +15,9 @@ import android.support.v7.app.AppCompatActivity
 import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
+import android.view.View
 import android.widget.TextView
 import android.widget.Toast
-import android.widget.Toolbar
 import com.fiveup.dominocounter.R
 import com.fiveup.dominocounter.config.ConfiguracaoFirebase
 import com.fiveup.dominocounter.help.Base64Custom
@@ -38,7 +37,8 @@ import kotlinx.android.synthetic.main.nav_header_main.view.*
 class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListener {
 
     private var usuarioAutenticacao: FirebaseAuth? = null
-    private var identificadorUsuarioLogado: String? = null
+    private var uid: String? = null
+    private var owner: String? = null
     private var usuario: Usuario? = null
     private var groupid = 0
     private var itemid = 0
@@ -87,11 +87,11 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         Log.d("teste", user?.email)
 
         val preferencias = Preferencias(this@MainActivity)
-        identificadorUsuarioLogado = Base64Custom.codificarBase64(user?.email)
-        preferencias.salvarDados(identificadorUsuarioLogado);
+        uid = Base64Custom.codificarBase64(user?.email)
+        preferencias.salvarDados(uid);
 
         usuario = Usuario()
-        usuario?.setId(identificadorUsuarioLogado)
+        usuario?.setId(uid)
         usuario?.setNome(user?.displayName)
         usuario?.setEmail(user?.email)
         usuario?.salvar()
@@ -143,11 +143,11 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         m.add(0,0,0,"New Championship").setIcon(R.drawable.ic_add_championship2)
         //m.add(0,1,0,"Invite Players").setIcon(R.drawable.ic_menu_send)
 
-        val championshipSubmenu = m.addSubMenu(1,0,0,"Championship Manager")
+        val championshipSubmenu = m.addSubMenu(1,0,0,"Choose the championship")
         //championshipSubmenu.setGroupCheckable(0, true, true);
 
         val ref = FirebaseDatabase.getInstance().getReference("/usuarios")
-        ref.child("/$identificadorUsuarioLogado").addListenerForSingleValueEvent(object: ValueEventListener {
+        ref.child("/$uid").addListenerForSingleValueEvent(object: ValueEventListener {
             override fun onDataChange(p0: DataSnapshot) {
                 val user = p0.getValue(Usuario::class.java)
                 Picasso.get().load(user?.avatar).into(targetImageView)
@@ -158,7 +158,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             }
         })
 
-        ref.child("/$identificadorUsuarioLogado").child("championship").addListenerForSingleValueEvent(object: ValueEventListener {
+        ref.child("/$uid").child("championship").addListenerForSingleValueEvent(object: ValueEventListener {
             override fun onDataChange(p0: DataSnapshot) {
                 //val championship = p0.getValue(Usuario::class.java)
                 val champChildren = p0.children
@@ -227,9 +227,32 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                 startActivity(intent)
                 return true
             }
-            /*R.id.item_configuracoes -> {
+            R.id.item_configuracoes -> {
+                val keyChampionship = prefs!!.getString("keyChampionship","DEFAULT")
+                val ref = FirebaseDatabase.getInstance().getReference("championship/$keyChampionship/config")
+                ref.addListenerForSingleValueEvent(object : ValueEventListener {
+                    override fun onDataChange(p0: DataSnapshot?) {
+                        val snapsho = p0!!.getValue(Campeonato::class.java)
+                        val nome = snapsho?.nome
+                        val owner = snapsho?.owner
+                        //Toast.makeText(this@MainActivity,"$owner",Toast.LENGTH_LONG).show()
+
+                        if (uid == owner) {
+                            val intent = Intent(this@MainActivity, EditChampionshipActivity::class.java)
+                            startActivity(intent)
+                            Log.d(TAG,"uid $uid owner $owner")
+                        } else {
+                            val intent = Intent(this@MainActivity, ViewChampionshipActivity::class.java)
+                            startActivity(intent)
+                            Log.d(TAG,"commom user $uid owner $owner")
+                        }
+                    }
+                    override fun onCancelled(p0: DatabaseError?) {
+
+                    }
+                })
                 return true
-            }*/
+            }
             R.id.item_help -> {
                 val editor = prefs!!.edit()
                 editor.putBoolean("tutorialStatus", false)
@@ -268,13 +291,15 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             editor.putString("keyChampionship", keyChampionship)
             editor.apply()
 
-            val ref = FirebaseDatabase.getInstance().getReference("championship/$keyChampionship/config/nome")
+            val ref = FirebaseDatabase.getInstance().getReference("championship/$keyChampionship/config")
             ref.addListenerForSingleValueEvent(object : ValueEventListener {
                 override fun onDataChange(p0: DataSnapshot?) {
-                    val nameChampionship = p0!!.getValue(String::class.java)
+                    val nameChampionship = p0!!.child("nome").getValue(String::class.java)
+                    val owner = p0.child("owner").getValue(String::class.java)
                     Toast.makeText(this@MainActivity,"Championship $nameChampionship selected!",Toast.LENGTH_LONG).show()
                     editor.putString("nameChampionship", nameChampionship)
-                    editor.apply()
+                    editor.putString("owner", owner)
+                    editor.commit()
                     /*Snackbar.make(nav_view, "Championship $nameChampionship selected!", Snackbar.LENGTH_LONG)
                             .setAction("Action", null).show()*/
                 }
@@ -286,6 +311,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
             finish()
 
+            val intent = Intent(this@MainActivity, MainActivity::class.java)
             startActivity(intent)
 
             Log.d(TAG,"key: "+keyChampionship+" gID: "+item.groupId+" itemID: "+item.itemId.toString()+" order: "+item.order.toString()+" segundo if")
