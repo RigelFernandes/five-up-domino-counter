@@ -289,7 +289,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             // salva a key do campeonato resgatado do item menu pressionado e salva em "keyChampionship"
             val editor = prefs!!.edit()
             editor.putString("keyChampionship", keyChampionship)
-            editor.apply()
+            editor.commit()
 
             val ref = FirebaseDatabase.getInstance().getReference("championship/$keyChampionship/config")
             ref.addListenerForSingleValueEvent(object : ValueEventListener {
@@ -302,6 +302,11 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                     editor.commit()
                     /*Snackbar.make(nav_view, "Championship $nameChampionship selected!", Snackbar.LENGTH_LONG)
                             .setAction("Action", null).show()*/
+
+                    finish()
+
+                    val intent = Intent(this@MainActivity, MainActivity::class.java)
+                    startActivity(intent)
                 }
 
                 override fun onCancelled(p0: DatabaseError?) {
@@ -309,10 +314,6 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                 }
             })
 
-            finish()
-
-            val intent = Intent(this@MainActivity, MainActivity::class.java)
-            startActivity(intent)
 
             Log.d(TAG,"key: "+keyChampionship+" gID: "+item.groupId+" itemID: "+item.itemId.toString()+" order: "+item.order.toString()+" segundo if")
             //TODO salvar a key como shared preference para o usuario trocar de campeonato
