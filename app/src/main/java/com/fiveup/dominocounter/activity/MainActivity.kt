@@ -124,7 +124,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         fab.setOnClickListener { _ ->
             val keyChampionship = prefs!!.getString("keyChampionship","DEFAULT")
             if (keyChampionship == "DEFAULT") {
-                Snackbar.make(fab,"Choose a championship or create one to invite players", Snackbar.LENGTH_LONG)
+                Snackbar.make(fab,"Choose a championship or create one to start a match", Snackbar.LENGTH_LONG)
                         .setAction("Action",null).show()
             } else {
                 val intent = Intent(this@MainActivity, ChamaPartida::class.java)
