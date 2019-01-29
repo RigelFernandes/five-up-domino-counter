@@ -5,6 +5,7 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.os.Bundle
 import android.support.design.widget.NavigationView
+import android.support.design.widget.Snackbar
 import android.support.design.widget.TabLayout
 import android.support.v4.app.Fragment
 import android.support.v4.app.FragmentManager
@@ -92,8 +93,8 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         usuarioAutenticacao = ConfiguracaoFirebase.getFirebaseAutenticacao()
 
         var user = usuarioAutenticacao!!.currentUser
-        Log.d("teste", user?.displayName)
-        Log.d("teste", user?.email)
+        Log.d(TAG, user?.displayName)
+        Log.d(TAG, user?.email)
 
         val preferencias = Preferencias(this@MainActivity)
         uid = Base64Custom.codificarBase64(user?.email)
@@ -105,9 +106,9 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         usuario?.setEmail(user?.email)
         usuario?.salvar()
 
-        Log.d("usuariomain", usuario?.id)
-        Log.d("usuariomain", usuario?.email)
-        Log.d("usuariomain", usuario?.nome)
+        Log.d(TAG, usuario?.id)
+        Log.d(TAG, usuario?.email)
+        Log.d(TAG, usuario?.nome)
 
         setSupportActionBar(toolbar)
         // Create the adapter that will return a fragment for each of the three
@@ -121,8 +122,14 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         tabs.addOnTabSelectedListener(TabLayout.ViewPagerOnTabSelectedListener(container))
 
         fab.setOnClickListener { _ ->
-            val intent = Intent(this@MainActivity, ChamaPartida::class.java)
-            startActivity(intent)
+            val keyChampionship = prefs!!.getString("keyChampionship","DEFAULT")
+            if (keyChampionship == "DEFAULT") {
+                Snackbar.make(fab,"Choose a championship or create one to invite players", Snackbar.LENGTH_LONG)
+                        .setAction("Action",null).show()
+            } else {
+                val intent = Intent(this@MainActivity, ChamaPartida::class.java)
+                startActivity(intent)
+            }
         }
 
         val toggle = ActionBarDrawerToggle(
@@ -231,34 +238,46 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                 return true
             }
             R.id.item_invite -> {
-                val intent = Intent(this@MainActivity, InviteActivity::class.java)
-                startActivity(intent)
+                val keyChampionship = prefs!!.getString("keyChampionship","DEFAULT")
+                if (keyChampionship == "DEFAULT") {
+                    Snackbar.make(fab,"Choose a championship or create one to invite players", Snackbar.LENGTH_LONG)
+                            .setAction("Action",null).show()
+                } else {
+                    val intent = Intent(this@MainActivity, InviteActivity::class.java)
+                    startActivity(intent)
+                }
                 return true
             }
             R.id.item_configuracoes -> {
                 val keyChampionship = prefs!!.getString("keyChampionship","DEFAULT")
-                val ref = FirebaseDatabase.getInstance().getReference("championship/$keyChampionship/config")
-                ref.addListenerForSingleValueEvent(object : ValueEventListener {
-                    override fun onDataChange(p0: DataSnapshot?) {
-                        val snapsho = p0!!.getValue(Campeonato::class.java)
-                        val nome = snapsho?.nome
-                        val owner = snapsho?.owner
-                        //Toast.makeText(this@MainActivity,"$owner",Toast.LENGTH_LONG).show()
+                if (keyChampionship == "DEFAULT") {
+                    Snackbar.make(fab,"Choose a championship or create one to view championship settings", Snackbar.LENGTH_LONG)
+                            .setAction("Action",null).show()
+                } else {
+                    val ref = FirebaseDatabase.getInstance().getReference("championship/$keyChampionship/config")
+                    ref.addListenerForSingleValueEvent(object : ValueEventListener {
+                        override fun onDataChange(p0: DataSnapshot?) {
+                            val snapsho = p0!!.getValue(Campeonato::class.java)
+                            val nome = snapsho?.nome
+                            val owner = snapsho?.owner
+                            //Toast.makeText(this@MainActivity,"$owner",Toast.LENGTH_LONG).show()
 
-                        if (uid == owner) {
-                            val intent = Intent(this@MainActivity, EditChampionshipActivity::class.java)
-                            startActivity(intent)
-                            Log.d(TAG,"uid $uid owner $owner")
-                        } else {
-                            val intent = Intent(this@MainActivity, ViewChampionshipActivity::class.java)
-                            startActivity(intent)
-                            Log.d(TAG,"commom user $uid owner $owner")
+                            if (uid == owner) {
+                                val intent = Intent(this@MainActivity, EditChampionshipActivity::class.java)
+                                startActivity(intent)
+                                Log.d(TAG, "uid $uid owner $owner")
+                            } else {
+                                val intent = Intent(this@MainActivity, ViewChampionshipActivity::class.java)
+                                startActivity(intent)
+                                Log.d(TAG, "commom user $uid owner $owner")
+                            }
                         }
-                    }
-                    override fun onCancelled(p0: DatabaseError?) {
 
-                    }
-                })
+                        override fun onCancelled(p0: DatabaseError?) {
+
+                        }
+                    })
+                }
                 return true
             }
             R.id.item_help -> {

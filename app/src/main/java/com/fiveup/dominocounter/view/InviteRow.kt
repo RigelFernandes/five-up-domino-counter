@@ -105,8 +105,6 @@ class InviteRow(val ctx: Context,val user:Usuario): Item<ViewHolder>() {
                         viewHolder.itemView.img_add_player.setImageResource(android.R.color.transparent)
                         viewHolder.itemView.img_add_player.setBackgroundResource(R.drawable.ic_check_green_24dp)
                     }
-
-
             //TODO insert the championship key in user node and add this user to the usuarios node of the new championship
 
             Log.d(TAG,"add_player icon works")
