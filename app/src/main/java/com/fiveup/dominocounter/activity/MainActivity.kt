@@ -32,7 +32,9 @@ import com.google.firebase.database.ValueEventListener
 import com.squareup.picasso.Picasso
 import kotlinx.android.synthetic.main.activity_main.*
 import kotlinx.android.synthetic.main.app_bar_main.*
+import kotlinx.android.synthetic.main.nav_header_main.*
 import kotlinx.android.synthetic.main.nav_header_main.view.*
+import me.toptas.fancyshowcase.FancyShowCaseView
 
 class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListener {
 
@@ -73,6 +75,13 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             setSupportActionBar(mActionBarToolbar)
             supportActionBar?.setTitle("Five-up - $nameChampionship")
             //setTitle("Five-up - $nameChampionship")
+        } else {
+            /*FancyShowCaseView.Builder(this)
+                    .focusOn(fab)
+                    .title("Title :D")
+                    .build()
+                    .show()*/
+            //TODO inserir ShowcaseView para facilitar entendimento do codigo
         }
 
         if (tutorialStatus == false) {
@@ -197,7 +206,6 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         Picasso.get().load(usuario?.avatar).into(targetImageView)
 
     }
-
 
     override fun onBackPressed() {
         if (drawer_layout.isDrawerOpen(GravityCompat.START)) {

@@ -77,7 +77,7 @@ class NewChampionshipActivity : AppCompatActivity() {
                                                     editor.putString("nameChampionship", "${ed_text}")
                                                     editor.commit()
                                                     Toast.makeText(this,"Championship '$ed_text' created :D",Toast.LENGTH_LONG).show()
-                                                    val intent = Intent(this@NewChampionshipActivity, MainActivity::class.java)
+                                                    val intent = Intent(this@NewChampionshipActivity, InviteActivity::class.java)
                                                     startActivity(intent)
                                                 }
                                     }

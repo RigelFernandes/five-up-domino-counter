@@ -50,6 +50,7 @@ class InviteActivity : AppCompatActivity() {
         val searchView = searchItem?.actionView as SearchView
         Log.d(TAG,"PrepareOptionMenu view: "+searchView)
         searchView.setQueryHint("Search using email")
+        searchView.setIconifiedByDefault(false)
         searchPlayers(searchView)
         return super.onCreateOptionsMenu(menu)
     }
