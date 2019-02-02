@@ -17,6 +17,7 @@ import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
+import android.widget.Button
 import android.widget.TextView
 import android.widget.Toast
 import com.fiveup.dominocounter.R
@@ -25,6 +26,11 @@ import com.fiveup.dominocounter.help.Base64Custom
 import com.fiveup.dominocounter.help.Preferencias
 import com.fiveup.dominocounter.model.Campeonato
 import com.fiveup.dominocounter.model.Usuario
+import com.github.amlcurran.showcaseview.ShowcaseView
+import com.github.amlcurran.showcaseview.targets.ActionViewTarget
+import com.github.amlcurran.showcaseview.targets.PointTarget
+import com.github.amlcurran.showcaseview.targets.ViewTarget
+import com.github.florent37.tutoshowcase.TutoShowcase
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.DataSnapshot
 import com.google.firebase.database.DatabaseError
@@ -82,6 +88,43 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                     .title("Title :D")
                     .build()
                     .show()*/
+
+            /*TutoShowcase.from(this)
+                    //.setContentView(R.layout.tutorial_choose_create_championship)
+                    .on(fab)
+                    .addCircle()
+                    .withBorder()
+                    .onClick(View.OnClickListener {
+                        Log.d(TAG,"entrou showcaseview")
+                    })
+                    .show()*/
+
+            /*TutoShowcase.from(this)
+                    .on(nav_view)
+                    //.displaySwipableLeft()
+                    .addCircle()
+                    .withBorder()
+                    .show()*/
+
+            val closeButton = Button(this)
+            closeButton.setBackgroundColor(200)
+            closeButton.setEnabled(false)
+
+            ShowcaseView.Builder(this)
+                    //.setTarget (ActionViewTarget(this, ActionViewTarget.Type.HOME))
+                    //.setTarget(ActionViewTarget(this, ActionViewTarget.Type.SPINNER))
+                    //.setTarget(ViewTarget(fab)) //esse funciona no fab
+                    //.setTarget(ViewTarget(R.id.fab, this)) //esse tb funciona no fab
+                    .setTarget(PointTarget(0,0  ))
+                    //.setTarget(ViewTarget(R.id.action_bar, this))
+                    .setContentTitle("No championship selected")
+                    .setContentText("Click in is button to open the menu where you " +
+                            "can select the championship you want or you can create" +
+                            "a brand new championship and invite your friends! :D")
+                    .hideOnTouchOutside()
+                    //.replaceEndButton(closeButton)
+                    .build()
+
             //TODO inserir ShowcaseView para facilitar entendimento do codigo
         }
 
@@ -98,7 +141,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
         val preferencias = Preferencias(this@MainActivity)
         uid = Base64Custom.codificarBase64(user?.email)
-        preferencias.salvarDados(uid);
+        preferencias.salvarDados(uid)
 
         usuario = Usuario()
         usuario?.setId(uid)
@@ -343,7 +386,6 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
 
             Log.d(TAG,"key: "+keyChampionship+" gID: "+item.groupId+" itemID: "+item.itemId.toString()+" order: "+item.order.toString()+" segundo if")
-            //TODO salvar a key como shared preference para o usuario trocar de campeonato
             Log.d(TAG,"key salva em prefs/keyChampioniship: "+prefs!!.getString("keyChampionship","DEFAULT"))
         }
 
