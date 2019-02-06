@@ -3,6 +3,7 @@ package com.fiveup.dominocounter.activity
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
+import android.media.midi.MidiManager
 import android.os.Bundle
 import android.support.design.widget.NavigationView
 import android.support.design.widget.Snackbar
@@ -11,16 +12,20 @@ import android.support.v4.app.Fragment
 import android.support.v4.app.FragmentManager
 import android.support.v4.app.FragmentPagerAdapter
 import android.support.v4.view.GravityCompat
+import android.support.v4.widget.DrawerLayout
 import android.support.v7.app.ActionBarDrawerToggle
 import android.support.v7.app.AppCompatActivity
+import android.support.v7.graphics.drawable.DrawerArrowDrawable
 import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
 import android.widget.Button
+import android.widget.SlidingDrawer
 import android.widget.TextView
 import android.widget.Toast
 import com.fiveup.dominocounter.R
+import com.fiveup.dominocounter.R.string.navigation_drawer_open
 import com.fiveup.dominocounter.config.ConfiguracaoFirebase
 import com.fiveup.dominocounter.help.Base64Custom
 import com.fiveup.dominocounter.help.Preferencias
@@ -54,6 +59,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     private var championshipSubmenu: Menu? = null
     val PREFS_FILENAME = "com.fiveup.dominocounter.prefs"
     var prefs: SharedPreferences? = null
+    var showcase: ShowcaseView.Builder? = null
 
     val EXTRA_MESSAGE = "com.fiveup.dominocounter.MESSAGE"
     private val TAG = "MainActivity"
@@ -110,7 +116,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             closeButton.setBackgroundColor(200)
             closeButton.setEnabled(false)
 
-            ShowcaseView.Builder(this)
+            showcase = ShowcaseView.Builder(this)
                     //.setTarget (ActionViewTarget(this, ActionViewTarget.Type.HOME))
                     //.setTarget(ActionViewTarget(this, ActionViewTarget.Type.SPINNER))
                     //.setTarget(ViewTarget(fab)) //esse funciona no fab
@@ -119,11 +125,17 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                     //.setTarget(ViewTarget(R.id.action_bar, this))
                     .setContentTitle("No championship selected")
                     .setContentText("Click in is button to open the menu where you " +
-                            "can select the championship you want or you can create" +
+                            "can select the championship you want or you can create " +
                             "a brand new championship and invite your friends! :D")
+                    .blockAllTouches()
                     .hideOnTouchOutside()
+                    /*.setOnClickListener {
+                        val intent = Intent(this@MainActivity, ChamaPartida::class.java)
+                        startActivity(intent)
+                    }*/
                     //.replaceEndButton(closeButton)
-                    .build()
+
+            showcase?.build()
 
             //TODO inserir ShowcaseView para facilitar entendimento do codigo
         }
@@ -176,9 +188,44 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         }
 
         val toggle = ActionBarDrawerToggle(
-                this, drawer_layout, toolbar, R.string.navigation_drawer_open, R.string.navigation_drawer_close)
+                this,
+                drawer_layout,
+                toolbar, navigation_drawer_open,
+                R.string.navigation_drawer_close)
         drawer_layout.addDrawerListener(toggle)
         toggle.syncState()
+        drawer_layout.addDrawerListener(object : DrawerLayout.DrawerListener {
+
+            override fun onDrawerOpened(drawerView: View) {
+                Log.d(TAG,"Drawer is open! We can")
+                /*showcase?.setContentTitle("Click here to create a new championship!")
+                showcase?.setContentText("You are doing well :D")
+                showcase?.setTarget(PointTarget(200,600))*/
+
+                if (nameChampionship == "DEFAULT") {
+                    val showcase2 = ShowcaseView.Builder(this@MainActivity)
+                            .setTarget(PointTarget(0,0  ))
+                            .setContentTitle("Create a new championship or choose one")
+                            .setContentText("If you want to be part of an existing " +
+                                    "championship ask a friend to invite you!")
+                            .setTarget(PointTarget(200,700))
+                            .hideOnTouchOutside()
+                            .blockAllTouches()
+                    showcase2.build()
+                }
+
+
+            }
+            override fun onDrawerClosed(drawerView: View) {
+
+            }
+            override fun onDrawerSlide(drawerView: View, slideOffset: Float) {
+
+            }
+            override fun onDrawerStateChanged(newState: Int) {
+
+            }
+        })
 
         // set header items
         nav_view.setNavigationItemSelectedListener(this)
@@ -268,6 +315,7 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         // Inflate the menu; this adds items to the action bar if it is present.
         menuInflater.inflate(R.menu.main, menu)
+        Log.d(TAG,"Drawer opened!")
         return true
     }
 
