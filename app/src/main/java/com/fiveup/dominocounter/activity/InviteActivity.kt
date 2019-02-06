@@ -1,10 +1,13 @@
 package com.fiveup.dominocounter.activity
 
+import android.content.Intent
 import android.content.SharedPreferences
 import android.net.sip.SipSession
 import android.support.v7.app.AppCompatActivity
 import android.os.Bundle
 import android.provider.ContactsContract
+import android.support.annotation.IntegerRes
+import android.support.design.widget.Snackbar
 import android.support.v7.widget.LinearLayoutManager
 import android.util.Log
 import android.view.Menu
@@ -39,6 +42,33 @@ class InviteActivity : AppCompatActivity() {
 
         recyclerview_invite.layoutManager = LinearLayoutManager(this)
 
+        fab.setOnClickListener { _ ->
+
+            val keyChampionship = prefs!!.getString("keyChampionship","DEFAULT")
+
+            val ref = FirebaseDatabase.getInstance().getReference("championship/$keyChampionship/usuarios")
+
+            ref.addListenerForSingleValueEvent(object : ValueEventListener {
+                override fun onDataChange(p0: DataSnapshot?) {
+                    val participantes = p0?.childrenCount!!.toInt()
+                    val restante = 4 - participantes
+                    Log.d(TAG, "$participantes")
+                    if(participantes>3) {
+                        val intent = Intent(this@InviteActivity, ChamaPartida::class.java)
+                        startActivity(intent)
+                    } else {
+                        Snackbar.make(fab, "Invite more $restante players to start a match", Snackbar.LENGTH_LONG)
+                                .setAction("Action", null).show()
+                    }
+
+                }
+                override fun onCancelled(p0: DatabaseError?) {
+
+                }
+            })
+
+        }
+
     }
 
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
@@ -50,6 +80,7 @@ class InviteActivity : AppCompatActivity() {
         val searchView = searchItem?.actionView as SearchView
         Log.d(TAG,"PrepareOptionMenu view: "+searchView)
         searchView.setQueryHint("Search using email")
+        searchView.setIconifiedByDefault(false)
         searchPlayers(searchView)
         return super.onCreateOptionsMenu(menu)
     }

@@ -233,7 +233,6 @@ class CounterActivity : AppCompatActivity() {
             }
 
             R.id.item_finalizar -> {
-
                 val intent = getIntent()
                 val key = intent.getStringExtra(MainActivity().EXTRA_MESSAGE)
                 val database = FirebaseDatabase.getInstance()
@@ -244,7 +243,6 @@ class CounterActivity : AppCompatActivity() {
                 val sdf = SimpleDateFormat("yyyy-MM-dd HH:mm:ss")
                 val tsfinal = Date(yourmilliseconds)
                 System.out.println(sdf.format(tsfinal))
-
                 // ler placar1 e placar2
                 //val myRef1 = database.getReference("partidas").child("$key")
                 rootRef.addListenerForSingleValueEvent(object : ValueEventListener {
