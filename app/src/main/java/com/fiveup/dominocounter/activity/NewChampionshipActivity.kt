@@ -75,16 +75,15 @@ class NewChampionshipActivity : AppCompatActivity() {
                                                     val editor = prefs!!.edit()
                                                     editor.putString("keyChampionship", keyChampionship)
                                                     editor.putString("nameChampionship", "${ed_text}")
-                                                    editor.apply()
+                                                    editor.commit()
                                                     Toast.makeText(this,"Championship '$ed_text' created :D",Toast.LENGTH_LONG).show()
+                                                    val intent = Intent(this@NewChampionshipActivity, InviteActivity::class.java)
+                                                    startActivity(intent)
                                                 }
                                     }
                         }
 
                 // associate this championship to the user entry as admmin
-
-                val intent = Intent(this@NewChampionshipActivity, InviteActivity::class.java)
-                startActivity(intent)
             }
         }
     }
