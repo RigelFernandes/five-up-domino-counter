@@ -1,7 +1,10 @@
 package com.fiveup.dominocounter.activity
 
+import android.content.Context
 import android.content.Intent
+import android.content.SharedPreferences
 import android.os.Bundle
+import android.os.SystemClock
 import android.support.v7.app.AppCompatActivity
 import android.text.Editable
 import android.text.TextWatcher
@@ -40,12 +43,16 @@ class ChamaPartida : AppCompatActivity() {
     private var arrayAdapterString: ArrayAdapter<String>? = null
     private val list = ArrayList<String>()
     private val listParametrosPartida = ArrayList<String>()
+    private val TAG = "ChamaPartida"
     internal lateinit var usuarioSelecionado: String
-
+    internal lateinit var keyChampionship: String
     //var actionVisible: MenuItem? = null
 
     //companion object {
     val EXTRA_MESSAGE = "com.fiveup.dominocounter.MESSAGE"
+    val PREFS_FILENAME = "com.fiveup.dominocounter.prefs"
+    var prefs: SharedPreferences? = null
+
     val EXTRA_JOG1 = "com.fiveup.dominocounter.JOG1"
     val EXTRA_JOG2 = "com.fiveup.dominocounter.JOG2"
     val EXTRA_JOG3 = "com.fiveup.dominocounter.JOG3"
@@ -54,13 +61,16 @@ class ChamaPartida : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.add_jogadores)
+        setContentView(R.layout.activity_chama_partida)
 
-        // Get the Intent that started this activity and extract the string
-        /*Intent intent = getIntent();
-        String key = intent.getStringExtra(new MainActivity().getEXTRA_MESSAGE());*/
+        prefs = this.getSharedPreferences(PREFS_FILENAME, Context.MODE_PRIVATE)
+
+        keyChampionship = prefs!!.getString("keyChampionship","DEFAULT")
+
         inicializarComponentes()
+
         inicializarFirebase()
+
         eventoEdit()
 
         text1!!.setOnClickListener { text1!!.text = "" }
@@ -96,7 +106,7 @@ class ChamaPartida : AppCompatActivity() {
                 return@OnItemClickListener
             }
 
-            Log.d("TagNome", usuarioSelecionado)
+            Log.d(TAG, usuarioSelecionado)
         }
 
     }
@@ -122,9 +132,9 @@ class ChamaPartida : AppCompatActivity() {
     private fun pesquisarPalavra(palavra: String) {
         val query: Query
         if (palavra == "") {
-            query = databaseReference!!.child("usuarios").orderByChild("nome")
+            query = databaseReference!!.child("championship").child(keyChampionship).child("usuarios").orderByChild("nome")
         } else {
-            query = databaseReference!!.child("usuarios").orderByChild("nome").startAt(palavra).endAt(palavra + "uf8ff")
+            query = databaseReference!!.child("championship").child(keyChampionship).child("usuarios").orderByChild("nome").startAt(palavra).endAt(palavra + "uf8ff")
         }
         listPessoa.clear()
         list.clear()
@@ -187,80 +197,164 @@ class ChamaPartida : AppCompatActivity() {
         when (item.itemId) {
 
             R.id.item_pronto -> {
-                Log.d("Teste","Pressionado")
+                Log.d(TAG,"Pressionado")
                 if (text1!!.text != "" && text2!!.text != "" && text3!!.text != "" && text4!!.text != "") {
                     val database = FirebaseDatabase.getInstance()
-                    val myRef = database.getReference("partidas")
-                    val key = database.getReference("jobs").push().key
-
-                    data class Partida(
-                            val jogador1: String ,
-                            val jogador2: String ,
-                            val jogador3: String ,
-                            val jogador4: String ,
-                            val placar1: Int,
-                            val placar2: Int,
-                            val status: String = "Andamento",
-                            val tsinicial: Long = -1*System.currentTimeMillis(),
-                            val tsfinal: Long = 0)
-
-                    //val partidas = HashMap<String, Partida>()
-                    //partidas.put("$key", Partida(true, true,false,false,0,0))
-                    //myRef.setValue(partidas)
-
-                    myRef.child("$key").setValue(Partida(text1!!.text as String,text2!!.text as String,text3!!.text as String,text4!!.text as String,0,0))
-
-
-                    //Toast.makeText(this, "asdf", Toast.LENGTH_SHORT).show()
-                    val intent = Intent(this@ChamaPartida, DisplayMessageActivity::class.java)
-                    val message = "$key"
-                    val jog1 = text1
-                    val jog2 = text2
-                    val jog3 = text3
-                    val jog4 = text4
-                    listParametrosPartida.add("$key" )
-                    listParametrosPartida.add(text1!!.text as String)
-                    listParametrosPartida.add(text2!!.text as String)
-                    listParametrosPartida.add(text3!!.text as String)
-                    listParametrosPartida.add(text4!!.text as String)
-
-                    //intent.putStringArrayListExtra(EXTRA_MESSAGE, listParametrosPartida)
-                    intent.putExtra(EXTRA_MESSAGE, message)
-                    /*intent.putExtra(EXTRA_JOG2, jog2)
-                    intent.putExtra(EXTRA_JOG3, jog3)
-                    intent.putExtra(EXTRA_JOG4, jog4)*/
-                    startActivity(intent)
-
-                    val myReff = database.getReference("ranking")
-                    val myRefuser = database.getReference("usuarios")
 
                     val jog1hash = Base64Custom.codificarBase64(text1!!.text as String)
                     val jog2hash = Base64Custom.codificarBase64(text2!!.text as String)
                     val jog3hash = Base64Custom.codificarBase64(text3!!.text as String)
                     val jog4hash = Base64Custom.codificarBase64(text4!!.text as String)
 
-                    /*myRefuser.addListenerForSingleValueEvent(object : ValueEventListener {
+                    //Log.d("medal golden",""+goldMedal1)
+
+                    val myRef = database.getReference("championship/$keyChampionship")
+                    val key = database.getReference("jobs").push().key
+
+                    data class Partida(
+                            val jogador1: String,
+                            val jogador2: String,
+                            val jogador3: String,
+                            val jogador4: String,
+                            val placar1: Int,
+                            val placar2: Int,
+                            val status: String = "Andamento",
+                            val tsinicial: Long = -1*System.currentTimeMillis(),
+                            val tsinicialelapsed: Long = SystemClock.elapsedRealtime(),
+                            val tsfinal: Long = 0)
+
+                    data class Medals(
+                            val jog1Gold: Int,
+                            val jog1Silver: Int,
+                            val jog1Bronze: Int,
+                            val jog2Gold: Int,
+                            val jog2Silver: Int,
+                            val jog2Bronze: Int,
+                            val jog3Gold: Int,
+                            val jog3Silver: Int,
+                            val jog3Bronze: Int,
+                            val jog4Gold: Int,
+                            val jog4Silver: Int,
+                            val jog4Bronze: Int)
+
+                    myRef.child("partidas").child("$key").setValue(Partida(text1!!.text as String,text2!!.text as String,text3!!.text as String,text4!!.text as String,0,0))
+                    Log.d(TAG,"Key do campeonato a ser usada no listener: "+keyChampionship+myRef)
+
+                    myRef.child("hall").addListenerForSingleValueEvent(object : ValueEventListener {
                         override fun onDataChange(dataSnapshot: DataSnapshot) {
                             if (dataSnapshot.hasChild(jog1hash)) {
-                                val nome1 = dataSnapshot.child("$jog1hash").getValue(String::class.java)
+                                var goldMedal1 = dataSnapshot.child("$jog1hash").child("golden").getValue(Long::class.java)
+                                var silverMedal1 = dataSnapshot.child("$jog1hash").child("silver").getValue(Long::class.java)
+                                var bronzeMedal1 = dataSnapshot.child("$jog1hash").child("bronze").getValue(Long::class.java)
+                                //val jog1Medals = "$goldMedal - $silverMedal - $bronzeMedal"
+                                Log.d(TAG, "medalhas retornada " + goldMedal1)
+                                if (goldMedal1 != null && goldMedal1 > 0 || goldMedal1 != null && goldMedal1 < 0) {
+                                    goldMedal1 = goldMedal1.times(-1)
+                                }
+                                if (silverMedal1 != null && silverMedal1 > 0 || silverMedal1 != null && silverMedal1 < 0) {
+                                    silverMedal1 = silverMedal1.times(-1)
+                                }
+                                if (bronzeMedal1 != null && bronzeMedal1 > 0 || bronzeMedal1 != null && bronzeMedal1 < 0) {
+                                    bronzeMedal1 = bronzeMedal1.times(-1)
+                                }
+                                myRef.child("partidas").child("$key").child("jog1gold").setValue(goldMedal1)
+                                myRef.child("partidas").child("$key").child("jog1silver").setValue(silverMedal1)
+                                myRef.child("partidas").child("$key").child("jog1bronze").setValue(bronzeMedal1)
+
+                            } else {
+                                myRef.child("partidas").child("$key").child("jog1gold").setValue(0)
+                                myRef.child("partidas").child("$key").child("jog1silver").setValue(0)
+                                myRef.child("partidas").child("$key").child("jog1bronze").setValue(0)
                             }
                             if (dataSnapshot.hasChild(jog2hash)) {
-                                val nome2 = dataSnapshot.child("$jog2hash").getValue(String::class.java)
+                                var goldMedal2 = dataSnapshot.child("$jog2hash").child("golden").getValue(Long::class.java)
+                                var silverMedal2 = dataSnapshot.child("$jog2hash").child("silver").getValue(Long::class.java)
+                                var bronzeMedal2 = dataSnapshot.child("$jog2hash").child("bronze").getValue(Long::class.java)
+                                Log.d(TAG, "medalha retornada " + goldMedal2)
+                                if (goldMedal2 != null && goldMedal2 > 0 || goldMedal2 != null && goldMedal2 < 0) {
+                                    goldMedal2 = goldMedal2.times(-1)
+                                }
+                                if (silverMedal2 != null && silverMedal2 > 0 || silverMedal2 != null && silverMedal2 < 0) {
+                                    silverMedal2 = silverMedal2.times(-1)
+                                }
+                                if (bronzeMedal2 != null && bronzeMedal2 > 0 || bronzeMedal2 != null && bronzeMedal2 < 0) {
+                                    bronzeMedal2 = bronzeMedal2.times(-1)
+                                }
+                                myRef.child("partidas").child("$key").child("jog2gold").setValue(goldMedal2)
+                                myRef.child("partidas").child("$key").child("jog2silver").setValue(silverMedal2)
+                                myRef.child("partidas").child("$key").child("jog2bronze").setValue(bronzeMedal2)
+
+                            } else {
+                                myRef.child("partidas").child("$key").child("jog2gold").setValue(0)
+                                myRef.child("partidas").child("$key").child("jog2silver").setValue(0)
+                                myRef.child("partidas").child("$key").child("jog2bronze").setValue(0)
                             }
                             if (dataSnapshot.hasChild(jog3hash)) {
-                                val nome3 = dataSnapshot.child("$jog3hash").getValue(String::class.java)
+                                var goldMedal3 = dataSnapshot.child("$jog3hash").child("golden").getValue(Long::class.java)
+                                var silverMedal3 = dataSnapshot.child("$jog3hash").child("silver").getValue(Long::class.java)
+                                var bronzeMedal3 = dataSnapshot.child("$jog3hash").child("bronze").getValue(Long::class.java)
+                                Log.d(TAG, "medalha retornada: " + goldMedal3)
+                                if (goldMedal3 != null && goldMedal3 > 0 || goldMedal3 != null && goldMedal3 < 0) {
+                                    goldMedal3 = goldMedal3.times(-1)
+                                }
+                                if (silverMedal3 != null && silverMedal3 > 0 || silverMedal3 != null && silverMedal3 < 0) {
+                                    silverMedal3 = silverMedal3.times(-1)
+                                }
+                                if (bronzeMedal3 != null && bronzeMedal3 > 0 || bronzeMedal3 != null && bronzeMedal3 < 0) {
+                                    bronzeMedal3 = bronzeMedal3.times(-1)
+                                }
+                                myRef.child("partidas").child("$key").child("jog3gold").setValue(goldMedal3)
+                                myRef.child("partidas").child("$key").child("jog3silver").setValue(silverMedal3)
+                                myRef.child("partidas").child("$key").child("jog3bronze").setValue(bronzeMedal3)
+
+                            } else {
+                                myRef.child("partidas").child("$key").child("jog3gold").setValue(0)
+                                myRef.child("partidas").child("$key").child("jog3silver").setValue(0)
+                                myRef.child("partidas").child("$key").child("jog3bronze").setValue(0)
                             }
                             if (dataSnapshot.hasChild(jog4hash)) {
-                                val nome4 = dataSnapshot.child("$jog4hash").getValue(String::class.java)
+                                var goldMedal4 = dataSnapshot.child("$jog4hash").child("golden").getValue(Long::class.java)
+                                var silverMedal4 = dataSnapshot.child("$jog4hash").child("silver").getValue(Long::class.java)
+                                var bronzeMedal4 = dataSnapshot.child("$jog4hash").child("bronze").getValue(Long::class.java)
+                                Log.d(TAG, "medalha retornada: " + goldMedal4)
+                                if (goldMedal4 != null && goldMedal4 > 0 || goldMedal4 != null && goldMedal4 < 0) {
+                                    goldMedal4 = goldMedal4.times(-1)
+                                }
+                                if (silverMedal4 != null && silverMedal4 > 0 || silverMedal4 != null && silverMedal4 < 0) {
+                                    silverMedal4 = silverMedal4.times(-1)
+                                }
+                                if (bronzeMedal4 != null && bronzeMedal4 > 0 || bronzeMedal4 != null && bronzeMedal4 < 0) {
+                                    bronzeMedal4 = bronzeMedal4.times(-1)
+                                }
+                                myRef.child("partidas").child("$key").child("jog4gold").setValue(goldMedal4)
+                                myRef.child("partidas").child("$key").child("jog4silver").setValue(silverMedal4)
+                                myRef.child("partidas").child("$key").child("jog4bronze").setValue(bronzeMedal4)
+
+                            } else {
+                                myRef.child("partidas").child("$key").child("jog4gold").setValue(0)
+                                myRef.child("partidas").child("$key").child("jog4silver").setValue(0)
+                                myRef.child("partidas").child("$key").child("jog4bronze").setValue(0)
                             }
                         }
                         override fun onCancelled(databaseError: DatabaseError) {
                             // ...
                         }
-                    })*/
-                    //val partidas = HashMap<String, Partida>()
-                    //partidas.put("$key", Partida(true, true,false,false,0,0))
-                    //myRef.setValue(partidas)
+                    }) // end of listener
+
+                    //Toast.makeText(this, "asdf", Toast.LENGTH_SHORT).show()
+                    val intent = Intent(this@ChamaPartida, CounterActivity::class.java)
+                    val message = "$key"
+                    listParametrosPartida.add("$key" )
+                    listParametrosPartida.add(text1!!.text as String)
+                    listParametrosPartida.add(text2!!.text as String)
+                    listParametrosPartida.add(text3!!.text as String)
+                    listParametrosPartida.add(text4!!.text as String)
+
+                    intent.putExtra(EXTRA_MESSAGE, message)
+                    startActivity(intent)
+
+                    val myReff = database.getReference("championship/$keyChampionship/ranking")
+
                     myReff.addListenerForSingleValueEvent(object : ValueEventListener {
                         override fun onDataChange(dataSnapshot: DataSnapshot) {
                             if (dataSnapshot.hasChild(jog1hash)) {
@@ -328,6 +422,4 @@ class ChamaPartida : AppCompatActivity() {
             else -> return super.onOptionsItemSelected(item)
         }
     }
-
-
 }

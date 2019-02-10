@@ -45,12 +45,12 @@ public class AdapterRanking extends ArrayAdapter<Ranking> {
             ImageView imageView = (ImageView) view.findViewById(R.id.imageOuro);
             ImageView imageView2 = (ImageView) view.findViewById(R.id.imagePrata) ;
             ImageView imageView3 = (ImageView) view.findViewById(R.id.imageBronze) ;
-            TextView nome = (TextView) view.findViewById(R.id.tv_nome);
-            TextView pontos = (TextView) view.findViewById(R.id.tv_pontos);
-            TextView capote = (TextView) view.findViewById(R.id.tv_capote);
+            TextView nome = (TextView) view.findViewById(R.id.tv_nome_player);
+            TextView pontos = (TextView) view.findViewById(R.id.tv_trophy);
+            TextView capote = (TextView) view.findViewById(R.id.tv_bronze);
             TextView capotecontra = (TextView) view.findViewById(R.id.tv_capotecontra);
-            TextView saldo = (TextView) view.findViewById(R.id.tv_saldo);
-            TextView jogos = (TextView) view.findViewById(R.id.tv_jogos);
+            TextView saldo = (TextView) view.findViewById(R.id.tv_silver);
+            TextView jogos = (TextView) view.findViewById(R.id.tv_golden);
             Log.d("TesteAdapter", String.valueOf(position));
             Ranking ranking = contatos.get( position );
             if (position == 0) {
@@ -81,9 +81,10 @@ public class AdapterRanking extends ArrayAdapter<Ranking> {
             pontos.setText("Pontos: "+ranking.getPontos());
             capote.setText("Capote: "+ranking.getCapotepro());
             capotecontra.setText("Capote sofrido: "+ranking.getCapotecontra());
-            saldo.setText("Saldo: "+g);
-            jogos.setText(""+String.format("Accu: %.2f%%", apro)+" ("+a+"/"+d+")");
-            //TODO manipular dados obtidos (partidas ganhas / total de partidas)... pode ser aqui ou em Tab3Ranking
+            //saldo.setText("Saldo: "+g);
+            //jogos.setText(""+String.format("Accu: %.2f%%", apro)+" ("+a+"/"+d+")");
+            saldo.setText("Saldo: "+ranking.getSaldo());
+            jogos.setText(""+String.format("Accu: %.2f%%", ranking.getAccu() * 100)+" ("+a+"/"+d+")");
 
             //(Integer.parseInt(editText1.getText().toString()) + Integer.parseInt(editText2.getText().toString())
 

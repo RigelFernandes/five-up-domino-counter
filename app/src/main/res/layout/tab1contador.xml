@@ -14,8 +14,8 @@
             android:id="@+id/listV_dadostab1"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:divider="@color/colorPrimary"
-            android:dividerHeight="2dp" />
+            android:divider="@android:color/transparent"
+            android:dividerHeight="0dp" />
 
     </LinearLayout>
 

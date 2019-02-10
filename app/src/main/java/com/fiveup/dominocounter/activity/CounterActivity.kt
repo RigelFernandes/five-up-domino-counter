@@ -1,5 +1,6 @@
 package com.fiveup.dominocounter.activity
 
+import android.content.Context
 import android.os.Bundle
 import android.support.v7.app.AlertDialog
 import android.support.v7.app.AppCompatActivity
@@ -13,38 +14,39 @@ import com.fiveup.dominocounter.R
 import com.fiveup.dominocounter.config.ConfiguracaoFirebase
 import com.fiveup.dominocounter.help.Base64Custom
 import com.fiveup.dominocounter.help.Preferencias
-import com.fiveup.dominocounter.model.Tab2
+import com.fiveup.dominocounter.model.Partida
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.*
-import kotlinx.android.synthetic.main.activity_display_message.*
+import kotlinx.android.synthetic.main.activity_counter.*
 import java.text.SimpleDateFormat
 import java.util.*
 import java.util.concurrent.TimeUnit
-import com.google.firebase.database.DatabaseReference
 import android.media.MediaPlayer
 import android.content.DialogInterface
-import android.icu.util.UniversalTimeScale.toLong
+import android.content.SharedPreferences
 
-
-//import javax.swing.UIManager.put
-
-
-
-
-
-
-
-
-class DisplayMessageActivity : AppCompatActivity() {
+class CounterActivity : AppCompatActivity() {
     private var identificadorUsuarioLogado: String? = null
     private var usuarioAutenticacao: FirebaseAuth? = null
     var actionVisible: MenuItem? = null
-    private var partida = Tab2()
+    private var partida = Partida()
+    private val TAG = "CounterActivity"
+    val PREFS_FILENAME = "com.fiveup.dominocounter.prefs"
+    var prefs: SharedPreferences? = null
+    internal lateinit var keyChampionship: String
+    internal lateinit var rootRef: DatabaseReference
 
+    val database = FirebaseDatabase.getInstance()
+
+    val ref1 = database.getReference("championship")
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_display_message)
+        setContentView(R.layout.activity_counter)
+
+        prefs = this.getSharedPreferences(PREFS_FILENAME, Context.MODE_PRIVATE)
+
+        keyChampionship = prefs!!.getString("keyChampionship","DEFAULT")
 
         //       and use variable actionBar instead
         getSupportActionBar()!!.setDisplayHomeAsUpEnabled(true);
@@ -59,8 +61,8 @@ class DisplayMessageActivity : AppCompatActivity() {
         val width = displaymetrics.widthPixels
         val buttonWidth = width / 2
 
-        Log.d("Teste display", ""+width )
-        Log.d("Teste display",""+buttonWidth )
+        Log.d(TAG, ""+width )
+        Log.d(TAG,""+buttonWidth )
 
         plusTeamThem.setPadding(buttonWidth-150,minusTeamThem.paddingTop, minusTeamThem.paddingRight, minusTeamThem.paddingBottom)
         minusTeamThem.setPadding(buttonWidth-150,minusTeamThem.paddingTop, minusTeamThem.paddingRight, minusTeamThem.paddingBottom)
@@ -68,19 +70,17 @@ class DisplayMessageActivity : AppCompatActivity() {
         minusTeamUs.setPadding(buttonWidth-150,minusTeamThem.paddingTop, minusTeamThem.paddingRight, minusTeamThem.paddingBottom)
 
 
-        val preferencias = Preferencias(this@DisplayMessageActivity)
+        val preferencias = Preferencias(this@CounterActivity)
         identificadorUsuarioLogado = preferencias.getIdentificador()
 
         usuarioAutenticacao = ConfiguracaoFirebase.getFirebaseAutenticacao()
 
-        val database = FirebaseDatabase.getInstance()
-
-        val rootRef = database.reference.child("partidas")
-                .child("$key")
+        rootRef = database.reference
+                .child("championship").child(keyChampionship).child("partidas").child("$key")
         rootRef.addListenerForSingleValueEvent(object : ValueEventListener {
             override fun onDataChange(snapshot: DataSnapshot) {
-                partida = snapshot.getValue(Tab2::class.java)!!
-                Log.d("Valor do tsinicial", partida.tsinicial.toString())
+                partida = snapshot.getValue(Partida::class.java)!!
+                Log.d(TAG, partida.tsinicial.toString())
             }
 
             override fun onCancelled(databaseError: DatabaseError) {
@@ -88,8 +88,7 @@ class DisplayMessageActivity : AppCompatActivity() {
             }
         })
 
-        val myjog1 = database.getReference("partidas").child("$key")
-        myjog1.addValueEventListener(object : ValueEventListener {
+        rootRef.addValueEventListener(object : ValueEventListener {
             override fun onDataChange(dataSnapshot: DataSnapshot) {
                 // This method is called once with the initial value and again
                 // whenever data at this location is updated.
@@ -105,15 +104,14 @@ class DisplayMessageActivity : AppCompatActivity() {
             }
 
             override fun onCancelled(error: DatabaseError) {
-                // Failed to read value
-                //Log.w(TAG, "Failed to read value.", error.toException())
+
             }
         })
 
         val mp = MediaPlayer.create(applicationContext, R.raw.horn)
 
-        val myRef1 = database.getReference("partidas").child("$key").child("placar1")
-        myRef1.addValueEventListener(object : ValueEventListener {
+        //val myRef1 = database.getReference("partidas").child("$key").child("placar1")
+        rootRef.child("placar1").addValueEventListener(object : ValueEventListener {
             override fun onDataChange(dataSnapshot: DataSnapshot) {
                 // This method is called once with the initial value and again
                 // whenever data at this location is updated.
@@ -138,8 +136,8 @@ class DisplayMessageActivity : AppCompatActivity() {
             }
         })
 
-        val myRef2 = database.getReference("partidas").child("$key").child("placar2")
-        myRef2.addValueEventListener(object : ValueEventListener {
+        //val myRef2 = database.getReference("partidas").child("$key").child("placar2")
+        rootRef.child("placar2").addValueEventListener(object : ValueEventListener {
             override fun onDataChange(dataSnapshot: DataSnapshot) {
                 // This method is called once with the initial value and again
                 // whenever data at this location is updated.
@@ -173,10 +171,10 @@ class DisplayMessageActivity : AppCompatActivity() {
             //val ts = tsLong.toString()
 
             val database = FirebaseDatabase.getInstance()
-            val myRef = database.getReference("partidas")
+            //val myRef = database.getReference("partidas")
 
 
-            myRef.child("$key").child("placar1").setValue(b)
+            rootRef.child("placar1").setValue(b)
         })
 
         minusTeamThem.setOnClickListener({
@@ -184,37 +182,30 @@ class DisplayMessageActivity : AppCompatActivity() {
             //Toast.makeText(this,"$b", Toast.LENGTH_LONG).show()
             //val tsLong = System.currentTimeMillis() / 1000
             //val ts = tsLong.toString()
-            var user = usuarioAutenticacao!!.currentUser;
             val database = FirebaseDatabase.getInstance()
-            val myRef = database.getReference("partidas")
+            //val myRef = database.getReference("partidas")
 
-            myRef.child("$key").child("placar1").setValue(b)
+            rootRef.child("placar1").setValue(b)
         })
 
         plusTeamUs.setOnClickListener({
             a = a +1
             //Toast.makeText(this,"$a", Toast.LENGTH_LONG).show()
 
-            val tsLong = System.currentTimeMillis() / 1000
-            val ts = tsLong.toString()
-
             val database = FirebaseDatabase.getInstance()
-            val myRef = database.getReference("partidas")
+            //val myRef = database.getReference("partidas")
 
-            myRef.child("$key").child("placar2").setValue(a)
+            rootRef.child("placar2").setValue(a)
         })
 
         minusTeamUs.setOnClickListener({
             a = a - 1
             //Toast.makeText(this,"enviou os dados", Toast.LENGTH_LONG).show()
 
-            val tsLong = System.currentTimeMillis() / 1000
-            val ts = tsLong.toString()
-
             val database = FirebaseDatabase.getInstance()
-            val myRef = database.getReference("partidas")
+            //val myRef = database.getReference("partidas")
 
-            myRef.child("$key").child("placar2").setValue(a)
+            rootRef.child("placar2").setValue(a)
         })
 
     }
@@ -235,28 +226,26 @@ class DisplayMessageActivity : AppCompatActivity() {
         //Timestamp format must be yyyy-MM-dd HH:mm:ss.fffffffff; was '1512760172116'
         when (item.itemId) {
             android.R.id.home->{
-                Log.d("Botao sair", "pressionado")
+                Log.d(TAG, "botao sair pressionado")
                 onBackPressed();
 
                 return true
             }
 
             R.id.item_finalizar -> {
-
                 val intent = getIntent()
                 val key = intent.getStringExtra(MainActivity().EXTRA_MESSAGE)
                 val database = FirebaseDatabase.getInstance()
-                val myRef = database.getReference("partidas")
-                myRef.child("$key").child("status").setValue("Finalizada")
-                myRef.child("$key").child("tsfinal").setValue(-1*System.currentTimeMillis())
+                //val myRef = database.getReference("partidas")
+                rootRef.child("status").setValue("Finalizada")
+                rootRef.child("tsfinal").setValue(-1*System.currentTimeMillis())
                 val yourmilliseconds = System.currentTimeMillis()
                 val sdf = SimpleDateFormat("yyyy-MM-dd HH:mm:ss")
                 val tsfinal = Date(yourmilliseconds)
                 System.out.println(sdf.format(tsfinal))
-
                 // ler placar1 e placar2
-                val myRef1 = database.getReference("partidas").child("$key")
-                myRef1.addListenerForSingleValueEvent(object : ValueEventListener {
+                //val myRef1 = database.getReference("partidas").child("$key")
+                rootRef.addListenerForSingleValueEvent(object : ValueEventListener {
                     override fun onDataChange(dataSnapshot: DataSnapshot) {
                         val placar1 = dataSnapshot.child("placar1").getValue(Long::class.java)
                         val placar2 = dataSnapshot.child("placar2").getValue(Long::class.java)
@@ -271,12 +260,10 @@ class DisplayMessageActivity : AppCompatActivity() {
                         val jog3 = Base64Custom.codificarBase64(jogador3)
                         val jog4 = Base64Custom.codificarBase64(jogador4)
 
-                        val ref1 = database.getReference("ranking")
-
-                        val jog1refe = ref1.child("$jog1")
-                        val jog2refe = ref1.child("$jog2")
-                        val jog3refe = ref1.child("$jog3")
-                        val jog4refe = ref1.child("$jog4")
+                        val jog1refe = ref1.child("$keyChampionship").child("ranking").child("$jog1")
+                        val jog2refe = ref1.child("$keyChampionship").child("ranking").child("$jog2")
+                        val jog3refe = ref1.child("$keyChampionship").child("ranking").child("$jog3")
+                        val jog4refe = ref1.child("$keyChampionship").child("ranking").child("$jog4")
 
                         jog1refe.addListenerForSingleValueEvent(object : ValueEventListener {
                             override fun onDataChange(dataSnapshot: DataSnapshot) {
@@ -287,23 +274,23 @@ class DisplayMessageActivity : AppCompatActivity() {
                                 var placarcontra1 = dataSnapshot.child("placarcontra").getValue(Long::class.java)
                                 placarcontra1 = placarcontra1!! + placar2!!
 
-                                if (placar1!! > placar2!!) {
+                                if (placar1 > placar2) {
                                     var partidaganha1 = dataSnapshot.child("partidaganha").getValue(Long::class.java)
                                     partidaganha1 = partidaganha1!! - 1
                                     jog1refe.child("partidaganha").setValue(partidaganha1)
                                 }
-                                else if (placar2!! > placar1!!){
+                                else if (placar2 > placar1){
                                     var partidaperdida1 = dataSnapshot.child("partidaperdida").getValue(Long::class.java)
                                     partidaperdida1 = partidaperdida1!! + 1
                                     jog1refe.child("partidaperdida").setValue(partidaperdida1)
                                 }
 
-                                if (placar2!! < 21) {
+                                if (placar2 < 21) {
                                     var capotepro1 = dataSnapshot.child("capotepro").getValue(Long::class.java)
                                     capotepro1 = capotepro1!! - 1
                                     jog1refe.child("capotepro").setValue(capotepro1)
                                 }
-                                else if (placar1!! < 21){
+                                else if (placar1 < 21){
                                     var capotecontra1 = dataSnapshot.child("capotecontra").getValue(Long::class.java)
                                     capotecontra1 = capotecontra1!! + 1
                                     jog1refe.child("capotecontra").setValue(capotecontra1)
@@ -326,24 +313,24 @@ class DisplayMessageActivity : AppCompatActivity() {
                                 var placarcontra1 = dataSnapshot.child("placarcontra").getValue(Long::class.java)
                                 placarcontra1 = placarcontra1!! + placar2!!
 
-                                if (placar1!! > placar2!!) {
+                                if (placar1 > placar2) {
                                     var partidaganha1 = dataSnapshot.child("partidaganha").getValue(Long::class.java)
                                     partidaganha1 = partidaganha1!! - 1
                                     jog2refe.child("partidaganha").setValue(partidaganha1)
                                 }
-                                else if (placar2!! > placar1!!){
+                                else if (placar2 > placar1){
                                     var partidaperdida1 = dataSnapshot.child("partidaperdida").getValue(Long::class.java)
                                     partidaperdida1 = partidaperdida1!! + 1
                                     jog2refe.child("partidaperdida").setValue(partidaperdida1)
                                 }
 
 
-                                if (placar2!! < 21) {
+                                if (placar2 < 21) {
                                     var capotepro1 = dataSnapshot.child("capotepro").getValue(Long::class.java)
                                     capotepro1 = capotepro1!! - 1
                                     jog2refe.child("capotepro").setValue(capotepro1)
                                 }
-                                else if (placar1!! < 21){
+                                else if (placar1 < 21){
                                     var capotecontra1 = dataSnapshot.child("capotecontra").getValue(Long::class.java)
                                     capotecontra1 = capotecontra1!! + 1
                                     jog2refe.child("capotecontra").setValue(capotecontra1)
@@ -368,23 +355,23 @@ class DisplayMessageActivity : AppCompatActivity() {
                                 var placarcontra1 = dataSnapshot.child("placarcontra").getValue(Long::class.java)
                                 placarcontra1 = placarcontra1!! + placar1!!
 
-                                if (placar2!! > placar1!!) {
+                                if (placar2 > placar1) {
                                     var partidaganha1 = dataSnapshot.child("partidaganha").getValue(Long::class.java)
                                     partidaganha1 = partidaganha1!! - 1
                                     jog3refe.child("partidaganha").setValue(partidaganha1)
                                 }
-                                else if (placar2!! < placar1!!){
+                                else if (placar2 < placar1){
                                     var partidaperdida1 = dataSnapshot.child("partidaperdida").getValue(Long::class.java)
                                     partidaperdida1 = partidaperdida1!! + 1
                                     jog3refe.child("partidaperdida").setValue(partidaperdida1)
                                 }
 
-                                if (placar1!! < 21) {
+                                if (placar1 < 21) {
                                     var capotepro1 = dataSnapshot.child("capotepro").getValue(Long::class.java)
                                     capotepro1 = capotepro1!! - 1
                                     jog3refe.child("capotepro").setValue(capotepro1)
                                 }
-                                else if (placar2!! < 21){
+                                else if (placar2 < 21){
                                     var capotecontra1 = dataSnapshot.child("capotecontra").getValue(Long::class.java)
                                     capotecontra1 = capotecontra1!! + 1
                                     jog3refe.child("capotecontra").setValue(capotecontra1)
@@ -409,23 +396,23 @@ class DisplayMessageActivity : AppCompatActivity() {
                                 var placarcontra1 = dataSnapshot.child("placarcontra").getValue(Long::class.java)
                                 placarcontra1 = placarcontra1!! + placar1!!
 
-                                if (placar2!! > placar1!!) {
+                                if (placar2 > placar1) {
                                     var partidaganha1 = dataSnapshot.child("partidaganha").getValue(Long::class.java)
                                     partidaganha1 = partidaganha1!! - 1
                                     jog4refe.child("partidaganha").setValue(partidaganha1)
                                 }
-                                else if (placar2!! < placar1!!){
+                                else if (placar2 < placar1){
                                     var partidaperdida1 = dataSnapshot.child("partidaperdida").getValue(Long::class.java)
                                     partidaperdida1 = partidaperdida1!! + 1
                                     jog4refe.child("partidaperdida").setValue(partidaperdida1)
                                 }
 
-                                if (placar1!! < 21) {
+                                if (placar1 < 21) {
                                     var capotepro1 = dataSnapshot.child("capotepro").getValue(Long::class.java)
                                     capotepro1 = capotepro1!! - 1
                                     jog4refe.child("capotepro").setValue(capotepro1)
                                 }
-                                else if (placar2!! < 21){
+                                else if (placar2 < 21){
                                     var capotecontra1 = dataSnapshot.child("capotecontra").getValue(Long::class.java)
                                     capotecontra1 = capotecontra1!! + 1
                                     jog4refe.child("capotecontra").setValue(capotecontra1)
@@ -447,17 +434,15 @@ class DisplayMessageActivity : AppCompatActivity() {
                             val jog3 = Base64Custom.codificarBase64(jogador3)
                             val jog4 = Base64Custom.codificarBase64(jogador4)
 
-                            val ref1 = database.getReference("ranking")
-                            val jog1ref = ref1.child("$jog1").child("pontos")
-                            val jog1refe = ref1.child("$jog1")
-                            val jog2ref = ref1.child("$jog2").child("pontos")
-                            val jog3ref = ref1.child("$jog3").child("pontos")
-                            val jog4ref = ref1.child("$jog4").child("pontos")
+                            val jog1refe = ref1.child("$keyChampionship").child("ranking").child("$jog1")
+                            val jog2ref = ref1.child("$keyChampionship").child("ranking").child("$jog2").child("pontos")
+                            val jog3ref = ref1.child("$keyChampionship").child("ranking").child("$jog3").child("pontos")
+                            val jog4ref = ref1.child("$keyChampionship").child("ranking").child("$jog4").child("pontos")
 
                             jog1refe.addListenerForSingleValueEvent(object : ValueEventListener {
                                 override fun onDataChange(dataSnapshot: DataSnapshot) {
                                     var pontos1 = dataSnapshot.child("pontos").getValue(Double::class.java)
-                                    if (placar2!! < 21) {
+                                    if (placar2 < 21) {
                                         pontos1 = pontos1!! - 2
                                     }
                                     else {
@@ -474,7 +459,7 @@ class DisplayMessageActivity : AppCompatActivity() {
                             jog2ref.addListenerForSingleValueEvent(object : ValueEventListener {
                                 override fun onDataChange(dataSnapshot: DataSnapshot) {
                                     var pontos1 = dataSnapshot.getValue(Double::class.java)
-                                    if (placar2!! < 21) {
+                                    if (placar2 < 21) {
                                         pontos1 = pontos1!! - 2
                                     }
                                     else {
@@ -490,7 +475,7 @@ class DisplayMessageActivity : AppCompatActivity() {
                             jog3ref.addListenerForSingleValueEvent(object : ValueEventListener {
                                 override fun onDataChange(dataSnapshot: DataSnapshot) {
                                     var pontos1 = dataSnapshot.getValue(Double::class.java)
-                                    if (placar2!! < 21) {
+                                    if (placar2 < 21) {
                                         pontos1 = pontos1!! + 1
                                     }
                                     else {
@@ -506,7 +491,7 @@ class DisplayMessageActivity : AppCompatActivity() {
                             jog4ref.addListenerForSingleValueEvent(object : ValueEventListener {
                                 override fun onDataChange(dataSnapshot: DataSnapshot) {
                                     var pontos1 = dataSnapshot.getValue(Double::class.java)
-                                    if (placar2!! < 21) {
+                                    if (placar2 < 21) {
                                         pontos1 = pontos1!! + 1
                                     }
                                     else {
@@ -521,21 +506,19 @@ class DisplayMessageActivity : AppCompatActivity() {
 
 
                         }
-                        else if(placar1!! < placar2!!) {
+                        else if(placar1 < placar2) {
                             val jog3 = Base64Custom.codificarBase64(jogador3)
                             val jog4 = Base64Custom.codificarBase64(jogador4)
 
-
-                            val ref1 = database.getReference("ranking")
-                            val jog1ref = ref1.child("$jog1").child("pontos")
-                            val jog2ref = ref1.child("$jog2").child("pontos")
-                            val jog3ref = ref1.child("$jog3").child("pontos")
-                            val jog4ref = ref1.child("$jog4").child("pontos")
+                            val jog1ref = ref1.child("$keyChampionship").child("ranking").child("$jog1").child("pontos")
+                            val jog2ref = ref1.child("$keyChampionship").child("ranking").child("$jog2").child("pontos")
+                            val jog3ref = ref1.child("$keyChampionship").child("ranking").child("$jog3").child("pontos")
+                            val jog4ref = ref1.child("$keyChampionship").child("ranking").child("$jog4").child("pontos")
 
                             jog1ref.addListenerForSingleValueEvent(object : ValueEventListener {
                                 override fun onDataChange(dataSnapshot: DataSnapshot) {
                                     var pontos1 = dataSnapshot.getValue(Double::class.java)
-                                    if (placar1!! < 21) {
+                                    if (placar1 < 21) {
                                         pontos1 = pontos1!! + 1
                                     }
                                     else {
@@ -551,7 +534,7 @@ class DisplayMessageActivity : AppCompatActivity() {
                             jog2ref.addListenerForSingleValueEvent(object : ValueEventListener {
                                 override fun onDataChange(dataSnapshot: DataSnapshot) {
                                     var pontos1 = dataSnapshot.getValue(Double::class.java)
-                                    if (placar1!! < 21) {
+                                    if (placar1 < 21) {
                                         pontos1 = pontos1!! + 1
                                     }
                                     else {
@@ -567,7 +550,7 @@ class DisplayMessageActivity : AppCompatActivity() {
                             jog3ref.addListenerForSingleValueEvent(object : ValueEventListener {
                                 override fun onDataChange(dataSnapshot: DataSnapshot) {
                                     var pontos1 = dataSnapshot.getValue(Double::class.java)
-                                    if (placar1!! < 21) {
+                                    if (placar1 < 21) {
                                         pontos1 = pontos1!! - 2
                                     }
                                     else {
@@ -583,7 +566,7 @@ class DisplayMessageActivity : AppCompatActivity() {
                             jog4ref.addListenerForSingleValueEvent(object : ValueEventListener {
                                 override fun onDataChange(dataSnapshot: DataSnapshot) {
                                     var pontos1 = dataSnapshot.getValue(Double::class.java)
-                                    if (placar1!! < 21) {
+                                    if (placar1 < 21) {
                                         pontos1 = pontos1!! - 2
                                     }
                                     else {
@@ -603,25 +586,25 @@ class DisplayMessageActivity : AppCompatActivity() {
                     }
                 })
 
-                Log.d("Valor do tsinicial fora", partida.tsinicial.toString())
+                Log.d(TAG, "Valor do tsinicial fora "+partida.tsinicial.toString())
                 val yourmillisecondsInicial = partida.tsinicial.toLong() * - 1
                 val tsinicial = Date(yourmillisecondsInicial)
                 System.out.println(sdf.format(tsinicial))
 
                 val diffInMillisec = tsfinal.getTime() -tsinicial.getTime();
                 var diffInSec = TimeUnit.MILLISECONDS.toSeconds(diffInMillisec);
-                Log.d("Segundos", diffInSec.toString())
+                Log.d(TAG,"Segundos: "+diffInSec.toString())
                 val seconds = diffInSec % 60;
-                Log.d("Segundos2", seconds.toString())
+                Log.d(TAG,"Segundos: "+seconds.toString())
                 diffInSec /= 60;
                 val minutes =diffInSec % 60;
-                Log.d("minutos", minutes.toString())
+                Log.d(TAG,"minutos: "+minutes.toString())
                 diffInSec /= 60;
                 val hours = diffInSec % 24;
 
                 //val myRefRanking = database.getReference("ranking").child(identificadorUsuarioLogado)
 
-                val alertDialogTotalvento = AlertDialog.Builder(this@DisplayMessageActivity)
+                val alertDialogTotalvento = AlertDialog.Builder(this@CounterActivity)
                 val layout = LinearLayout(this)
 
                 var resumo = "A partida teve "+hours+" horas, "+minutes+" minutos e "+seconds+" segundos"
@@ -632,7 +615,7 @@ class DisplayMessageActivity : AppCompatActivity() {
                 alertDialogTotalvento.setMessage(resumo)
                 alertDialogTotalvento.setCancelable(false)
 
-                alertDialogTotalvento.setNegativeButton("OK") { dialogInterface, i ->
+                alertDialogTotalvento.setNegativeButton("OK") { _, _ ->
                         finish()
                 }
 
@@ -651,23 +634,23 @@ class DisplayMessageActivity : AppCompatActivity() {
 
     override fun onBackPressed() {
 
-        val alertConfirmationBox = AlertDialog.Builder(this@DisplayMessageActivity)
+        val alertConfirmationBox = AlertDialog.Builder(this@CounterActivity)
         alertConfirmationBox.setTitle("Delete?")
         alertConfirmationBox.setMessage("Are you sure you want to delete this match?")
 
-        alertConfirmationBox.setPositiveButton("Yes", DialogInterface.OnClickListener { dialog, which ->
+        alertConfirmationBox.setPositiveButton("Yes", DialogInterface.OnClickListener { _, _ ->
             super.onBackPressed()
             Log.d("MainActivity", "onBackPressed")
             Toast.makeText(this, "Match Erased!", Toast.LENGTH_LONG).show()
             val intent = getIntent()
             val key = intent.getStringExtra(MainActivity().EXTRA_MESSAGE)
             val database = FirebaseDatabase.getInstance()
-            val myRef = database.getReference("partidas")
+            val myRef = database.getReference("championship/$keyChampionship/partidas")
             myRef.child("$key").removeValue()
 
         })
 
-        alertConfirmationBox.setNegativeButton("No", DialogInterface.OnClickListener { dialog, which -> dialog.dismiss() })
+        alertConfirmationBox.setNegativeButton("No", DialogInterface.OnClickListener { dialog, _ -> dialog.dismiss() })
 
         alertConfirmationBox.show()
 

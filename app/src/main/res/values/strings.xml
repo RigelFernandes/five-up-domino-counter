@@ -5,8 +5,22 @@
     <string name="tab_text_1">Minhas Partidas</string>
     <string name="tab_text_2">Partidas</string>
     <string name="tab_text_3">Ranking</string>
+    <string name="tab_text_4">Valhala</string>
     <string name="botao_cadastrar">Cadastrar</string>
     <string name="not_log_in">Nao pode inicair a sessao!!!</string>
-    <string name="action_settings">Configurações</string>
+    <string name="action_settings">Settings</string>
+    <string name="action_invite">Invite Players</string>
     <string name="not_firebase_auth">Nao conseguiu autenticar</string>
+    <string name="title_activity_preferences">PreferencesActivity</string>
+
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="title_activity_main2">Main2Activity</string>
+
+    <string name="navigation_drawer_open">Open navigation drawer</string>
+    <string name="navigation_drawer_close">Close navigation drawer</string>
+    <string name="title_activity_main">MainActivity</string>
+
+    <string name="title_activity_new_championship">NewChampionshipActivity</string>
+    <string name="dummy_button">Dummy Button</string>
+    <string name="dummy_content">DUMMY\nCONTENT</string>
 </resources>
